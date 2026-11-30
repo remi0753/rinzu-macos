@@ -15,6 +15,30 @@ rinzu lock .
 
 Use `import rinzu.macos;` in the application. Commit the manifest and `rinzu.modules.lock`, then use `rinzu modules sync` in other checkouts. Rinzu compiles the archived Objective-C sources with the local Xcode toolchain.
 
+### Build with a precompiled SDK
+
+Use a current Rinzu toolchain with `build --public` support. On macOS arm64,
+build the archive from this SDK checkout with Xcode's command-line tools.
+
+```sh
+rinzu build . --public --output ../rinzu-macos-aarch64-apple-darwin.tar.gz
+```
+
+The archive contains the Rinzu sources, the macOS arm64 ABI descriptor, and
+the compiled SDK libraries. It can be shared as a local file or hosted at a
+public HTTPS URL. From the application directory, register the archive and
+build the application.
+
+```sh
+rinzu modules add rinzu.macos ../rinzu-macos-aarch64-apple-darwin.tar.gz
+rinzu build . --output ./my-app
+```
+
+Keep `import rinzu.macos;` in the application. The toolchain verifies the
+published SDK and reuses its libraries. For an application with
+`macos-app.json`, use `rinzu bundle . --output ./MyApp.app` to package the
+executable, resources, and SDK libraries.
+
 The examples in this SDK checkout use its sources for SDK development. Start with the [GUI guide](docs/guide.md), [API reference](docs/api.md), or [Metal example](examples/macos-metal/src/main.rinzu).
 
 ## Start and stop an application
@@ -104,7 +128,7 @@ Use rinzu bundle to create an application from macos-app.json, then bundle-verif
 
 See [AOT and bundle distribution](https://github.com/remi0753/rinzu/blob/v0.4.0/docs/tooling/distribution.md).
 
-The distribution test can verify a local candidate before publishing. It checks archive integrity, offline restoration, JIT, and relocated signed bundles.
+The distribution test can verify a local candidate before publishing. It checks archive integrity, offline restoration, AOT builds of all examples, JIT, and relocated signed bundles.
 
 ## Compatibility and source provenance
 
@@ -143,6 +167,10 @@ sh tests/integration/run.sh
 
 The Rinzu runner finds the SDK tests in `*.test.rinzu` files. The native script builds and runs the Objective-C probes with Clang, including the AddressSanitizer, UndefinedBehaviorSanitizer and ThreadSanitizer variants. The integration script starts separate processes for JIT/AOT comparisons, the example applications, interrupt handling, and deployment. Scenario assertions for the SDK and examples live in Rinzu files.
 
+Set `RINZU_SOURCE_ROOT` to the matching Rinzu source checkout to also run
+the integration suite's interrupt and callback cases with an AOT runtime
+built from the fixed C sources under AddressSanitizer and UndefinedBehaviorSanitizer.
+
 The shell scripts put binaries, logs, and caches in the Git-ignored `build/tests/native/` and `build/tests/integration/` directories. Each script creates and removes its own directory for the run. The integration launcher gives test processes a deadline and rejects non-cancellation cleanup diagnostics when cancellation is expected. Example tests have their own Rinzu entry points under `tests/examples/` and import the same source used to build the examples. The AppKit input driver exercises native text events, IME commits, and sheet responses through the ordinary SDK entry points. The Editor IME test uses that driver to start composition. Distribution tests exercise archive installation and produce their app bundles in the same build directory.
 
 The acquisition tests check the cancellation location after a native call returns. For Canvas2D, the test observes a scope-owned canvas when cancellation prevents the caller from receiving it, then checks that shutdown releases its resources.
@@ -157,7 +185,7 @@ sh tests/integration/run.sh acquisitions
 sh tests/integration/run.sh distribution-candidate
 ```
 
-Use `--format json` for case results and resource settlement reports. The `distribution-candidate` suite packs the current SDK checkout and runs offline. To verify a prebuilt archive instead, set `RINZU_MACOS_TEST_ARCHIVE` to its absolute path and `RINZU_MACOS_TEST_SHA256` to its expected digest. Providing both variables also selects candidate-only verification when running `distribution` or `all`.
+Use `--format json` for case results and resource settlement reports. The `distribution-candidate` suite builds a precompiled archive with `rinzu build --public` and tests it offline. To verify a prebuilt archive instead, set `RINZU_MACOS_TEST_ARCHIVE` to its absolute path and `RINZU_MACOS_TEST_SHA256` to its expected digest. Providing both variables also selects candidate-only verification when running `distribution` or `all`.
 
 ## OS environment snapshots
 

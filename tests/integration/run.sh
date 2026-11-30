@@ -105,18 +105,22 @@ language = "0.5"
 MANIFEST
 }
 
-sanitize_aot() {
-    run_timed 120 xcrun clang -std=c11 -Wno-unused-label -pthread -O1 -g \
+sanitize_aot() (
+    aot_sources="$RINZU_SOURCE_ROOT/crates/driver/src/aot"
+    native_sources="$RINZU_SOURCE_ROOT/crates/runtime/src"
+    run_timed 120 xcrun clang -std=c11 -Wall -Wextra -Werror -pthread -O1 -g \
         -fsanitize=address,undefined -fno-omit-frame-pointer \
-        "$1.o" "$1.runtime.c" "$resources/runtime/callback_entry.c" \
-        "$resources/runtime/callback_template.S" "$resources/runtime/owner_dispatcher.c" \
-        -I "$resources/include" -framework CoreFoundation -o "$2"
+        "$1.o" "$aot_sources/runtime.c" "$aot_sources/async_runtime.c" \
+        "$aot_sources/json_runtime.c" "$aot_sources/native_runtime.c" \
+        "$native_sources/callback_entry.c" "$native_sources/callback_template.S" \
+        "$native_sources/owner_dispatcher.c" "$native_sources/standalone_interrupt.c" \
+        -I "$RINZU_SOURCE_ROOT/include" -framework CoreFoundation -o "$2"
     for suffix in source-packages resources; do
         if [ -e "$1.$suffix" ]; then
             ln -s "$1.$suffix" "$2.$suffix"
         fi
     done
-}
+)
 
 interrupt_policies() {
     for policy in default ignored blocked; do
@@ -147,18 +151,6 @@ PLIST
     run_timed 120 codesign --verify --strict "$build_dir/signed/app"
     interrupt_policies "$build_dir/signed/app"
 
-    # Building the app has already materialized the embedded runtime for a source-built Rinzu.
-    if [ ! -f "$resources/runtime/callback_entry.c" ]; then
-        set -- "$RINZU_CACHE_DIR"/resources/*/runtime/callback_entry.c
-        if [ ! -f "$1" ]; then
-            printf 'Rinzu runtime sources are missing from %s.\n' "$RINZU_CACHE_DIR" >&2
-            exit 1
-        fi
-        resources=${1%/runtime/callback_entry.c}
-    fi
-    sanitize_aot "$binary" "$build_dir/interrupt-sanitized"
-    interrupt_policies "$build_dir/interrupt-sanitized"
-
     fixture_app "$build_dir/callback"
     ln "$root/tests/app/src/"*.rinzu "$build_dir/callback/src/"
     cat >"$build_dir/callback/src/main.rinzu" <<'RINZU'
@@ -174,11 +166,21 @@ async fn main() {
 }
 RINZU
     rinzu_cli build "$build_dir/callback" --output "$build_dir/callback-app"
-    sanitize_aot "$build_dir/callback-app" "$build_dir/callback-sanitized"
-    RINZU_GC_STRESS=1 run_timed 120 "$build_dir/callback-sanitized" </dev/null >"$build_dir/callback.log"
+    RINZU_GC_STRESS=1 run_timed 120 "$build_dir/callback-app" </dev/null >"$build_dir/callback.log"
     expect_output "SOURCE:callback-ok:2:42" "$build_dir/callback.log"
     expect_output "SOURCE:closed" "$build_dir/callback.log"
-    printf 'PASS:callback:managed-gc:address-and-undefined\n'
+    printf 'PASS:callback:managed-gc\n'
+
+    if [ -n "${RINZU_SOURCE_ROOT:-}" ]; then
+        sanitize_aot "$binary" "$build_dir/interrupt-sanitized"
+        interrupt_policies "$build_dir/interrupt-sanitized"
+        sanitize_aot "$build_dir/callback-app" "$build_dir/callback-sanitized"
+        RINZU_GC_STRESS=1 run_timed 120 "$build_dir/callback-sanitized" </dev/null >"$build_dir/callback-sanitized.log"
+        diff -u "$build_dir/callback.log" "$build_dir/callback-sanitized.log"
+        printf 'PASS:callback:managed-gc:address-and-undefined\n'
+    else
+        printf 'SKIP:runtime-sanitizers (set RINZU_SOURCE_ROOT to the matching Rinzu checkout)\n'
+    fi
 }
 
 verify_aot() {
@@ -593,7 +595,18 @@ add_archive() {
         fi
         [ "$(plutil -extract "packages.$index.source.archive.locator" raw -o - rinzu.modules.lock)" = "$locator" ]
         [ "$(plutil -extract "packages.$index.source.archive.sha256" raw -o - rinzu.modules.lock)" = "$digest" ]
-        [ -f "modules/store/sha256/$digest/package/native/src/macos.m" ]
+        sdk="modules/store/sha256/$digest/package"
+        payload="$sdk/native-artifacts/aarch64-apple-darwin"
+        if [ -d "$payload" ]; then
+            [ -f "$payload/source-package-v2.json" ]
+            [ -f "$payload/source-input-receipt.json" ]
+            [ ! -e "$sdk/native" ]
+        elif [ "$edition" = published ] || [ -n "${RINZU_MACOS_TEST_ARCHIVE:-}" ]; then
+            [ -f "$sdk/native/src/macos.m" ]
+        else
+            printf 'Missing precompiled macOS SDK payload in %s\n' "$sdk" >&2
+            exit 1
+        fi
     )
 }
 
@@ -612,7 +625,7 @@ distribution_case() (
     destination="$build_dir/$edition"
     apps="$destination/apps"
     export RINZU_CACHE_DIR="$destination/cache"
-    mkdir -p "$apps"
+    mkdir -p "$apps" "$destination/bin"
     if [ "$edition" = published ]; then
         locator="https://github.com/remi0753/rinzu-macos/releases/download/v0.4.0/rinzu-macos-0.4.0.tar.gz"
         digest="0785c28a8c613db8e2afc85e9a1d6cd17cda1dabed3d39d52a58184c92d8f538"
@@ -623,7 +636,8 @@ distribution_case() (
             digest=${RINZU_MACOS_TEST_SHA256:?set the expected archive digest}
             ln -s "$archive" "$candidate"
         else
-            COPYFILE_DISABLE=1 tar -czf "$candidate" -C "$root" rinzu.toml src native
+            RINZU_CACHE_DIR="$destination/publisher-cache" \
+                rinzu_cli build "$root" --public --output "$candidate"
             digest=$(shasum -a 256 "$candidate" | awk '{print $1}')
         fi
         locator="../../candidate.tar.gz"
@@ -656,6 +670,8 @@ MANIFEST
         stage_archive_app "$sample" "$app"
         add_archive "$app"
         rinzu_cli check "$app"
+        rinzu_cli build "$app" --output "$destination/bin/${sample##*/}"
+        printf 'PASS:distribution:%s:build:%s\n' "$edition" "${sample##*/}"
     done
     ln "$root/examples/macos-metal/macos-app.json" "$apps/macos-metal/"
 
