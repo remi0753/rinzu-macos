@@ -326,9 +326,9 @@ struct RZInputSpan {
 }
 @property(nonatomic, weak) RZMacView *view;
 @property(nonatomic, strong) NSTimer *timer;
-@property(nonatomic, strong) CADisplayLink *displayLink;
+@property(nonatomic, strong) CADisplayLink *displayLink API_AVAILABLE(macos(14.0));
 @property(nonatomic) BOOL displayPaced;
-- (void)displayFrame:(CADisplayLink *)link;
+- (void)displayFrame:(CADisplayLink *)link API_AVAILABLE(macos(14.0));
 @property(nonatomic) BOOL dirty, animating, stopped, available, wasVisible;
 @property(nonatomic) int64_t token, requests, coalesced, ticks, retries;
 @property(nonatomic) int32_t failure;
@@ -391,7 +391,7 @@ struct RZInputSpan {
 @end
 static void publish_frame(RZMacFrameClock *clock);
 @implementation RZMacFrameClock
-- (void)displayFrame:(CADisplayLink *)link {
+- (void)displayFrame:(CADisplayLink *)link API_AVAILABLE(macos(14.0)) {
   @autoreleasepool {
     __attribute__((objc_precise_lifetime)) RZMacFrameClock *current = self;
     link.paused = YES;
@@ -2006,8 +2006,10 @@ int32_t rinzu_macos_statistics(struct MacStatistics *output) {
       case RZ_FRAME_CLOCK: {
         RZMacFrameClock *clock = (RZMacFrameClock *)handle;
         ++output->frameClocks;
-        output->frameTimers +=
-            clock.timer.valid || (clock.displayLink && !clock.displayLink.paused);
+        BOOL active = clock.timer.valid;
+        if (@available(macOS 14.0, *))
+          active = active || (clock.displayLink && !clock.displayLink.paused);
+        output->frameTimers += active;
         output->frameWaiters += clock.token != 0;
         break;
       }
@@ -7398,7 +7400,6 @@ static void publish_frame(RZMacFrameClock *current) {
 }
 static void arm_frame(RZMacFrameClock *clock) {
   if (!clock || clock.stopped || !clock.token || clock.timer ||
-      (clock.displayLink && !clock.displayLink.paused) ||
       rinzu_native_completion_is_done(&clock->completion.base) ||
       (!clock.dirty && !clock.animating) || !frame_visible(clock) ||
       clock.view.scopeWindow.previewingLiveResize)
@@ -7407,6 +7408,8 @@ static void arm_frame(RZMacFrameClock *clock) {
   double deadline = MAX(now, clock.lastTick + MAX(clock.interval, clock.retryDelay));
   BOOL display = NO;
   if (@available(macOS 14.0, *)) {
+    if (clock.displayLink && !clock.displayLink.paused)
+      return;
     display = clock.displayPaced;
     if (display && deadline <= now + clock.interval + 0.0001) {
       if (!clock.displayLink) {
@@ -7460,6 +7463,12 @@ static void arm_frame(RZMacFrameClock *clock) {
   clock.timer = timer;
   [NSRunLoop.mainRunLoop addTimer:timer forMode:NSRunLoopCommonModes];
 }
+static void pause_frame_sources(RZMacFrameClock *clock) {
+  [clock.timer invalidate];
+  clock.timer = nil;
+  if (@available(macOS 14.0, *))
+    clock.displayLink.paused = YES;
+}
 static void refresh_frame(RZMacFrameClock *clock, BOOL dirty) {
   if (!clock || clock.stopped)
     return;
@@ -7477,11 +7486,9 @@ static void refresh_frame(RZMacFrameClock *clock, BOOL dirty) {
     clock.retryDelay = 0;
   }
   clock.wasVisible = visible;
-  if (!visible) {
-    [clock.timer invalidate];
-    clock.timer = nil;
-    clock.displayLink.paused = YES;
-  } else
+  if (!visible)
+    pause_frame_sources(clock);
+  else
     arm_frame(clock);
 }
 static void stop_frame(RZMacFrameClock *clock) {
@@ -7489,8 +7496,10 @@ static void stop_frame(RZMacFrameClock *clock) {
     return;
   [clock.timer invalidate];
   clock.timer = nil;
-  [clock.displayLink invalidate];
-  clock.displayLink = nil;
+  if (@available(macOS 14.0, *)) {
+    [clock.displayLink invalidate];
+    clock.displayLink = nil;
+  }
   clock.stopped = YES;
   clock.available = NO;
   if (clock.token && !rinzu_native_completion_is_done(&clock->completion.base))
@@ -7612,11 +7621,8 @@ int32_t rinzu_macos_frame_animating(void *raw, _Bool enabled) {
       if (clock.stopped)
         return fail(RZ_BUSY, @"FrameClock is stopped");
       clock.animating = enabled;
-      if (!enabled && !clock.dirty) {
-        [clock.timer invalidate];
-        clock.timer = nil;
-        clock.displayLink.paused = YES;
-      }
+      if (!enabled && !clock.dirty)
+        pause_frame_sources(clock);
       arm_frame(clock);
       return 0;
     } @catch (NSException *exception) {
@@ -7722,9 +7728,7 @@ int32_t rinzu_macos_frame_cancel(void *raw, int64_t token) {
       return missing();
     if (token <= 0 || clock.token != token)
       return fail(RZ_BUSY, @"FrameClock reader token mismatch");
-    [clock.timer invalidate];
-    clock.timer = nil;
-    clock.displayLink.paused = YES;
+    pause_frame_sources(clock);
     if (!rinzu_native_completion_is_done(&clock->completion.base)) {
       clock.available = NO;
       rinzu_native_completion_v2_publish(&clock->completion);

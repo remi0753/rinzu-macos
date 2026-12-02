@@ -7,7 +7,7 @@ static BOOL fixture_visible;
 @end
 @implementation RZFrameFixtureWindow
 - (NSWindowOcclusionState)occlusionState {
-  return fixture_visible ? NSWindowOcclusionStateVisible : [super occlusionState];
+  return NSWindowOcclusionStateVisible;
 }
 @end
 
@@ -75,15 +75,19 @@ static void receive(void *raw, const struct MacEvent *event) {
 int main(int argc, const char **argv) {
   @autoreleasepool {
     fixture_visible = argc == 2 && !strcmp(argv[1], "fixture");
+    if (fixture_visible) {
+      // Preserve the KVO subclass installed by AppKit on each window.
+      SEL getter = @selector(occlusionState);
+      Method fixture = class_getInstanceMethod(RZFrameFixtureWindow.class, getter);
+      assert(class_addMethod(RZMacNativeWindow.class, getter, method_getImplementation(fixture),
+                             method_getTypeEncoding(fixture)));
+    }
     session = rinzu_macos_session(rinzu_macos_open());
     if (!rinzu_macos_metal_available())
       return 77;
     device = rinzu_macos_device(rinzu_macos_device_create(session));
     void *window = rinzu_macos_window(
         rinzu_macos_window_create(session, (const uint8_t *)"Frame frame_clock", 11, 320, 180));
-    if (fixture_visible)
-      object_setClass(((RZMacWindow *)lookup(window, RZ_WINDOW)).window,
-                      [RZFrameFixtureWindow class]);
     root = rinzu_macos_window_content(window);
     struct MacRect rect = {0, 0, 320, 180};
     surface = rinzu_macos_view(rinzu_macos_surface_scoped(device, window, &rect));

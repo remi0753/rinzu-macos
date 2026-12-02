@@ -48,13 +48,19 @@ int main(void) {
   @autoreleasepool {
     if (!rinzu_macos_metal_available())
       return 77;
+    // Preserve the KVO subclass installed by AppKit on each window.
+    SEL visibilityGetters[] = { @selector(occlusionState), @selector(isMiniaturized) };
+    for (unsigned i = 0; i < 2; ++i) {
+      SEL getter = visibilityGetters[i];
+      Method fixture = class_getInstanceMethod(RZFrameStateWindow.class, getter);
+      assert(class_addMethod(RZMacNativeWindow.class, getter, method_getImplementation(fixture),
+                             method_getTypeEncoding(fixture)));
+    }
     session = rinzu_macos_session(rinzu_macos_open());
     void *device = rinzu_macos_device(rinzu_macos_device_create(session));
     for (unsigned i = 0; i < 2; ++i) {
       windows[i] = rinzu_macos_window(
           rinzu_macos_window_create(session, (const uint8_t *)"Frames", 6, 160, 100));
-      RZMacWindow *window = (RZMacWindow *)lookup(windows[i], RZ_WINDOW);
-      object_setClass(window.window, [RZFrameStateWindow class]);
       roots[i] = rinzu_macos_window_content(windows[i]);
       struct MacRect rect = {0, 0, 160, 100};
       void *view = rinzu_macos_view(rinzu_macos_surface_scoped(device, windows[i], &rect));
