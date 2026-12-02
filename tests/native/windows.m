@@ -175,7 +175,8 @@ static void exercise_transparency(void *session, void *window) {
   BOOL opaque = control.window.opaque;
   assert(rinzu_macos_window_transparent_background(window, YES) == 0);
   assert(rinzu_macos_window_transparent_background(window, YES) == 0);
-  assert(!control.window.opaque && control.window.backgroundColor.alphaComponent == 0.0);
+  CGFloat alpha = control.window.backgroundColor.alphaComponent;
+  assert(!control.window.opaque && alpha > 0.0 && alpha < 1.0 / 255.0);
 
   void *root = rinzu_macos_window_content(window);
   assert(rinzu_macos_surface_opaque(root, NO) == RZ_ARGUMENT);
@@ -192,6 +193,15 @@ static void exercise_transparency(void *session, void *window) {
   }
   assert(rinzu_macos_window_transparent_background(window, NO) == 0);
   assert(control.window.opaque == opaque && [control.window.backgroundColor isEqual:background]);
+
+  const struct MacRect frame = {0, 0, 80, 60};
+  void *borderless = rinzu_macos_window(rinzu_macos_window_configured(
+      session, 0, (const uint8_t *)"Borderless", 10, &frame, NSWindowStyleMaskBorderless, NO,
+      NO));
+  assert(borderless && rinzu_macos_window_transparent_background(borderless, YES) == 0);
+  RZMacWindow *untitled = (RZMacWindow *)lookup(borderless, RZ_WINDOW);
+  assert(!untitled.window.opaque && untitled.window.backgroundColor.alphaComponent == 0.0);
+  assert(rinzu_macos_window_destroy(borderless) == 0);
 }
 
 static void exercise(void *session, void *first) {

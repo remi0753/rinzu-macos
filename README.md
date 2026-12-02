@@ -4,12 +4,12 @@ AppKit, CoreText, and Metal SDK for Rinzu on Apple Silicon. It provides native w
 
 ## Install
 
-Use the Rinzu v0.6.0 macOS arm64 toolchain and run GUI applications from a desktop session. [Rinzu v0.6.0](https://github.com/remi0753/rinzu/releases/tag/v0.6.0) · [macOS SDK v0.5.0](https://github.com/remi0753/rinzu-macos/releases/tag/v0.5.0)
+Use the Rinzu v0.6.0 macOS arm64 toolchain and run GUI applications from a desktop session. [Rinzu v0.6.0](https://github.com/remi0753/rinzu/releases/tag/v0.6.0) · [macOS SDK v0.5.1](https://github.com/remi0753/rinzu-macos/releases/tag/v0.5.1)
 
 From your application directory, register the module and refresh the native build lock.
 
 ```sh
-rinzu modules add rinzu.macos https://github.com/remi0753/rinzu-macos/releases/download/v0.5.0/rinzu-macos-0.5.0-aarch64-apple-darwin.tar.gz
+rinzu modules add rinzu.macos https://github.com/remi0753/rinzu-macos/releases/download/v0.5.1/rinzu-macos-0.5.1-aarch64-apple-darwin.tar.gz
 rinzu lock .
 ```
 
@@ -98,7 +98,9 @@ and hidden readers have no active display callback. Neither clock promises an
 exact callback rate under system load.
 
 `Window.setTransparentBackground` controls window composition and restores its
-previous background when disabled. Use `View.setSurfaceOpaque(false)` on each
+previous background when disabled. Titled windows use a nearly clear backing
+to keep the native title bar drawn. Borderless windows use a clear backing.
+Use `View.setSurfaceOpaque(false)` on each
 Metal surface that supplies alpha. The renderer owns its pixel colors and alpha.
 
 ## Documents and sheets
@@ -135,7 +137,7 @@ The distribution test can verify a local candidate before publishing. It checks 
 
 | SDK tag  | Dependency                          | Rinzu                                     | Target      |
 | -------- | ----------------------------------- | ----------------------------------------- | ----------- |
-| `v0.5.0` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.0`               | macOS arm64 |
+| `v0.5.1` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.0`               | macOS arm64 |
 | `v0.4.0` | Published module and SDK checkout   | Verified with Rinzu `0.4.0`               | macOS arm64 |
 | `v0.3.0` | Published module and SDK checkout   | Verified with Rinzu `0.4.0`               | macOS arm64 |
 | `v0.2.0` | Published module and SDK checkout   | Verified with Rinzu `0.4.0`               | macOS arm64 |

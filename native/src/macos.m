@@ -8636,7 +8636,12 @@ int32_t rinzu_macos_window_transparent_background(void *raw, _Bool transparent) 
         window.savedBackgroundColor = window.window.backgroundColor;
         window.savedOpaque = window.window.opaque;
         window.window.opaque = NO;
-        window.window.backgroundColor = NSColor.clearColor;
+        // A fully clear window suppresses AppKit's title bar material.
+        // A sub-8-bit alpha preserves that material on titled windows.
+        window.window.backgroundColor =
+            (window.window.styleMask & NSWindowStyleMaskTitled)
+                ? [NSColor.whiteColor colorWithAlphaComponent:0.001]
+                : NSColor.clearColor;
       } else {
         window.window.backgroundColor = window.savedBackgroundColor;
         window.window.opaque = window.savedOpaque;

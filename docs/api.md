@@ -7851,7 +7851,7 @@ method · [source](../src/macos.rinzu#L1613).
 fn setTransparentBackground(self: Window, transparent: Bool) -> Int
 ```
 
-Use a clear, non-opaque window background or restore the previous background.
+Use a non-opaque background that preserves the native title bar, or restore the previous background.
 
 ## rinzu.macos.Window.show
 

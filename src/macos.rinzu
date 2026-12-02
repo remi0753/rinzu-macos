@@ -1609,7 +1609,7 @@ class Window {
         return checked(Int(rawEffectiveTheme(self.handle)), "macos.window.effectiveTheme");
     }
 
-    /// Use a clear, non-opaque window background or restore the previous background.
+    /// Use a non-opaque background that preserves the native title bar, or restore the previous background.
     fn setTransparentBackground(self: Window, transparent: Bool) -> Int {
         return checked(
             Int(rawWindowTransparentBackground(self.handle, transparent)),
