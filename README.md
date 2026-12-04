@@ -4,22 +4,22 @@ AppKit, CoreText, and Metal SDK for Rinzu on Apple Silicon. It provides native w
 
 ## Install
 
-Use the Rinzu v0.6.0 macOS arm64 toolchain and run GUI applications from a desktop session. [Rinzu v0.6.0](https://github.com/remi0753/rinzu/releases/tag/v0.6.0) · [macOS SDK v0.5.1](https://github.com/remi0753/rinzu-macos/releases/tag/v0.5.1)
+Use the Rinzu v0.6.1 macOS arm64 toolchain and run GUI applications from a desktop session. [Rinzu v0.6.1](https://github.com/remi0753/rinzu/releases/tag/v0.6.1) · [macOS SDK v0.5.2](https://github.com/remi0753/rinzu-macos/releases/tag/v0.5.2)
 
 From your application directory, register the module and refresh the native build lock.
 
 ```sh
-rinzu modules add rinzu.macos https://github.com/remi0753/rinzu-macos/releases/download/v0.5.1/rinzu-macos-0.5.1-aarch64-apple-darwin.tar.gz
+rinzu modules add rinzu.macos https://github.com/remi0753/rinzu-macos/releases/download/v0.5.2/rinzu-macos-0.5.2-aarch64-apple-darwin.tar.gz
 rinzu lock .
 ```
 
 Use `import rinzu.macos;` in the application. Commit the manifest and `rinzu.modules.lock`, then use `rinzu modules sync` in other checkouts. Rinzu verifies and reuses the archive's precompiled native libraries for JIT and AOT.
 
-When upgrading an existing project, remove its current `rinzu.macos` dependency entry before running the install commands. Update any exact `[toolchain]` pin to `0.6.0`.
+When upgrading an existing project, remove its current `rinzu.macos` dependency entry before running the install commands. Update any exact `[toolchain]` pin to `0.6.1`.
 
 ### Build a precompiled SDK archive
 
-On macOS arm64, build the archive from this SDK checkout with Rinzu v0.6.0 and Xcode's command-line tools.
+On macOS arm64, build the archive from this SDK checkout with Rinzu v0.6.1 and Xcode's command-line tools.
 
 ```sh
 MACOSX_DEPLOYMENT_TARGET=11.0 rinzu build . --public --output ../rinzu-macos-aarch64-apple-darwin.tar.gz
@@ -129,7 +129,7 @@ session.resourceRoot returns Option<String> for application assets, or None in a
 
 Use rinzu bundle to create an application from macos-app.json, then bundle-verify to inspect the generated inventory and ad-hoc signature. Keep the entire bundle together. Native OS-image compatibility still applies. Developer ID signing, notarization, and App Store submission are separate distribution steps.
 
-See [AOT and bundle distribution](https://github.com/remi0753/rinzu/blob/v0.6.0/docs/tooling/distribution.md).
+See [AOT and bundle distribution](https://github.com/remi0753/rinzu/blob/v0.6.1/docs/tooling/distribution.md).
 
 The distribution test can verify a local candidate before publishing. It checks archive integrity, offline restoration, AOT builds of all examples, JIT, and relocated signed bundles.
 
@@ -137,6 +137,7 @@ The distribution test can verify a local candidate before publishing. It checks 
 
 | SDK tag  | Dependency                          | Rinzu                                     | Target      |
 | -------- | ----------------------------------- | ----------------------------------------- | ----------- |
+| `v0.5.2` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.1`               | macOS arm64 |
 | `v0.5.1` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.0`               | macOS arm64 |
 | `v0.4.0` | Published module and SDK checkout   | Verified with Rinzu `0.4.0`               | macOS arm64 |
 | `v0.3.0` | Published module and SDK checkout   | Verified with Rinzu `0.4.0`               | macOS arm64 |
@@ -161,7 +162,7 @@ release. [Validation](docs/input-validation.md#v030-release-validation)
 
 ## Verify the SDK
 
-Run the tests from an unlocked macOS session with Metal and Xcode command-line tools. Put Rinzu v0.6.0 on `PATH`. The published archive check also needs network access.
+Run the tests from an unlocked macOS session with Metal and Xcode command-line tools. Put Rinzu v0.6.1 on `PATH`. The published archive check also needs network access.
 
 ```sh
 rinzu test ./tests

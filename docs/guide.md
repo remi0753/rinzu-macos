@@ -188,4 +188,4 @@ Bundle creation does not execute the application's Main. Resources use package-r
 
 `session.resourceRoot()` returns Option<String> for bundled application resources and None in an ordinary JIT/console host. `session.resourcePath("assets/title.txt")` validates a relative resource name and returns its absolute bundled path; it does not read the file or change cwd. Select a development path when running without a bundle.
 
-See [Distribution](https://github.com/remi0753/rinzu/blob/v0.6.0/docs/tooling/distribution.md) for sidecars, signatures, relocation, and native OS compatibility requirements.
+See [Distribution](https://github.com/remi0753/rinzu/blob/v0.6.1/docs/tooling/distribution.md) for sidecars, signatures, relocation, and native OS compatibility requirements.

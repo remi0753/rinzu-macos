@@ -624,8 +624,8 @@ distribution_case() (
     export RINZU_CACHE_DIR="$destination/cache"
     mkdir -p "$apps" "$destination/bin"
     if [ "$edition" = published ]; then
-        locator="https://github.com/remi0753/rinzu-macos/releases/download/v0.5.1/rinzu-macos-0.5.1-aarch64-apple-darwin.tar.gz"
-        digest="07c8ad1e987068be0ec2ee027bed320378f7be0897ff70a7e139aefd01b02755"
+        locator="https://github.com/remi0753/rinzu-macos/releases/download/v0.5.2/rinzu-macos-0.5.2-aarch64-apple-darwin.tar.gz"
+        digest="7b89dddbe495741c7d3ee2a411ba9a0e0cffeb8bfaa6d399627b5072956205b5"
     else
         candidate="$destination/candidate.tar.gz"
         if [ -n "${RINZU_MACOS_TEST_ARCHIVE:-}${RINZU_MACOS_TEST_SHA256:-}" ]; then
