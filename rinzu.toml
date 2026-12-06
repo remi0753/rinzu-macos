@@ -5,7 +5,7 @@ kind = "sdk"
 entry = "src/macos.rinzu"
 
 [requires]
-toolchain = "0.6.1"
+toolchain = "0.6.2"
 
 [native]
 sources = ["native/src/macos.m"]
