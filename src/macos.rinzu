@@ -121,6 +121,12 @@ class Command {
         );
     }
 
+    /// Set a positive tag on this surface pass before commit. Abandoned,
+    /// suppressed and unpresented drawables do not publish a tag.
+    fn tagPresentation(self: Command, tag: Int) -> Int {
+        return checked(Int(rawTagPresentation(self.handle, tag)), "macos.command.tagPresentation");
+    }
+
     fn commit(self: Command) -> Int {
         return checked(Int(rawCommit(self.handle)), "macos.command.commit");
     }
@@ -1189,6 +1195,13 @@ class View {
             Rect(x: inset, y: inset, width: bounds.width - inset * 2.0, height: bounds.height - inset * 2.0)
         );
         return self.setAutoresizing(18);
+    }
+
+    /// Most recent confirmed Metal presentation at or before the supplied
+    /// system uptime in seconds. Retains 64 tagged observations per surface.
+    /// Returns 0 when no such observation is available.
+    fn presentedTag(self: View, uptime: Float) -> Int {
+        return checked(rawPresentedTag(self.handle, uptime), "macos.surface.presentedTag");
     }
 
     fn drawableSize(self: View) -> Rect {
@@ -2398,6 +2411,10 @@ native {
     fn rawDrawInstances(command: CommandHandle, start: Int, count: Int, instances: Int, baseInstance: Int)
         -> CInt symbol "rinzu_macos_command_draw_instances";
 
+    fn rawTagPresentation(command: CommandHandle, tag: Int) -> CInt symbol "rinzu_macos_command_tag_presentation";
+
+    fn rawPresentedTag(view: ViewHandle, uptime: Float) -> Int symbol "rinzu_macos_surface_presented_tag";
+
     fn rawCommit(command: CommandHandle) -> CInt symbol "rinzu_macos_command_commit";
 
     fn rawAbandon(command: CommandHandle) -> CInt symbol "rinzu_macos_command_abandon";
@@ -2497,6 +2514,14 @@ class UiEvent {
     const deltaX: Float,
     const deltaY: Float,
     const text: String
+
+    /// AppKit event time in seconds since boot, for raw mouse events only.
+    fn pointerUptime(self: UiEvent) -> Float {
+        if self.kind == eventMouseDown || self.kind == eventMouseMoved || self.kind == eventMouseUp {
+            return self.value;
+        }
+        return 0.0;
+    }
 }
 
 /// Copy the latest Main-thread native diagnostic. Errors include this text.

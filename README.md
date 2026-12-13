@@ -4,18 +4,18 @@ AppKit, CoreText, and Metal SDK for Rinzu on Apple Silicon. It provides native w
 
 ## Install
 
-Use the Rinzu v0.6.2 macOS arm64 toolchain and run GUI applications from a desktop session. [Rinzu v0.6.2](https://github.com/remi0753/rinzu/releases/tag/v0.6.2) · [macOS SDK v0.5.3](https://github.com/remi0753/rinzu-macos/releases/tag/v0.5.3)
+Use the Rinzu v0.6.2 macOS arm64 toolchain and run GUI applications from a desktop session. [Rinzu v0.6.2](https://github.com/remi0753/rinzu/releases/tag/v0.6.2) · [macOS SDK v0.5.4](https://github.com/remi0753/rinzu-macos/releases/tag/v0.5.4)
 
 From your application directory, register the module and refresh the native build lock.
 
 ```sh
-rinzu modules add rinzu.macos https://github.com/remi0753/rinzu-macos/releases/download/v0.5.3/rinzu-macos-0.5.3-aarch64-apple-darwin.tar.gz
+rinzu modules add rinzu.macos https://github.com/remi0753/rinzu-macos/releases/download/v0.5.4/rinzu-macos-0.5.4-aarch64-apple-darwin.tar.gz
 rinzu lock .
 ```
 
 Use `import rinzu.macos;` in the application. Commit the manifest and `rinzu.modules.lock`, then use `rinzu modules sync` in other checkouts. Rinzu verifies and reuses the archive's precompiled native libraries for JIT and AOT.
 
-When upgrading an existing project, remove its current `rinzu.macos` dependency entry before running the install commands. Update any exact `[toolchain]` pin to `0.6.2`.
+When upgrading, save a copy of `rinzu.toml`, move the existing `rinzu.modules.lock` aside, and remove the old `rinzu.macos` entry from the manifest. Update any exact `[toolchain]` pin to `0.6.2`. Run the install commands, then compare the regenerated lock with the saved copy to check the other dependencies.
 
 ### Build a precompiled SDK archive
 
@@ -137,6 +137,7 @@ The distribution test can verify a local candidate before publishing. It checks 
 
 | SDK tag  | Dependency                          | Rinzu                                     | Target      |
 | -------- | ----------------------------------- | ----------------------------------------- | ----------- |
+| `v0.5.4` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.2`               | macOS arm64 |
 | `v0.5.3` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.2`               | macOS arm64 |
 | `v0.5.2` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.1`               | macOS arm64 |
 | `v0.5.1` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.0`               | macOS arm64 |
@@ -214,3 +215,7 @@ sRGB pipelines. Use `Device.batch2D` to acquire batches; existing factory calls,
 legacy formats and examples remain supported. The new features are generic Metal
 and OS environment bindings; application color, layout and scheduling policy stay
 outside this SDK. [Validation](docs/rendering-validation.md)
+
+### Matching input to displayed drawables
+
+Call `command.tagPresentation(tag)` after beginning a render pass on a surface and before committing it. Use positive identifiers. For a raw mouse event, `view.presentedTag(event.pointerUptime())` returns the latest tag whose confirmed Metal presentation time is at or before the AppKit event timestamp. A result of zero means there is no matching observation. A surface retains its last 64 tagged presentation callbacks. A dropped drawable, an abandoned command or a GPU completion alone cannot publish a tag. Callbacks that have not arrived yet are outside this history.

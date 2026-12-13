@@ -179,6 +179,43 @@ enum { RZ_ALPHA_DEFAULT, RZ_ALPHA_PREMULTIPLIED, RZ_ALPHA_STRAIGHT };
 @property(nonatomic, weak) RZMacWindow *scopeWindow;
 - (void)activated:(NSMenuItem *)sender;
 @end
+// Only tagged drawables allocate a timeline. Metal callbacks retain it alone,
+// never a view, drawable, command or the Main-only handle registry.
+enum { RZ_PRESENTATION_LIMIT = 64 };
+@interface RZMacPresentations : NSObject {
+  double times[RZ_PRESENTATION_LIMIT];
+  int64_t tags[RZ_PRESENTATION_LIMIT];
+  unsigned next;
+}
+- (void)record:(int64_t)tag at:(double)time;
+- (int64_t)tagAt:(double)time;
+@end
+@implementation RZMacPresentations
+- (void)record:(int64_t)tag at:(double)time {
+  if (!(time > 0) || !isfinite(time))
+    return;
+  @synchronized(self) {
+    times[next] = time;
+    tags[next] = tag;
+    next = (next + 1) % RZ_PRESENTATION_LIMIT;
+  }
+}
+- (int64_t)tagAt:(double)time {
+  // Callback delivery order is not a substitute for presentation order.
+  double best = 0;
+  int64_t tag = 0;
+  @synchronized(self) {
+    for (unsigned i = 0; i < RZ_PRESENTATION_LIMIT; ++i) {
+      if (times[i] <= time && times[i] > best) {
+        best = times[i];
+        tag = tags[i];
+      }
+    }
+  }
+  return tag;
+}
+@end
+
 @interface RZMacView : RZMacHandle <NSTextViewDelegate, NSTextFieldDelegate> {
 @public
   rinzu_native_byte_array_t textSnapshot;
@@ -189,6 +226,7 @@ enum { RZ_ALPHA_DEFAULT, RZ_ALPHA_PREMULTIPLIED, RZ_ALPHA_STRAIGHT };
 @property(nonatomic, weak) RZMacWindow *scopeWindow;
 @property(nonatomic, strong) RZMacDevice *device;
 @property(nonatomic, strong) CAMetalLayer *metalLayer;
+@property(nonatomic, strong) RZMacPresentations *presentations;
 @property(nonatomic, strong) CALayer *resizeRight, *resizeBelow;
 @property(nonatomic, strong) NSColor *resizeBackground;
 @property(nonatomic) BOOL holdingResizeContents;
@@ -352,6 +390,7 @@ struct RZInputSpan {
 @property(nonatomic, strong) id<MTLComputeCommandEncoder> compute;
 @property(nonatomic, strong) id<MTLRenderCommandEncoder> render;
 @property(nonatomic, strong) id<CAMetalDrawable> drawable;
+@property(nonatomic) int64_t presentationTag;
 @property(nonatomic, weak) RZMacView *surface;
 @property(nonatomic, strong) RZMacPipeline *pipeline;
 @property(nonatomic, strong) RZMacTexture *target;
@@ -755,6 +794,8 @@ static void input(RZMacView *view, NSEvent *input_event, int kind) {
     NSPoint point = [view.view convertPoint:input_event.locationInWindow fromView:nil];
     event.x = point.x;
     event.y = point.y;
+    // Raw pointer events have no control value. Keep the native event layout.
+    event.value = input_event.timestamp;
   }
   event.modifiers = (int64_t)input_event.modifierFlags;
   [view.owner enqueue:event text:characters];
@@ -3660,6 +3701,7 @@ static void release_command(RZMacCommand *command) {
   command.render = nil;
   command.command = nil;
   command.drawable = nil;
+  command.presentationTag = 0;
   command.surface = nil;
   command.pipeline = nil;
   command.target = nil;
@@ -3925,6 +3967,39 @@ static void present_resized_surface(RZMacCommand *command, RZMacView *view) {
   }
 }
 
+int32_t rinzu_macos_command_tag_presentation(void *raw, int64_t tag) {
+  @autoreleasepool {
+    @try {
+      RZMacCommand *command = (RZMacCommand *)lookup(raw, RZ_COMMAND);
+      if (!command)
+        return missing();
+      if (command.state != 1 || !command.drawable || !command.surface)
+        return fail(RZ_BUSY, @"presentation tag requires a recording surface command");
+      if (tag <= 0)
+        return fail(RZ_ARGUMENT, @"presentation tag must be positive");
+      command.presentationTag = tag;
+      return 0;
+    } @catch (NSException *exception) {
+      return caught(exception);
+    }
+  }
+}
+
+int64_t rinzu_macos_surface_presented_tag(void *raw, double uptime) {
+  @autoreleasepool {
+    @try {
+      RZMacView *view = (RZMacView *)lookup(raw, RZ_VIEW);
+      if (!view)
+        return missing();
+      if (!view.metalLayer || !(uptime >= 0) || !isfinite(uptime))
+        return fail(RZ_ARGUMENT, @"expected a Metal surface and a finite uptime");
+      return [view.presentations tagAt:uptime];
+    } @catch (NSException *exception) {
+      return caught(exception);
+    }
+  }
+}
+
 int32_t rinzu_macos_command_commit(void *raw) {
   @autoreleasepool {
     RZMacCommand *command = nil;
@@ -3944,6 +4019,15 @@ int32_t rinzu_macos_command_commit(void *raw) {
           !surface.scopeWindow.previewingLiveResize &&
           command.drawable.texture.width == (NSUInteger)surface.metalLayer.drawableSize.width &&
           command.drawable.texture.height == (NSUInteger)surface.metalLayer.drawableSize.height;
+      int64_t tag = command.presentationTag;
+      if (tag && command.drawable && (replacingPreview || !surface.holdingResizeContents)) {
+        if (!surface.presentations)
+          surface.presentations = [RZMacPresentations new];
+        RZMacPresentations *history = surface.presentations;
+        [command.drawable addPresentedHandler:^(id<MTLDrawable> shown) {
+          [history record:tag at:shown.presentedTime];
+        }];
+      }
       if (command.drawable && !replacingPreview && !surface.holdingResizeContents)
         [command.command presentDrawable:command.drawable];
       // The block retains the carrier through its last access. finish breaks

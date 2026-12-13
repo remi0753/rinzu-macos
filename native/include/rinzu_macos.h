@@ -411,6 +411,8 @@ int32_t rinzu_macos_command_dispatch(void *command, int64_t x, int64_t y, int64_
 int32_t rinzu_macos_command_draw(void *command, int64_t start, int64_t count);
 int32_t rinzu_macos_command_draw_instances(void *command, int64_t start, int64_t count,
                                            int64_t instances, int64_t base);
+int32_t rinzu_macos_command_tag_presentation(void *command, int64_t tag);
+int64_t rinzu_macos_surface_presented_tag(void *view, double uptime);
 int32_t rinzu_macos_command_commit(void *command);
 int32_t rinzu_macos_command_abandon(void *command);
 int64_t rinzu_macos_wait_token(void);

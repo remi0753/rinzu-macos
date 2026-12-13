@@ -44,9 +44,23 @@ static void finish(int expected) {
            0);
     assert(rinzu_macos_command_state(command) == 1 && view.leases == 1);
     assert(state.targetFormat == 6);
+    assert(rinzu_macos_command_tag_presentation(command, 0) == RZ_ARGUMENT);
+    assert(rinzu_macos_command_tag_presentation(command, 17) == 0);
+    assert(rinzu_macos_surface_presented_tag(surface, CACurrentMediaTime()) == 0);
     assert(rinzu_macos_surface_device(surface, device) == RZ_BUSY);
     assert(rinzu_macos_surface_format(surface, 2) == RZ_BUSY);
     assert(rinzu_macos_command_abandon(command) == 0 && !view.leases);
+    assert(state.presentationTag == 0);
+    assert(rinzu_macos_command_tag_presentation(command, 18) == RZ_BUSY);
+    assert(rinzu_macos_surface_presented_tag(surface, NAN) == RZ_ARGUMENT);
+    RZMacPresentations *history = [RZMacPresentations new];
+    [history record:7 at:2.5];
+    [history record:4 at:1.5];
+    [history record:8 at:0];
+    assert([history tagAt:1.0] == 0 && [history tagAt:1.5] == 4 && [history tagAt:3.0] == 7);
+    for (int i = 0; i < RZ_PRESENTATION_LIMIT; ++i)
+      [history record:100 + i at:4.0 + i];
+    assert([history tagAt:3.0] == 0 && [history tagAt:4.0] == 100);
     void *replacement = rinzu_macos_device(rinzu_macos_device_create(session));
     assert(rinzu_macos_device_available(replacement));
     assert(rinzu_macos_surface_device(surface, replacement) == 0);
