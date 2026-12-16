@@ -6,7 +6,7 @@ AppKit, CoreText, and Metal SDK for Rinzu on Apple Silicon. It provides native w
 
 The published versions below apply to released archives. To build this source
 checkout and its examples, use the matching Rinzu source build with
-`rinzu.string.count`, `rinzu.list.mapIndexed`, `rinzu.bytes.concatAllWithLimit`
+`rinzu.string.utf16Length`, `rinzu.list.generate`, `rinzu.int.fromBool`
 and the JSON array constructors. From the Rinzu repository, run
 `cargo build --locked -p rinzu-driver --bin rinzu` and put its `target/debug`
 directory first on `PATH` before running the commands in this checkout.

@@ -144,17 +144,20 @@ fn inputMetadata(value: InputSnapshot) -> Map<String, rinzu.json.Value> {
     if value.epoch < 1
         || value.revision < 1
         || value.ack < 0
-        || value.selectedStart < 0
-        || value.selectedLength < 0
-        || value.inputStart < 0
-        || value.inputLength < 0
         || value.markedStart < -1
-        || value.markedLength < 0
         || (value.markedStart == -1 && value.markedLength != 0)
         || !rinzu.int.between(value.rawModifiers, 0, 4294967295)
         || rinzu.string.utf8ByteLength(value.text) > 1048576
         || rinzu.list.length(value.spans) > 32768
         || rinzu.list.length(value.rawCodes) > 256 {
+        throw error(-7804, "macos.input.snapshot");
+    }
+    // Check bounds before building JSON or encoding any spans. AppKit also
+    // checks scalar boundaries when it receives the UTF-16 ranges.
+    let units = rinzu.string.utf16Length(value.text);
+    if !rinzu.int.validSpan(value.selectedStart, value.selectedLength, units)
+        || !rinzu.int.validSpan(value.inputStart, value.inputLength, units)
+        || (value.markedStart >= 0 && !rinzu.int.validSpan(value.markedStart, value.markedLength, units)) {
         throw error(-7804, "macos.input.snapshot");
     }
     return {

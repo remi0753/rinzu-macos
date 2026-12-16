@@ -741,19 +741,17 @@ class Session {
         return checked(Int(rawOpenURL(self.handle, bytes, bytesApi.byteLength(bytes))), "macos.openURL");
     }
 
-    /// Owned absolute app-resource root; None in an ordinary JIT/console host.
     /// Screen order follows AppKit, with the primary display at index zero.
     fn displays(self: Session) -> List<Display> {
         let count = checked(rawDisplayCount(self.handle), "macos.displays.count");
-        var result: List<Display> = [];
-        var index = 0;
-        while index < count {
-            let display = Display(identifier: 0, x: 0.0, y: 0.0, width: 0.0, height: 0.0);
-            let status = checked(Int(rawDisplayAt(self.handle, index, display)), "macos.displays.read");
-            result = rinzu.list.append(result, display);
-            index = index + 1;
-        }
-        return result;
+        return rinzu.list.generate(
+            count,
+            fn (index: Int) -> Display {
+                let display = Display(identifier: 0, x: 0.0, y: 0.0, width: 0.0, height: 0.0);
+                let status = checked(Int(rawDisplayAt(self.handle, index, display)), "macos.displays.read");
+                return display;
+            }
+        );
     }
 
     /// Use the menu when a window has no menu of its own. Actions identify the active window.
@@ -778,6 +776,7 @@ class Session {
         return output;
     }
 
+    /// Owned absolute app-resource root. None in an ordinary JIT/console host.
     fn resourceRoot(self: Session) -> Option<String> {
         let length = checked(rawResourceRootSize(self.handle), "macos.resourceRoot");
         if length == 0 {
@@ -1483,19 +1482,10 @@ class Window {
 
     /// Choose files, directories or both. A successful result owns up to 1024 absolute paths.
     async fn openFiles(self: Window, options: OpenPanelOptions) -> Option<List<String>> {
-        var flags = 0;
-        if options.canChooseFiles {
-            flags = flags + 1;
-        }
-        if options.canChooseDirectories {
-            flags = flags + 2;
-        }
-        if options.allowsMultipleSelection {
-            flags = flags + 4;
-        }
-        if options.canCreateDirectories {
-            flags = flags + 8;
-        }
+        let flags = rinzu.int.fromBool(options.canChooseFiles) + rinzu.int.fromBool(options.canChooseDirectories)
+            * 2 + rinzu.int.fromBool(options.allowsMultipleSelection) * 4 + rinzu.int.fromBool(
+                options.canCreateDirectories
+            ) * 8;
         switch await configuredPanel(self, false, options.title, options.directory, "", options.contentTypes, flags) {
             case Option.None: {
                 return Option<List<String>>.None();
@@ -1515,10 +1505,7 @@ class Window {
     }
 
     fn saveFileWithOptions(self: Window, options: SavePanelOptions) -> Future<Option<String>> {
-        var flags = 0;
-        if options.canCreateDirectories {
-            flags = 8;
-        }
+        let flags = rinzu.int.fromBool(options.canCreateDirectories) * 8;
         return configuredPanel(self, true, options.title, options.directory, options.name, options.contentTypes, flags);
     }
 
@@ -3804,16 +3791,8 @@ class TextView {
             }
         );
         let bytes = jsonApi.encode(jsonApi.array(rows));
-        var flags = 0;
-        if options.blockCaret {
-            flags = flags + 1;
-        }
-        if options.consumeReadOnlyKeys {
-            flags = flags + 2;
-        }
-        if options.findBar {
-            flags = flags + 4;
-        }
+        let flags = rinzu.int.fromBool(options.blockCaret) + rinzu.int.fromBool(options.consumeReadOnlyKeys)
+            * 2 + rinzu.int.fromBool(options.findBar) * 4;
         return checked(
             Int(rawTextViewKeys(self.view.handle, bytes, bytesApi.byteLength(bytes), flags)),
             "macos.textView.configureKeys"
@@ -3823,22 +3802,10 @@ class TextView {
     /// An empty font name selects a system font.
     fn configure(self: TextView, options: TextViewOptions) -> Int {
         let font = textApi.encodeUtf8(options.fontName);
-        var flags = 0;
-        if options.monospacedSystemFont {
-            flags = flags + 1;
-        }
-        if options.allowsUndo {
-            flags = flags + 2;
-        }
-        if options.automaticQuoteSubstitution {
-            flags = flags + 4;
-        }
-        if options.automaticDashSubstitution {
-            flags = flags + 8;
-        }
-        if options.automaticTextReplacement {
-            flags = flags + 16;
-        }
+        let flags = rinzu.int.fromBool(options.monospacedSystemFont) + rinzu.int.fromBool(options.allowsUndo)
+            * 2 + rinzu.int.fromBool(options.automaticQuoteSubstitution) * 4 + rinzu.int.fromBool(
+                options.automaticDashSubstitution
+            ) * 8 + rinzu.int.fromBool(options.automaticTextReplacement) * 16;
         return checked(
             Int(rawTextViewOptions(self.view.handle, font, bytesApi.byteLength(font), options.fontSize, flags)),
             "macos.textView.configure"

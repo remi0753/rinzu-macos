@@ -120,6 +120,27 @@ fn run() {
         rejected = true;
     }
     rinzu.testing.assertTrue(rejected, "streaming never formats a non-finite JSON number");
+    for invalidRange in [
+        { ...snapshot, selectedLength = 3 },
+        {
+            ...snapshot,
+            inputStart = 9223372036854775807
+        },
+        {
+            ...snapshot,
+            markedStart = 15,
+            markedLength = 2
+        }
+    ] {
+        var invalidSelection = false;
+        try {
+            let invalidBytes = input.encodeInputSnapshot(invalidRange);
+        }
+        catch problems {
+            invalidSelection = true;
+        }
+        rinzu.testing.assertTrue(invalidSelection, "snapshot intervals use UTF-16 units without overflow");
+    }
     var tooMany = spans;
     while rinzu.list.length(tooMany) <= 32768 {
         tooMany = rinzu.list.concatAll([tooMany, tooMany]);
