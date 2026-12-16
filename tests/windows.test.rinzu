@@ -34,6 +34,13 @@ async fn invalidFrameAndAlias() {
             "rejected frame change preserves geometry"
         );
         let view = window.contentView();
+        expectNativeStatus(
+            -7804,
+            "stretching requires a Metal surface",
+            fn () {
+                let invalid = view.setSurfaceStretching(false);
+            }
+        );
         let destroyed = window.destroy();
         expectNativeStatus(
             -7802,

@@ -102,6 +102,25 @@ static void exercise_live_resize(void *session, void *window) {
   CGSize drawable = layer.drawableSize;
   assert(drawable.width > 0 && drawable.height > 0);
 
+  // Programmatic layout changes can precede the replacement frame, even
+  // outside a window resize gesture. Only the requested surface opts in.
+  assert([layer.contentsGravity isEqualToString:kCAGravityResize]);
+  BOOL clipped = layer.masksToBounds;
+  assert(rinzu_macos_surface_stretching(surface, NO) == 0);
+  assert(rinzu_macos_surface_stretching(surface, NO) == 0);
+  const struct MacRect mixed = {0, 0, initial.width + 37, initial.height - 19};
+  assert(rinzu_macos_view_set_frame(surface, &mixed) == 0);
+  assert([layer.contentsGravity isEqualToString:kCAGravityTopLeft] && layer.masksToBounds);
+  assert(CGSizeEqualToSize(layer.drawableSize,
+                           [view.view convertRectToBacking:view.view.bounds].size));
+  assert(!CGSizeEqualToSize(layer.drawableSize, drawable));
+  assert(rinzu_macos_view_set_frame(surface, &frame) == 0);
+  assert(CGSizeEqualToSize(layer.drawableSize, drawable));
+  assert(rinzu_macos_surface_stretching(surface, YES) == 0);
+  assert([layer.contentsGravity isEqualToString:kCAGravityResize] &&
+         layer.masksToBounds == clipped);
+  assert(rinzu_macos_surface_stretching(surface, NO) == 0);
+
   assert(rinzu_macos_window_live_resize_preview(window, YES) == 0);
   const struct MacColor background = {0.13, 0.24, 0.36, 0.5};
   assert(rinzu_macos_surface_live_resize_background(surface, &background) == 0);
@@ -161,11 +180,13 @@ static void exercise_live_resize(void *session, void *window) {
   assert(rinzu_macos_command_finish(gpu, token) == 0);
   assert(rinzu_macos_command_destroy(gpu) == 0);
   assert(!view.holdingResizeContents && NSEqualSizes(layer.frame.size, view.view.bounds.size));
+  assert([layer.contentsGravity isEqualToString:kCAGravityTopLeft] && layer.masksToBounds);
 
   [control.window setContentSize:initial];
   assert(CGSizeEqualToSize(layer.drawableSize, drawable));
   assert(rinzu_macos_window_live_resize_preview(window, NO) == 0);
   assert(rinzu_macos_view_destroy(surface) == 0);
+  assert(rinzu_macos_surface_stretching(surface, YES) == RZ_INVALID);
   assert(rinzu_macos_device_destroy(device) == 0);
 }
 

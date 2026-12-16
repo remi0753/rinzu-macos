@@ -9,6 +9,7 @@ async fn body(app: macos.UiApplication) throws(Error) {
     let view = scope.surface(device, macos.Rect(x: 0.0, y: 0.0, width: 320.0, height: 180.0));
     try {
         let format = view.setPixelFormat(macos.pixelBGRA8Srgb);
+        let anchored = view.setSurfaceStretching(false);
         let root = scope.window.contentView();
         let attached = root.addSubview(view);
         let clock = view.displayClock(240);

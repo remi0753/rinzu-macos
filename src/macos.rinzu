@@ -1226,6 +1226,13 @@ class View {
         return checked(Int(rawSurfaceOpaque(self.handle, isOpaque)), "macos.surface.setOpaque");
     }
 
+    /// By default a Metal surface stretches the last frame to fill new bounds.
+    /// Pass false to keep it at the top left at its original scale and clip overflow.
+    /// The next drawable still uses the new backing size.
+    fn setSurfaceStretching(self: View, enabled: Bool) -> Int {
+        return checked(Int(rawSurfaceStretching(self.handle, enabled)), "macos.surface.setStretching");
+    }
+
     /// Fill the uncovered area while a live resize preview keeps its original size.
     fn setLiveResizeBackground(self: View, background: Color) -> Int {
         return checked(
@@ -2317,6 +2324,8 @@ native {
     fn rawSurfaceFormat(view: ViewHandle, format: Int) -> CInt symbol "rinzu_macos_surface_format";
 
     fn rawSurfaceOpaque(view: ViewHandle, isOpaque: CBool) -> CInt symbol "rinzu_macos_surface_opaque";
+
+    fn rawSurfaceStretching(view: ViewHandle, enabled: CBool) -> CInt symbol "rinzu_macos_surface_stretching";
 
     fn rawSurfaceResizeBackground(view: ViewHandle, background: Color)
         -> CInt symbol "rinzu_macos_surface_live_resize_background";

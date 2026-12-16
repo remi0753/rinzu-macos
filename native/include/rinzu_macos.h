@@ -331,6 +331,7 @@ int32_t rinzu_macos_sampler_destroy(void *sampler);
 int32_t rinzu_macos_rotation2d(double radians, struct MacTransform2D *output);
 int32_t rinzu_macos_surface_format(void *view, int64_t format);
 int32_t rinzu_macos_surface_opaque(void *view, _Bool opaque);
+int32_t rinzu_macos_surface_stretching(void *view, _Bool enabled);
 int32_t rinzu_macos_surface_live_resize_background(void *view, const struct MacColor *color);
 int64_t rinzu_macos_surface_pixel_format(void *view);
 int32_t rinzu_macos_surface_size(void *view, struct MacRect *output);

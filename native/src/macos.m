@@ -230,6 +230,7 @@ enum { RZ_PRESENTATION_LIMIT = 64 };
 @property(nonatomic, strong) CALayer *resizeRight, *resizeBelow;
 @property(nonatomic, strong) NSColor *resizeBackground;
 @property(nonatomic) BOOL holdingResizeContents;
+@property(nonatomic) BOOL savedSurfaceClipping;
 @property(nonatomic) int widgetKind;
 @property(nonatomic) int64_t action, snapshotToken;
 @property(nonatomic) BOOL updating, enabled, marking;
@@ -6104,6 +6105,39 @@ int32_t rinzu_macos_surface_opaque(void *raw, _Bool opaque) {
     }
   }
 }
+int32_t rinzu_macos_surface_stretching(void *raw, _Bool enabled) {
+  @autoreleasepool {
+    @try {
+      RZMacView *view = (RZMacView *)lookup(raw, RZ_VIEW);
+      if (!view)
+        return missing();
+      CAMetalLayer *layer = view.metalLayer;
+      if (!layer)
+        return fail(RZ_ARGUMENT, @"stretching requires a Metal surface");
+      if (!accepting(view))
+        return fail(RZ_BUSY, @"surface is closing");
+      CALayerContentsGravity gravity = enabled ? kCAGravityResize : kCAGravityTopLeft;
+      if ([layer.contentsGravity isEqualToString:gravity])
+        return 0;
+      // Bounds can change before the next drawable is presented. This policy
+      // affects the current contents only, leaving drawable sizing and timing alone.
+      [CATransaction begin];
+      @try {
+        [CATransaction setDisableActions:YES];
+        if (!enabled)
+          view.savedSurfaceClipping = layer.masksToBounds;
+        layer.contentsGravity = gravity;
+        layer.masksToBounds = enabled ? view.savedSurfaceClipping : YES;
+      } @finally {
+        [CATransaction commit];
+      }
+      return 0;
+    } @catch (NSException *exception) {
+      return caught(exception);
+    }
+  }
+}
+
 int64_t rinzu_macos_surface_pixel_format(void *raw) {
   @autoreleasepool {
     RZMacView *view = (RZMacView *)lookup(raw, RZ_VIEW);

@@ -97,6 +97,13 @@ identifies the active source and exposes native timestamps/period. Paused, idle
 and hidden readers have no active display callback. Neither clock promises an
 exact callback rate under system load.
 
+A Metal surface stretches its last frame to fill new bounds by default.
+Use `view.setSurfaceStretching(false)` to keep that frame at its original scale
+in the top left and clip any overflow until the next frame arrives. This applies
+to programmatic layout changes as well as window resizing. It works independently
+of `Window.setLiveResizePreview`, which defers drawing during a drag.
+Call `view.setSurfaceStretching(true)` to restore stretching.
+
 `Window.setTransparentBackground` controls window composition and restores its
 previous background when disabled. Titled windows use a nearly clear backing
 to keep the native title bar drawn. Borderless windows use a clear backing.
