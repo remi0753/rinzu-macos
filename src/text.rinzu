@@ -1,5 +1,7 @@
 import rinzu.bytes;
 import rinzu.error;
+import rinzu.float;
+import rinzu.int;
 import rinzu.json;
 import rinzu.list;
 import rinzu.string;
@@ -82,21 +84,15 @@ fn validateFont(info: FontInfo) throws(Error) {
     if info.version != 1
         || !validName(info.postscriptName)
         || !validName(info.family)
-        || !(info.size >= 1.0 && info.size <= 512.0)
-        || info.traits < 0
-        || info.traits > 15
+        || !rinzu.float.between(info.size, 1.0, 512.0)
+        || !rinzu.int.between(info.traits, 0, 15)
         || rinzu.list.length(info.axes) > 64 {
         throw error(-7804, "macos.font.snapshot");
     }
     for axis in info.axes {
-        if axis.identifier < 0
-            || axis.identifier > 4294967295
-            || !(
-                axis.minimum <= axis.initial
-                    && axis.initial <= axis.maximum
-                    && axis.minimum <= axis.value
-                    && axis.value <= axis.maximum
-            ) {
+        if !rinzu.int.between(axis.identifier, 0, 4294967295)
+            || !rinzu.float.between(axis.initial, axis.minimum, axis.maximum)
+            || !rinzu.float.between(axis.value, axis.minimum, axis.maximum) {
             throw error(-7804, "macos.font.axis");
         }
     }
@@ -116,7 +112,7 @@ fn fontCatalog(bytes: ByteArray) throws(Error) -> FontCatalog {
         throw error(-7804, "macos.font.catalog");
     }
     for face in value.faces {
-        if !validName(face.postscriptName) || !validName(face.family) || face.traits < 0 || face.traits > 15 {
+        if !validName(face.postscriptName) || !validName(face.family) || !rinzu.int.between(face.traits, 0, 15) {
             throw error(-7804, "macos.font.descriptor");
         }
     }
@@ -127,16 +123,15 @@ fn textShape(bytes: ByteArray) throws(Error) -> TextShape {
     bounded(bytes);
     let value = rinzu.json.parseWithTy<TextShape>(bytes);
     if value.version != 1
-        || value.utf16Length < 0
-        || value.utf16Length > 65536
-        || !(value.advance >= 0.0 && value.advance <= 8192.0)
+        || !rinzu.int.between(value.utf16Length, 0, 65536)
+        || !rinzu.float.between(value.advance, 0.0, 8192.0)
         || rinzu.list.length(value.runs) > 4096 {
         throw error(-7804, "macos.text.shape");
     }
     var count = 0;
     for run in value.runs {
         validateFont(run.font);
-        if run.start < 0 || run.end < run.start || run.end > value.utf16Length {
+        if !rinzu.int.validRange(run.start, run.end, value.utf16Length) {
             throw error(-7804, "macos.text.runRange");
         }
         count = count + rinzu.list.length(run.glyphs);
@@ -144,8 +139,7 @@ fn textShape(bytes: ByteArray) throws(Error) -> TextShape {
             throw error(-7804, "macos.text.glyphLimit");
         }
         for glyph in run.glyphs {
-            if glyph.identity < 0
-                || glyph.identity > 65535
+            if !rinzu.int.between(glyph.identity, 0, 65535)
                 || glyph.start < run.start
                 || glyph.end <= glyph.start
                 || glyph.end > run.end {

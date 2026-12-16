@@ -1,32 +1,33 @@
 import rinzu.io;
-import rinzu.stream;
-import rinzu.bytes as bytesApi;
 import rinzu.error as err;
 import rinzu.string as textApi;
 
-/// Read plain UTF8 with a 1 MiB bound; the enclosing Owner recovers unreceived opens.
-async fn readDocument(path: String) -> String {
-    let input = await rinzu.stream.openFile(path);
+/// Keep the SDK's file limits and native error codes at the macOS boundary.
+async fn readBounded(path: String, maximum: Int, code: Int, message: String) -> ByteArray {
     try {
-        var data = bytesApi.from(b"");
-        while true {
-            switch await rinzu.stream.next(input) {
-                case Option.None: {
-                    return textApi.decodeUtf8(data);
-                }
-                case Option.Some(bytes): {
-                    if bytesApi.length(data) + bytesApi.length(bytes) > 1048576 {
-                        throw err.create(-7820, "document.textLimit");
-                    }
-                    data = bytesApi.concat(data, bytes);
-                }
+        return await rinzu.io.readBytes(path, maximum);
+    }
+    catch [limit: rinzu.io.ReadLimitExceeded] {
+        throw err.create(code, message);
+    }
+    catch [failure: rinzu.io.FileOperationFailed] {
+        switch failure.cause {
+            case Option.Some(cause): {
+                throw cause;
+            }
+            case Option.None: {
+                rethrow [failure];
             }
         }
-        throw err.create(-7820, "document.unreachable");
     }
-    finally {
-        let closed = await rinzu.stream.close(input);
+    catch errors {
+        rethrow errors;
     }
+}
+
+/// Read plain UTF-8 up to 1 MiB, preserving NULs and line endings.
+async fn readDocument(path: String) -> String {
+    return textApi.decodeUtf8(await readBounded(path, 1048576, -7820, "document.textLimit"));
 }
 
 /// Unique sibling temporary file -> bounded writes -> fsync -> atomic rename -> close.
@@ -37,22 +38,7 @@ async fn saveDocument(path: String, text: String) -> Int {
     }
     let output = await rinzu.io.openTemporary(f"{path}.rinzu-XXXXXX");
     try {
-        let data = textApi.encodeUtf8(text);
-        var index = 0;
-        while index < bytesApi.length(data) {
-            var end = index + 65536;
-            if end > bytesApi.length(data) {
-                end = bytesApi.length(data);
-            }
-            switch bytesApi.slice(data, index, end) {
-                case Option.None: {
-                    throw err.create(-7820, "document.saveSlice");
-                }
-                case Option.Some(chunk): {
-                    index = index + await rinzu.io.writeAll(output, chunk);
-                }
-            }
-        }
+        let written = await rinzu.io.writeChunks(output, textApi.encodeUtf8(text));
         let flushed = await rinzu.io.flush(output);
         return await rinzu.io.installTemporary(output, path);
     }
@@ -61,5 +47,6 @@ async fn saveDocument(path: String, text: String) -> Int {
     }
 }
 
+export readBounded;
 export readDocument;
 export saveDocument;

@@ -1,10 +1,11 @@
+import rinzu.float;
 import rinzu.timer;
 import rinzu.macos;
 import rinzu.process;
 import rinzu.stdio;
 import rinzu.bytes as bytesApi;
 import rinzu.core;
-import rinzu.error as err;
+import rinzu.option;
 
 class Viewer {
     const device: rinzu.macos.Device,
@@ -18,14 +19,7 @@ class Viewer {
     loading: Bool
 
     private fn canvasNow(self: Viewer) -> rinzu.macos.Canvas2D {
-        switch self.canvas {
-            case Option.Some(canvas): {
-                return canvas;
-            }
-            case Option.None: {
-                throw err.create(-7803, "viewer canvas is not ready");
-            }
-        }
+        return rinzu.option.requireWithCode(self.canvas, -7803, "viewer canvas is not ready");
     }
 
     fn changed(self: Viewer) {
@@ -34,15 +28,9 @@ class Viewer {
     }
 
     private fn fitScale(self: Viewer, size: rinzu.macos.Rect, info: rinzu.macos.TextureInfo) -> Float {
-        var scale = (size.width - 32.0) / Float(info.width);
+        let horizontal = (size.width - 32.0) / Float(info.width);
         let vertical = (size.height - 32.0) / Float(info.height);
-        if scale > vertical {
-            scale = vertical;
-        }
-        if scale < 0.001 {
-            scale = 0.001;
-        }
-        return scale;
+        return rinzu.float.maximum(0.001, rinzu.float.minimum(horizontal, vertical));
     }
 
     fn zoomBy(self: Viewer, factor: Float) {
@@ -53,13 +41,7 @@ class Viewer {
             self.zoom = self.fitScale(size, info);
         }
         self.fit = false;
-        self.zoom = self.zoom * factor;
-        if self.zoom < 0.0001 {
-            self.zoom = 0.0001;
-        }
-        if self.zoom > 65536.0 {
-            self.zoom = 65536.0;
-        }
+        self.zoom = rinzu.float.clamp(self.zoom * factor, 0.0001, 65536.0);
         self.changed();
     }
 

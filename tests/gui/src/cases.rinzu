@@ -369,7 +369,7 @@ async fn run(mode: String) {
                     let failureDone = await rinzu.macos.application("Job failure", 320.0, 200.0, failureBody);
                 }
                 catch errors {
-                    switch rinzu.list.get(errors, 0) {
+                    switch rinzu.list.first(errors) {
                         case Option.Some(problem): {
                             rinzu.testing.assertEqual<String>(
                                 err.message(problem),
@@ -389,7 +389,7 @@ async fn run(mode: String) {
                     let overflowDone = await rinzu.macos.application("Event overflow", 320.0, 200.0, overflowBody);
                 }
                 catch overflowErrors {
-                    let first = rinzu.list.get(overflowErrors, 0);
+                    let first = rinzu.list.first(overflowErrors);
                     let status = rinzu.option.andThen(
                         first,
                         fn (problem: Error) -> Option<Int> {

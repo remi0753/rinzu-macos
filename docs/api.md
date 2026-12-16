@@ -8,7 +8,7 @@ Generate the machine-readable snapshot with `rinzu api . --output api.json`.
 
 ## rinzu.macos.AlertOptions
 
-class · [source](../src/macos.rinzu#L1361).
+class · [source](../src/macos.rinzu#L1358).
 
 ```rinzu
 class AlertOptions
@@ -18,7 +18,7 @@ Button roles are one-based. Use zero to omit a role.
 
 ### field title
 
-[source](../src/macos.rinzu#L1362).
+[source](../src/macos.rinzu#L1359).
 
 ```rinzu
 title: String
@@ -26,7 +26,7 @@ title: String
 
 ### field message
 
-[source](../src/macos.rinzu#L1363).
+[source](../src/macos.rinzu#L1360).
 
 ```rinzu
 message: String
@@ -34,7 +34,7 @@ message: String
 
 ### field buttons
 
-[source](../src/macos.rinzu#L1364).
+[source](../src/macos.rinzu#L1361).
 
 ```rinzu
 buttons: List<String>
@@ -42,7 +42,7 @@ buttons: List<String>
 
 ### field style
 
-[source](../src/macos.rinzu#L1365).
+[source](../src/macos.rinzu#L1362).
 
 ```rinzu
 style: Int
@@ -50,7 +50,7 @@ style: Int
 
 ### field defaultButton
 
-[source](../src/macos.rinzu#L1366).
+[source](../src/macos.rinzu#L1363).
 
 ```rinzu
 defaultButton: Int
@@ -58,7 +58,7 @@ defaultButton: Int
 
 ### field cancelButton
 
-[source](../src/macos.rinzu#L1367).
+[source](../src/macos.rinzu#L1364).
 
 ```rinzu
 cancelButton: Int
@@ -70,7 +70,7 @@ Checked type: `fn(String,String,List<String>)->AlertOptions`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L1369).
+method · [source](../src/macos.rinzu#L1366).
 
 ```rinzu
 fn create(title: String, message: String, buttons: List<String>) -> AlertOptions
@@ -78,7 +78,7 @@ fn create(title: String, message: String, buttons: List<String>) -> AlertOptions
 
 ## rinzu.macos.ApplicationOptions
 
-class · [source](../src/macos.rinzu#L3418).
+class · [source](../src/macos.rinzu#L3415).
 
 ```rinzu
 class ApplicationOptions
@@ -86,7 +86,7 @@ class ApplicationOptions
 
 ### field window
 
-[source](../src/macos.rinzu#L3419).
+[source](../src/macos.rinzu#L3416).
 
 ```rinzu
 const window: WindowOptions
@@ -94,7 +94,7 @@ const window: WindowOptions
 
 ### field activationPolicy
 
-[source](../src/macos.rinzu#L3420).
+[source](../src/macos.rinzu#L3417).
 
 ```rinzu
 activationPolicy: Int
@@ -102,7 +102,7 @@ activationPolicy: Int
 
 ### field signals
 
-[source](../src/macos.rinzu#L3421).
+[source](../src/macos.rinzu#L3418).
 
 ```rinzu
 signals: Bool
@@ -110,7 +110,7 @@ signals: Bool
 
 ### field recoverEventOverflow
 
-[source](../src/macos.rinzu#L3422).
+[source](../src/macos.rinzu#L3419).
 
 ```rinzu
 recoverEventOverflow: Bool
@@ -122,7 +122,7 @@ Checked type: `fn(Float,Float)->ApplicationOptions`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L3424).
+method · [source](../src/macos.rinzu#L3421).
 
 ```rinzu
 fn create(width: Float, height: Float) -> ApplicationOptions
@@ -130,7 +130,7 @@ fn create(width: Float, height: Float) -> ApplicationOptions
 
 ## rinzu.macos.Batch2D
 
-class · [source](../src/macos.rinzu#L4530).
+class · [source](../src/macos.rinzu#L4509).
 
 ```rinzu
 class Batch2D
@@ -141,7 +141,7 @@ Reset only after the command using its vertex buffer has physically settled.
 
 ### field vertices
 
-[source](../src/macos.rinzu#L4531).
+[source](../src/macos.rinzu#L4510).
 
 ```rinzu
 const vertices: Buffer
@@ -149,7 +149,7 @@ const vertices: Buffer
 
 ### field rgba
 
-[source](../src/macos.rinzu#L4532).
+[source](../src/macos.rinzu#L4511).
 
 ```rinzu
 const rgba: RenderPipeline
@@ -157,7 +157,7 @@ const rgba: RenderPipeline
 
 ### field bgra
 
-[source](../src/macos.rinzu#L4533).
+[source](../src/macos.rinzu#L4512).
 
 ```rinzu
 const bgra: RenderPipeline
@@ -165,7 +165,7 @@ const bgra: RenderPipeline
 
 ### field rgbaSrgb
 
-[source](../src/macos.rinzu#L4534).
+[source](../src/macos.rinzu#L4513).
 
 ```rinzu
 const rgbaSrgb: RenderPipeline
@@ -173,7 +173,7 @@ const rgbaSrgb: RenderPipeline
 
 ### field bgraSrgb
 
-[source](../src/macos.rinzu#L4535).
+[source](../src/macos.rinzu#L4514).
 
 ```rinzu
 const bgraSrgb: RenderPipeline
@@ -181,7 +181,7 @@ const bgraSrgb: RenderPipeline
 
 ### field rgbaStraight
 
-[source](../src/macos.rinzu#L4536).
+[source](../src/macos.rinzu#L4515).
 
 ```rinzu
 const rgbaStraight: RenderPipeline
@@ -189,7 +189,7 @@ const rgbaStraight: RenderPipeline
 
 ### field bgraStraight
 
-[source](../src/macos.rinzu#L4537).
+[source](../src/macos.rinzu#L4516).
 
 ```rinzu
 const bgraStraight: RenderPipeline
@@ -197,7 +197,7 @@ const bgraStraight: RenderPipeline
 
 ### field rgbaUnormStraight
 
-[source](../src/macos.rinzu#L4538).
+[source](../src/macos.rinzu#L4517).
 
 ```rinzu
 const rgbaUnormStraight: RenderPipeline
@@ -205,7 +205,7 @@ const rgbaUnormStraight: RenderPipeline
 
 ### field bgraUnormStraight
 
-[source](../src/macos.rinzu#L4539).
+[source](../src/macos.rinzu#L4518).
 
 ```rinzu
 const bgraUnormStraight: RenderPipeline
@@ -213,7 +213,7 @@ const bgraUnormStraight: RenderPipeline
 
 ### field nearest
 
-[source](../src/macos.rinzu#L4540).
+[source](../src/macos.rinzu#L4519).
 
 ```rinzu
 const nearest: Sampler
@@ -221,7 +221,7 @@ const nearest: Sampler
 
 ### field linear
 
-[source](../src/macos.rinzu#L4541).
+[source](../src/macos.rinzu#L4520).
 
 ```rinzu
 const linear: Sampler
@@ -229,7 +229,7 @@ const linear: Sampler
 
 ### field white
 
-[source](../src/macos.rinzu#L4542).
+[source](../src/macos.rinzu#L4521).
 
 ```rinzu
 const white: Texture
@@ -237,7 +237,7 @@ const white: Texture
 
 ### field command
 
-[source](../src/macos.rinzu#L4543).
+[source](../src/macos.rinzu#L4522).
 
 ```rinzu
 const command: Command
@@ -245,7 +245,7 @@ const command: Command
 
 ### field capacity
 
-[source](../src/macos.rinzu#L4544).
+[source](../src/macos.rinzu#L4523).
 
 ```rinzu
 const capacity: Int
@@ -253,7 +253,7 @@ const capacity: Int
 
 ### field width
 
-[source](../src/macos.rinzu#L4545).
+[source](../src/macos.rinzu#L4524).
 
 ```rinzu
 width: Int
@@ -261,7 +261,7 @@ width: Int
 
 ### field height
 
-[source](../src/macos.rinzu#L4546).
+[source](../src/macos.rinzu#L4525).
 
 ```rinzu
 height: Int
@@ -269,7 +269,7 @@ height: Int
 
 ### field count
 
-[source](../src/macos.rinzu#L4547).
+[source](../src/macos.rinzu#L4526).
 
 ```rinzu
 count: Int
@@ -277,7 +277,7 @@ count: Int
 
 ### field draws
 
-[source](../src/macos.rinzu#L4548).
+[source](../src/macos.rinzu#L4527).
 
 ```rinzu
 draws: List<BatchDraw2D>
@@ -285,7 +285,7 @@ draws: List<BatchDraw2D>
 
 ### field transform
 
-[source](../src/macos.rinzu#L4549).
+[source](../src/macos.rinzu#L4528).
 
 ```rinzu
 transform: Transform2D
@@ -293,7 +293,7 @@ transform: Transform2D
 
 ### field clip
 
-[source](../src/macos.rinzu#L4550).
+[source](../src/macos.rinzu#L4529).
 
 ```rinzu
 clip: Scissor
@@ -301,7 +301,7 @@ clip: Scissor
 
 ### field filter
 
-[source](../src/macos.rinzu#L4551).
+[source](../src/macos.rinzu#L4530).
 
 ```rinzu
 filter: Int
@@ -309,7 +309,7 @@ filter: Int
 
 ### field closed
 
-[source](../src/macos.rinzu#L4552).
+[source](../src/macos.rinzu#L4531).
 
 ```rinzu
 closed: Bool
@@ -317,7 +317,7 @@ closed: Bool
 
 ### field rendering
 
-[source](../src/macos.rinzu#L4553).
+[source](../src/macos.rinzu#L4532).
 
 ```rinzu
 rendering: Bool
@@ -329,7 +329,7 @@ Checked type: `fn(Batch2D)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4846).
+method · [source](../src/macos.rinzu#L4812).
 
 ```rinzu
 fn destroy(self: Batch2D)
@@ -341,7 +341,7 @@ Checked type: `fn(Batch2D)->Int`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L4696).
+method · [source](../src/macos.rinzu#L4671).
 
 ```rinzu
 fn drawCallCount(self: Batch2D) -> Int
@@ -353,7 +353,7 @@ Checked type: `fn(Batch2D,Command,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4701).
+method · [source](../src/macos.rinzu#L4676).
 
 ```rinzu
 fn encode(self: Batch2D, command: Command, format: Int) -> Int
@@ -367,7 +367,7 @@ Checked type: `fn(Batch2D,Rect,Color)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4612).
+method · [source](../src/macos.rinzu#L4587).
 
 ```rinzu
 fn fillRect(self: Batch2D, destination: Rect, color: Color)
@@ -379,7 +379,7 @@ Checked type: `fn(Batch2D,Texture,Rect,Color)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4630).
+method · [source](../src/macos.rinzu#L4605).
 
 ```rinzu
 fn image(self: Batch2D, texture: Texture, destination: Rect, tint: Color)
@@ -391,7 +391,7 @@ Checked type: `fn(Batch2D,Texture,Rect,Rect,Color)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4636).
+method · [source](../src/macos.rinzu#L4611).
 
 ```rinzu
 fn imageRegion(self: Batch2D, texture: Texture, destination: Rect, uv: Rect, tint: Color)
@@ -406,7 +406,7 @@ Checked type: `async(Batch2D,View,Color)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4766).
+method · [source](../src/macos.rinzu#L4732).
 
 ```rinzu
 async fn render(self: Batch2D, surface: View, clear: Color) -> Int
@@ -420,7 +420,7 @@ Checked type: `async(Batch2D,Texture,Color)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4800).
+method · [source](../src/macos.rinzu#L4766).
 
 ```rinzu
 async fn renderTexture(self: Batch2D, texture: Texture, clear: Color) -> Int
@@ -434,7 +434,7 @@ Checked type: `fn(Batch2D,Int,Int)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4555).
+method · [source](../src/macos.rinzu#L4534).
 
 ```rinzu
 fn reset(self: Batch2D, width: Int, height: Int)
@@ -446,7 +446,7 @@ Checked type: `fn(Batch2D,Scissor)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4583).
+method · [source](../src/macos.rinzu#L4562).
 
 ```rinzu
 fn setClip(self: Batch2D, clip: Scissor)
@@ -458,7 +458,7 @@ Checked type: `fn(Batch2D,Int)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4601).
+method · [source](../src/macos.rinzu#L4576).
 
 ```rinzu
 fn setFilter(self: Batch2D, filter: Int)
@@ -470,7 +470,7 @@ Checked type: `fn(Batch2D,Transform2D)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4575).
+method · [source](../src/macos.rinzu#L4554).
 
 ```rinzu
 fn setTransform(self: Batch2D, transform: Transform2D)
@@ -482,7 +482,7 @@ Checked type: `fn(Batch2D,Text2D,Float,Float,Color)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4617).
+method · [source](../src/macos.rinzu#L4592).
 
 ```rinzu
 fn text(self: Batch2D, text: Text2D, x: Float, y: Float, tint: Color)
@@ -492,7 +492,7 @@ Coordinates use the current batch transform. TextMetrics uses font points.
 
 ## rinzu.macos.BatchDraw2D
 
-class · [source](../src/macos.rinzu#L4518).
+class · [source](../src/macos.rinzu#L4497).
 
 ```rinzu
 class BatchDraw2D
@@ -502,7 +502,7 @@ A contiguous draw span. Constructed by Batch2D; do not mutate batch storage.
 
 ### field texture
 
-[source](../src/macos.rinzu#L4519).
+[source](../src/macos.rinzu#L4498).
 
 ```rinzu
 const texture: Texture
@@ -510,7 +510,7 @@ const texture: Texture
 
 ### field textureId
 
-[source](../src/macos.rinzu#L4520).
+[source](../src/macos.rinzu#L4499).
 
 ```rinzu
 const textureId: Int
@@ -518,7 +518,7 @@ const textureId: Int
 
 ### field sampler
 
-[source](../src/macos.rinzu#L4521).
+[source](../src/macos.rinzu#L4500).
 
 ```rinzu
 const sampler: Sampler
@@ -526,7 +526,7 @@ const sampler: Sampler
 
 ### field filter
 
-[source](../src/macos.rinzu#L4522).
+[source](../src/macos.rinzu#L4501).
 
 ```rinzu
 const filter: Int
@@ -534,7 +534,7 @@ const filter: Int
 
 ### field clip
 
-[source](../src/macos.rinzu#L4523).
+[source](../src/macos.rinzu#L4502).
 
 ```rinzu
 const clip: Scissor
@@ -542,7 +542,7 @@ const clip: Scissor
 
 ### field first
 
-[source](../src/macos.rinzu#L4524).
+[source](../src/macos.rinzu#L4503).
 
 ```rinzu
 const first: Int
@@ -550,7 +550,7 @@ const first: Int
 
 ### field count
 
-[source](../src/macos.rinzu#L4525).
+[source](../src/macos.rinzu#L4504).
 
 ```rinzu
 count: Int
@@ -558,7 +558,7 @@ count: Int
 
 ## rinzu.macos.Buffer
 
-class · [source](../src/macos.rinzu#L15).
+class · [source](../src/macos.rinzu#L18).
 
 ```rinzu
 class Buffer
@@ -566,7 +566,7 @@ class Buffer
 
 ### field handle
 
-[source](../src/macos.rinzu#L16).
+[source](../src/macos.rinzu#L19).
 
 ```rinzu
 const handle: BufferHandle
@@ -578,7 +578,7 @@ Checked type: `fn(Buffer)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L30).
+method · [source](../src/macos.rinzu#L33).
 
 ```rinzu
 fn destroy(self: Buffer) -> Int
@@ -590,7 +590,7 @@ Checked type: `fn(Buffer,Int,Int)->ByteArray`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L25).
+method · [source](../src/macos.rinzu#L28).
 
 ```rinzu
 fn read(self: Buffer, offset: Int, length: Int) -> ByteArray
@@ -602,7 +602,7 @@ Checked type: `fn(Buffer,Int,ByteArray)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L18).
+method · [source](../src/macos.rinzu#L21).
 
 ```rinzu
 fn write(self: Buffer, offset: Int, bytes: ByteArray) -> Int
@@ -614,7 +614,7 @@ Checked type: `fn(Buffer,Int,Quad2D)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L38).
+method · [source](../src/macos.rinzu#L41).
 
 ```rinzu
 fn writeQuad2D(self: Buffer, index: Int, quad: Quad2D) -> Int
@@ -626,7 +626,7 @@ Checked type: `fn(Buffer,Int,Vertex2D)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L34).
+method · [source](../src/macos.rinzu#L37).
 
 ```rinzu
 fn writeVertex2D(self: Buffer, index: Int, vertex: Vertex2D) -> Int
@@ -636,7 +636,7 @@ fn writeVertex2D(self: Buffer, index: Int, vertex: Vertex2D) -> Int
 
 Checked type: `BufferHandle`.
 
-opaque · [source](../src/macos.rinzu#L1658).
+opaque · [source](../src/macos.rinzu#L1655).
 
 ```rinzu
 opaque BufferHandle;
@@ -644,7 +644,7 @@ opaque BufferHandle;
 
 ## rinzu.macos.Button
 
-class · [source](../src/macos.rinzu#L3626).
+class · [source](../src/macos.rinzu#L3623).
 
 ```rinzu
 class Button
@@ -652,7 +652,7 @@ class Button
 
 ### field view
 
-[source](../src/macos.rinzu#L3627).
+[source](../src/macos.rinzu#L3624).
 
 ```rinzu
 const view: View
@@ -664,7 +664,7 @@ Checked type: `fn(Button)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3633).
+method · [source](../src/macos.rinzu#L3630).
 
 ```rinzu
 fn destroy(self: Button) -> Int
@@ -676,7 +676,7 @@ Checked type: `fn(Button)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3629).
+method · [source](../src/macos.rinzu#L3626).
 
 ```rinzu
 fn identity(self: Button) -> Int
@@ -688,7 +688,7 @@ Checked type: `fn(Button,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3637).
+method · [source](../src/macos.rinzu#L3634).
 
 ```rinzu
 fn setEnabled(self: Button, enabled: Bool) -> Int
@@ -700,7 +700,7 @@ Checked type: `fn(Button,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3645).
+method · [source](../src/macos.rinzu#L3642).
 
 ```rinzu
 fn setText(self: Button, value: String) -> Int
@@ -712,7 +712,7 @@ Checked type: `fn(Button)->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3641).
+method · [source](../src/macos.rinzu#L3638).
 
 ```rinzu
 fn text(self: Button) -> String
@@ -720,7 +720,7 @@ fn text(self: Button) -> String
 
 ## rinzu.macos.Canvas2D
 
-class · [source](../src/macos.rinzu#L4956).
+class · [source](../src/macos.rinzu#L4922).
 
 ```rinzu
 class Canvas2D
@@ -728,7 +728,7 @@ class Canvas2D
 
 ### field view
 
-[source](../src/macos.rinzu#L4957).
+[source](../src/macos.rinzu#L4923).
 
 ```rinzu
 const view: View
@@ -736,7 +736,7 @@ const view: View
 
 ### field viewId
 
-[source](../src/macos.rinzu#L4958).
+[source](../src/macos.rinzu#L4924).
 
 ```rinzu
 const viewId: Int
@@ -744,7 +744,7 @@ const viewId: Int
 
 ### field clock
 
-[source](../src/macos.rinzu#L4959).
+[source](../src/macos.rinzu#L4925).
 
 ```rinzu
 const clock: FrameClock
@@ -752,7 +752,7 @@ const clock: FrameClock
 
 ### field batch
 
-[source](../src/macos.rinzu#L4960).
+[source](../src/macos.rinzu#L4926).
 
 ```rinzu
 const batch: Batch2D
@@ -760,7 +760,7 @@ const batch: Batch2D
 
 ### field task
 
-[source](../src/macos.rinzu#L4961).
+[source](../src/macos.rinzu#L4927).
 
 ```rinzu
 task: Option<UiTask>
@@ -768,7 +768,7 @@ task: Option<UiTask>
 
 ### field clear
 
-[source](../src/macos.rinzu#L4962).
+[source](../src/macos.rinzu#L4928).
 
 ```rinzu
 clear: Color
@@ -776,7 +776,7 @@ clear: Color
 
 ### field frames
 
-[source](../src/macos.rinzu#L4963).
+[source](../src/macos.rinzu#L4929).
 
 ```rinzu
 frames: Int
@@ -784,7 +784,7 @@ frames: Int
 
 ### field drawing
 
-[source](../src/macos.rinzu#L4964).
+[source](../src/macos.rinzu#L4930).
 
 ```rinzu
 drawing: Bool
@@ -792,7 +792,7 @@ drawing: Bool
 
 ### field stopped
 
-[source](../src/macos.rinzu#L4965).
+[source](../src/macos.rinzu#L4931).
 
 ```rinzu
 stopped: Bool
@@ -800,7 +800,7 @@ stopped: Bool
 
 ### field disposed
 
-[source](../src/macos.rinzu#L4966).
+[source](../src/macos.rinzu#L4932).
 
 ```rinzu
 disposed: Bool
@@ -812,7 +812,7 @@ Checked type: `fn(Canvas2D)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4968).
+method · [source](../src/macos.rinzu#L4934).
 
 ```rinzu
 fn invalidate(self: Canvas2D) -> Int
@@ -824,7 +824,7 @@ Checked type: `fn(Canvas2D,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4975).
+method · [source](../src/macos.rinzu#L4941).
 
 ```rinzu
 fn setAnimating(self: Canvas2D, enabled: Bool) -> Int
@@ -836,7 +836,7 @@ Checked type: `fn(Canvas2D,Color)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4982).
+method · [source](../src/macos.rinzu#L4948).
 
 ```rinzu
 fn setClear(self: Canvas2D, color: Color)
@@ -848,7 +848,7 @@ Checked type: `fn(Canvas2D)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4987).
+method · [source](../src/macos.rinzu#L4953).
 
 ```rinzu
 fn stop(self: Canvas2D)
@@ -856,7 +856,7 @@ fn stop(self: Canvas2D)
 
 ## rinzu.macos.CanvasOptions
 
-class · [source](../src/macos.rinzu#L4936).
+class · [source](../src/macos.rinzu#L4902).
 
 ```rinzu
 class CanvasOptions
@@ -864,7 +864,7 @@ class CanvasOptions
 
 ### field capacity
 
-[source](../src/macos.rinzu#L4937).
+[source](../src/macos.rinzu#L4903).
 
 ```rinzu
 capacity: Int
@@ -872,7 +872,7 @@ capacity: Int
 
 ### field fps
 
-[source](../src/macos.rinzu#L4938).
+[source](../src/macos.rinzu#L4904).
 
 ```rinzu
 fps: Int
@@ -880,7 +880,7 @@ fps: Int
 
 ### field clear
 
-[source](../src/macos.rinzu#L4939).
+[source](../src/macos.rinzu#L4905).
 
 ```rinzu
 clear: Color
@@ -888,7 +888,7 @@ clear: Color
 
 ### field displayPaced
 
-[source](../src/macos.rinzu#L4940).
+[source](../src/macos.rinzu#L4906).
 
 ```rinzu
 displayPaced: Bool
@@ -896,7 +896,7 @@ displayPaced: Bool
 
 ### field pixelFormat
 
-[source](../src/macos.rinzu#L4942).
+[source](../src/macos.rinzu#L4908).
 
 ```rinzu
 pixelFormat: Int
@@ -910,7 +910,7 @@ Checked type: `fn(Int,Int,Color)->CanvasOptions`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L4944).
+method · [source](../src/macos.rinzu#L4910).
 
 ```rinzu
 fn create(capacity: Int, fps: Int, clear: Color) -> CanvasOptions
@@ -918,7 +918,7 @@ fn create(capacity: Int, fps: Int, clear: Color) -> CanvasOptions
 
 ## rinzu.macos.Checkbox
 
-class · [source](../src/macos.rinzu#L3652).
+class · [source](../src/macos.rinzu#L3649).
 
 ```rinzu
 class Checkbox
@@ -926,7 +926,7 @@ class Checkbox
 
 ### field view
 
-[source](../src/macos.rinzu#L3653).
+[source](../src/macos.rinzu#L3650).
 
 ```rinzu
 const view: View
@@ -938,7 +938,7 @@ Checked type: `fn(Checkbox)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3675).
+method · [source](../src/macos.rinzu#L3672).
 
 ```rinzu
 fn checked(self: Checkbox) -> Bool
@@ -950,7 +950,7 @@ Checked type: `fn(Checkbox)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3659).
+method · [source](../src/macos.rinzu#L3656).
 
 ```rinzu
 fn destroy(self: Checkbox) -> Int
@@ -962,7 +962,7 @@ Checked type: `fn(Checkbox)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3655).
+method · [source](../src/macos.rinzu#L3652).
 
 ```rinzu
 fn identity(self: Checkbox) -> Int
@@ -974,7 +974,7 @@ Checked type: `fn(Checkbox,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3680).
+method · [source](../src/macos.rinzu#L3677).
 
 ```rinzu
 fn setChecked(self: Checkbox, value: Bool) -> Int
@@ -986,7 +986,7 @@ Checked type: `fn(Checkbox,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3663).
+method · [source](../src/macos.rinzu#L3660).
 
 ```rinzu
 fn setEnabled(self: Checkbox, enabled: Bool) -> Int
@@ -998,7 +998,7 @@ Checked type: `fn(Checkbox,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3671).
+method · [source](../src/macos.rinzu#L3668).
 
 ```rinzu
 fn setText(self: Checkbox, value: String) -> Int
@@ -1010,7 +1010,7 @@ Checked type: `fn(Checkbox)->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3667).
+method · [source](../src/macos.rinzu#L3664).
 
 ```rinzu
 fn text(self: Checkbox) -> String
@@ -1020,7 +1020,7 @@ fn text(self: Checkbox) -> String
 
 Checked type: `Color`.
 
-native-record · [source](../src/macos.rinzu#L1689).
+native-record · [source](../src/macos.rinzu#L1686).
 
 ```rinzu
 record Color
@@ -1028,7 +1028,7 @@ record Color
 
 ### field red
 
-[source](../src/macos.rinzu#L1690).
+[source](../src/macos.rinzu#L1687).
 
 ```rinzu
 red: Float
@@ -1036,7 +1036,7 @@ red: Float
 
 ### field green
 
-[source](../src/macos.rinzu#L1691).
+[source](../src/macos.rinzu#L1688).
 
 ```rinzu
 green: Float
@@ -1044,7 +1044,7 @@ green: Float
 
 ### field blue
 
-[source](../src/macos.rinzu#L1692).
+[source](../src/macos.rinzu#L1689).
 
 ```rinzu
 blue: Float
@@ -1052,7 +1052,7 @@ blue: Float
 
 ### field alpha
 
-[source](../src/macos.rinzu#L1693).
+[source](../src/macos.rinzu#L1690).
 
 ```rinzu
 alpha: Float
@@ -1060,7 +1060,7 @@ alpha: Float
 
 ## rinzu.macos.Command
 
-class · [source](../src/macos.rinzu#L63).
+class · [source](../src/macos.rinzu#L66).
 
 ```rinzu
 class Command
@@ -1068,7 +1068,7 @@ class Command
 
 ### field handle
 
-[source](../src/macos.rinzu#L64).
+[source](../src/macos.rinzu#L67).
 
 ```rinzu
 const handle: CommandHandle
@@ -1080,7 +1080,7 @@ Checked type: `fn(Command)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L134).
+method · [source](../src/macos.rinzu#L137).
 
 ```rinzu
 fn abandon(self: Command) -> Int
@@ -1092,7 +1092,7 @@ Checked type: `fn(Command,ComputePipeline)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L66).
+method · [source](../src/macos.rinzu#L69).
 
 ```rinzu
 fn beginCompute(self: Command, pipeline: ComputePipeline) -> Int
@@ -1104,7 +1104,7 @@ Checked type: `fn(Command,View,Color)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L70).
+method · [source](../src/macos.rinzu#L73).
 
 ```rinzu
 fn beginRender(self: Command, view: View, clear: Color) -> Int
@@ -1116,7 +1116,7 @@ Checked type: `fn(Command,View,Color,Int,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L76).
+method · [source](../src/macos.rinzu#L79).
 
 ```rinzu
 fn beginRenderMatching(self: Command, view: View, clear: Color, width: Int, height: Int) -> Int
@@ -1131,7 +1131,7 @@ Checked type: `fn(Command,Texture,Color)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L146).
+method · [source](../src/macos.rinzu#L149).
 
 ```rinzu
 fn beginRenderTexture(self: Command, texture: Texture, clear: Color) -> Int
@@ -1143,7 +1143,7 @@ Checked type: `fn(Command)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L130).
+method · [source](../src/macos.rinzu#L133).
 
 ```rinzu
 fn commit(self: Command) -> Int
@@ -1155,7 +1155,7 @@ Checked type: `fn(Command)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L142).
+method · [source](../src/macos.rinzu#L145).
 
 ```rinzu
 fn destroy(self: Command) -> Int
@@ -1167,7 +1167,7 @@ Checked type: `fn(Command,Int,Int,Int,Int,Int,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L108).
+method · [source](../src/macos.rinzu#L111).
 
 ```rinzu
 fn dispatch(self: Command, x: Int, y: Int, z: Int, tx: Int, ty: Int, tz: Int) -> Int
@@ -1179,7 +1179,7 @@ Checked type: `fn(Command,Int,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L112).
+method · [source](../src/macos.rinzu#L115).
 
 ```rinzu
 fn drawTriangles(self: Command, start: Int, count: Int) -> Int
@@ -1191,7 +1191,7 @@ Checked type: `fn(Command,Int,Int,Int,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L117).
+method · [source](../src/macos.rinzu#L120).
 
 ```rinzu
 fn drawTrianglesInstanced(self: Command, start: Int, count: Int, instances: Int, baseInstance: Int) -> Int
@@ -1205,7 +1205,7 @@ Checked type: `fn(Command,Int,Buffer,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L87).
+method · [source](../src/macos.rinzu#L90).
 
 ```rinzu
 fn setComputeBuffer(self: Command, index: Int, buffer: Buffer, offset: Int) -> Int
@@ -1217,7 +1217,7 @@ Checked type: `fn(Command,Int,Sampler)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L174).
+method · [source](../src/macos.rinzu#L177).
 
 ```rinzu
 fn setComputeSampler(self: Command, index: Int, sampler: Sampler) -> Int
@@ -1229,7 +1229,7 @@ Checked type: `fn(Command,Int,Texture)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L159).
+method · [source](../src/macos.rinzu#L162).
 
 ```rinzu
 fn setComputeTexture(self: Command, index: Int, texture: Texture) -> Int
@@ -1241,7 +1241,7 @@ Checked type: `fn(Command,Int,Buffer,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L101).
+method · [source](../src/macos.rinzu#L104).
 
 ```rinzu
 fn setFragmentBuffer(self: Command, index: Int, buffer: Buffer, offset: Int) -> Int
@@ -1253,7 +1253,7 @@ Checked type: `fn(Command,Int,Sampler)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L182).
+method · [source](../src/macos.rinzu#L185).
 
 ```rinzu
 fn setFragmentSampler(self: Command, index: Int, sampler: Sampler) -> Int
@@ -1265,7 +1265,7 @@ Checked type: `fn(Command,Int,Texture)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L167).
+method · [source](../src/macos.rinzu#L170).
 
 ```rinzu
 fn setFragmentTexture(self: Command, index: Int, texture: Texture) -> Int
@@ -1277,7 +1277,7 @@ Checked type: `fn(Command,RenderPipeline)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L83).
+method · [source](../src/macos.rinzu#L86).
 
 ```rinzu
 fn setRenderPipeline(self: Command, pipeline: RenderPipeline) -> Int
@@ -1289,7 +1289,7 @@ Checked type: `fn(Command,Scissor)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L155).
+method · [source](../src/macos.rinzu#L158).
 
 ```rinzu
 fn setScissor(self: Command, scissor: Scissor) -> Int
@@ -1301,7 +1301,7 @@ Checked type: `fn(Command,Int,Buffer,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L94).
+method · [source](../src/macos.rinzu#L97).
 
 ```rinzu
 fn setVertexBuffer(self: Command, index: Int, buffer: Buffer, offset: Int) -> Int
@@ -1313,7 +1313,7 @@ Checked type: `fn(Command,Int,Sampler)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L178).
+method · [source](../src/macos.rinzu#L181).
 
 ```rinzu
 fn setVertexSampler(self: Command, index: Int, sampler: Sampler) -> Int
@@ -1325,7 +1325,7 @@ Checked type: `fn(Command,Int,Texture)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L163).
+method · [source](../src/macos.rinzu#L166).
 
 ```rinzu
 fn setVertexTexture(self: Command, index: Int, texture: Texture) -> Int
@@ -1337,7 +1337,7 @@ Checked type: `fn(Command,Rect)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L151).
+method · [source](../src/macos.rinzu#L154).
 
 ```rinzu
 fn setViewport(self: Command, viewport: Rect) -> Int
@@ -1351,7 +1351,7 @@ Checked type: `fn(Command,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L126).
+method · [source](../src/macos.rinzu#L129).
 
 ```rinzu
 fn tagPresentation(self: Command, tag: Int) -> Int
@@ -1366,7 +1366,7 @@ Checked type: `async(Command)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L138).
+method · [source](../src/macos.rinzu#L141).
 
 ```rinzu
 async fn wait(self: Command) -> Int
@@ -1376,7 +1376,7 @@ async fn wait(self: Command) -> Int
 
 Checked type: `CommandHandle`.
 
-opaque · [source](../src/macos.rinzu#L1676).
+opaque · [source](../src/macos.rinzu#L1673).
 
 ```rinzu
 opaque CommandHandle;
@@ -1384,7 +1384,7 @@ opaque CommandHandle;
 
 ## rinzu.macos.ComputePipeline
 
-class · [source](../src/macos.rinzu#L190).
+class · [source](../src/macos.rinzu#L193).
 
 ```rinzu
 class ComputePipeline
@@ -1392,7 +1392,7 @@ class ComputePipeline
 
 ### field handle
 
-[source](../src/macos.rinzu#L191).
+[source](../src/macos.rinzu#L194).
 
 ```rinzu
 const handle: ComputePipelineHandle
@@ -1404,7 +1404,7 @@ Checked type: `fn(ComputePipeline)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L193).
+method · [source](../src/macos.rinzu#L196).
 
 ```rinzu
 fn destroy(self: ComputePipeline) -> Int
@@ -1414,7 +1414,7 @@ fn destroy(self: ComputePipeline) -> Int
 
 Checked type: `ComputePipelineHandle`.
 
-opaque · [source](../src/macos.rinzu#L1672).
+opaque · [source](../src/macos.rinzu#L1669).
 
 ```rinzu
 opaque ComputePipelineHandle;
@@ -1422,7 +1422,7 @@ opaque ComputePipelineHandle;
 
 ## rinzu.macos.DataColumn
 
-class · [source](../src/macos.rinzu#L5345).
+class · [source](../src/macos.rinzu#L5285).
 
 ```rinzu
 class DataColumn
@@ -1430,7 +1430,7 @@ class DataColumn
 
 ### field title
 
-[source](../src/macos.rinzu#L5346).
+[source](../src/macos.rinzu#L5286).
 
 ```rinzu
 const title: String
@@ -1438,7 +1438,7 @@ const title: String
 
 ### field width
 
-[source](../src/macos.rinzu#L5347).
+[source](../src/macos.rinzu#L5287).
 
 ```rinzu
 const width: Float
@@ -1446,7 +1446,7 @@ const width: Float
 
 ### field sortable
 
-[source](../src/macos.rinzu#L5348).
+[source](../src/macos.rinzu#L5288).
 
 ```rinzu
 const sortable: Bool
@@ -1454,7 +1454,7 @@ const sortable: Bool
 
 ## rinzu.macos.DataRow
 
-class · [source](../src/macos.rinzu#L5368).
+class · [source](../src/macos.rinzu#L5308).
 
 ```rinzu
 class DataRow
@@ -1464,7 +1464,7 @@ IDs are positive and unique. A tree parent must precede its children; zero is a 
 
 ### field id
 
-[source](../src/macos.rinzu#L5369).
+[source](../src/macos.rinzu#L5309).
 
 ```rinzu
 const id: Int
@@ -1472,7 +1472,7 @@ const id: Int
 
 ### field parent
 
-[source](../src/macos.rinzu#L5370).
+[source](../src/macos.rinzu#L5310).
 
 ```rinzu
 const parent: Int
@@ -1480,7 +1480,7 @@ const parent: Int
 
 ### field cells
 
-[source](../src/macos.rinzu#L5371).
+[source](../src/macos.rinzu#L5311).
 
 ```rinzu
 const cells: List<String>
@@ -1490,7 +1490,7 @@ const cells: List<String>
 
 Checked type: `DataState`.
 
-native-record · [source](../src/macos.rinzu#L5264).
+native-record · [source](../src/macos.rinzu#L5204).
 
 ```rinzu
 record DataState
@@ -1498,7 +1498,7 @@ record DataState
 
 ### field rows
 
-[source](../src/macos.rinzu#L5265).
+[source](../src/macos.rinzu#L5205).
 
 ```rinzu
 rows: Int
@@ -1506,7 +1506,7 @@ rows: Int
 
 ### field visibleRows
 
-[source](../src/macos.rinzu#L5266).
+[source](../src/macos.rinzu#L5206).
 
 ```rinzu
 visibleRows: Int
@@ -1514,7 +1514,7 @@ visibleRows: Int
 
 ### field cellViews
 
-[source](../src/macos.rinzu#L5267).
+[source](../src/macos.rinzu#L5207).
 
 ```rinzu
 cellViews: Int
@@ -1522,7 +1522,7 @@ cellViews: Int
 
 ### field bytes
 
-[source](../src/macos.rinzu#L5268).
+[source](../src/macos.rinzu#L5208).
 
 ```rinzu
 bytes: Int
@@ -1530,7 +1530,7 @@ bytes: Int
 
 ### field revision
 
-[source](../src/macos.rinzu#L5269).
+[source](../src/macos.rinzu#L5209).
 
 ```rinzu
 revision: Int
@@ -1538,7 +1538,7 @@ revision: Int
 
 ### field selectedId
 
-[source](../src/macos.rinzu#L5270).
+[source](../src/macos.rinzu#L5210).
 
 ```rinzu
 selectedId: Int
@@ -1546,7 +1546,7 @@ selectedId: Int
 
 ### field selectedRow
 
-[source](../src/macos.rinzu#L5271).
+[source](../src/macos.rinzu#L5211).
 
 ```rinzu
 selectedRow: Int
@@ -1554,7 +1554,7 @@ selectedRow: Int
 
 ### field firstVisible
 
-[source](../src/macos.rinzu#L5272).
+[source](../src/macos.rinzu#L5212).
 
 ```rinzu
 firstVisible: Int
@@ -1562,7 +1562,7 @@ firstVisible: Int
 
 ### field lastVisible
 
-[source](../src/macos.rinzu#L5273).
+[source](../src/macos.rinzu#L5213).
 
 ```rinzu
 lastVisible: Int
@@ -1570,7 +1570,7 @@ lastVisible: Int
 
 ### field pendingRows
 
-[source](../src/macos.rinzu#L5274).
+[source](../src/macos.rinzu#L5214).
 
 ```rinzu
 pendingRows: Int
@@ -1578,7 +1578,7 @@ pendingRows: Int
 
 ## rinzu.macos.DataView
 
-class · [source](../src/macos.rinzu#L5375).
+class · [source](../src/macos.rinzu#L5315).
 
 ```rinzu
 class DataView
@@ -1588,7 +1588,7 @@ Shared List/Table/Tree interface. Model and AppKit datasource contain native cop
 
 ### field view
 
-[source](../src/macos.rinzu#L5376).
+[source](../src/macos.rinzu#L5316).
 
 ```rinzu
 const view: View
@@ -1596,7 +1596,7 @@ const view: View
 
 ### field columns
 
-[source](../src/macos.rinzu#L5377).
+[source](../src/macos.rinzu#L5317).
 
 ```rinzu
 const columns: Int
@@ -1604,7 +1604,7 @@ const columns: Int
 
 ### field control
 
-[source](../src/macos.rinzu#L5378).
+[source](../src/macos.rinzu#L5318).
 
 ```rinzu
 const control: UiControl
@@ -1616,7 +1616,7 @@ Checked type: `fn(DataView,UiEvent)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5406).
+method · [source](../src/macos.rinzu#L5346).
 
 ```rinzu
 fn accepts(self: DataView, event: UiEvent) -> Bool
@@ -1630,7 +1630,7 @@ Checked type: `fn(DataView,Int,Int)->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5483).
+method · [source](../src/macos.rinzu#L5414).
 
 ```rinzu
 fn cell(self: DataView, id: Int, column: Int) -> String
@@ -1642,7 +1642,7 @@ Checked type: `fn(DataView)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5384).
+method · [source](../src/macos.rinzu#L5324).
 
 ```rinzu
 fn destroy(self: DataView) -> Int
@@ -1654,7 +1654,7 @@ Checked type: `async(DataView,Int,$rinzu_closure_530a103bc12515a3)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5497).
+method · [source](../src/macos.rinzu#L5428).
 
 ```rinzu
 async fn generateRows(self: DataView, count: Int, make: fn (Int) -> DataRow)
@@ -1668,7 +1668,7 @@ Checked type: `fn(DataView)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5380).
+method · [source](../src/macos.rinzu#L5320).
 
 ```rinzu
 fn identity(self: DataView) -> Int
@@ -1680,7 +1680,7 @@ Checked type: `fn(DataView,Int)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5475).
+method · [source](../src/macos.rinzu#L5406).
 
 ```rinzu
 fn isExpanded(self: DataView, id: Int) -> Bool
@@ -1692,7 +1692,7 @@ Checked type: `fn(DataView,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5467).
+method · [source](../src/macos.rinzu#L5398).
 
 ```rinzu
 fn scrollTo(self: DataView, id: Int) -> Int
@@ -1704,7 +1704,7 @@ Checked type: `fn(DataView,Int,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5417).
+method · [source](../src/macos.rinzu#L5357).
 
 ```rinzu
 fn select(self: DataView, id: Int, reveal: Bool) -> Int
@@ -1716,7 +1716,7 @@ Checked type: `fn(DataView,List<Int>,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5422).
+method · [source](../src/macos.rinzu#L5362).
 
 ```rinzu
 fn selectIds(self: DataView, ids: List<Int>, reveal: Bool) -> Int
@@ -1730,7 +1730,7 @@ Checked type: `fn(DataView)->List<Int>`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5443).
+method · [source](../src/macos.rinzu#L5374).
 
 ```rinzu
 fn selectedIds(self: DataView) -> List<Int>
@@ -1744,7 +1744,7 @@ Checked type: `fn(DataView,Int,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5471).
+method · [source](../src/macos.rinzu#L5402).
 
 ```rinzu
 fn setExpanded(self: DataView, id: Int, expanded: Bool) -> Int
@@ -1756,7 +1756,7 @@ Checked type: `async(DataView,List<DataRow>)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5528).
+method · [source](../src/macos.rinzu#L5459).
 
 ```rinzu
 async fn setRows(self: DataView, rows: List<DataRow>)
@@ -1768,7 +1768,7 @@ Checked type: `fn(DataView,Int,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5479).
+method · [source](../src/macos.rinzu#L5410).
 
 ```rinzu
 fn sort(self: DataView, column: Int, ascending: Bool) -> Int
@@ -1780,7 +1780,7 @@ Checked type: `fn(DataView)->DataState`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5388).
+method · [source](../src/macos.rinzu#L5328).
 
 ```rinzu
 fn state(self: DataView) -> DataState
@@ -1788,7 +1788,7 @@ fn state(self: DataView) -> DataState
 
 ## rinzu.macos.DataViewOptions
 
-class · [source](../src/macos.rinzu#L5351).
+class · [source](../src/macos.rinzu#L5291).
 
 ```rinzu
 class DataViewOptions
@@ -1796,7 +1796,7 @@ class DataViewOptions
 
 ### field rowHeight
 
-[source](../src/macos.rinzu#L5352).
+[source](../src/macos.rinzu#L5292).
 
 ```rinzu
 rowHeight: Float
@@ -1804,7 +1804,7 @@ rowHeight: Float
 
 ### field allowsMultipleSelection
 
-[source](../src/macos.rinzu#L5353).
+[source](../src/macos.rinzu#L5293).
 
 ```rinzu
 allowsMultipleSelection: Bool
@@ -1812,7 +1812,7 @@ allowsMultipleSelection: Bool
 
 ### field alternatingRowColors
 
-[source](../src/macos.rinzu#L5354).
+[source](../src/macos.rinzu#L5294).
 
 ```rinzu
 alternatingRowColors: Bool
@@ -1820,7 +1820,7 @@ alternatingRowColors: Bool
 
 ### field applicationSort
 
-[source](../src/macos.rinzu#L5355).
+[source](../src/macos.rinzu#L5295).
 
 ```rinzu
 applicationSort: Bool
@@ -1832,7 +1832,7 @@ Checked type: `fn()->DataViewOptions`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L5357).
+method · [source](../src/macos.rinzu#L5297).
 
 ```rinzu
 fn create() -> DataViewOptions
@@ -1840,7 +1840,7 @@ fn create() -> DataViewOptions
 
 ## rinzu.macos.Device
 
-class · [source](../src/macos.rinzu#L198).
+class · [source](../src/macos.rinzu#L201).
 
 ```rinzu
 class Device
@@ -1848,7 +1848,7 @@ class Device
 
 ### field handle
 
-[source](../src/macos.rinzu#L199).
+[source](../src/macos.rinzu#L202).
 
 ```rinzu
 const handle: DeviceHandle
@@ -1860,7 +1860,7 @@ Checked type: `fn(Device,Int)->Buffer`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L207).
+method · [source](../src/macos.rinzu#L210).
 
 ```rinzu
 fn allocateBuffer(self: Device, length: Int) -> Buffer
@@ -1872,7 +1872,7 @@ Checked type: `fn(Device,Int)->Batch2D`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L276).
+method · [source](../src/macos.rinzu#L279).
 
 ```rinzu
 fn batch2D(self: Device, capacity: Int) -> Batch2D
@@ -1884,7 +1884,7 @@ Checked type: `fn(Device,ByteArray)->Buffer`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L201).
+method · [source](../src/macos.rinzu#L204).
 
 ```rinzu
 fn buffer(self: Device, bytes: ByteArray) -> Buffer
@@ -1896,7 +1896,7 @@ Checked type: `fn(Device)->Command`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L238).
+method · [source](../src/macos.rinzu#L241).
 
 ```rinzu
 fn command(self: Device) -> Command
@@ -1910,7 +1910,7 @@ Checked type: `fn(Device)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L242).
+method · [source](../src/macos.rinzu#L245).
 
 ```rinzu
 fn destroy(self: Device) -> Int
@@ -1922,7 +1922,7 @@ Checked type: `fn(Device,ByteArray)->Texture`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L256).
+method · [source](../src/macos.rinzu#L259).
 
 ```rinzu
 fn imageTexture(self: Device, encoded: ByteArray) -> Texture
@@ -1937,7 +1937,7 @@ Checked type: `fn(Device)->Bool`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L229).
+method · [source](../src/macos.rinzu#L232).
 
 ```rinzu
 fn isAvailable(self: Device) -> Bool
@@ -1949,7 +1949,7 @@ Checked type: `fn(Device,String)->Library`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L211).
+method · [source](../src/macos.rinzu#L214).
 
 ```rinzu
 fn library(self: Device, source: String) -> Library
@@ -1961,7 +1961,7 @@ Checked type: `async(Device,String)->Texture`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L378).
+method · [source](../src/macos.rinzu#L381).
 
 ```rinzu
 async fn loadImageTexture(self: Device, path: String) -> Texture
@@ -1976,7 +1976,7 @@ Checked type: `fn(Device,String)->Library`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L220).
+method · [source](../src/macos.rinzu#L223).
 
 ```rinzu
 fn loadLibrary(self: Device, path: String) -> Library
@@ -1988,7 +1988,7 @@ Checked type: `fn(Device,TextLayout,Float)->Texture`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L383).
+method · [source](../src/macos.rinzu#L386).
 
 ```rinzu
 fn rasterText(self: Device, layout: TextLayout, scale: Float) -> Texture
@@ -2000,7 +2000,7 @@ Checked type: `fn(Device,Int,Int)->Sampler`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L264).
+method · [source](../src/macos.rinzu#L267).
 
 ```rinzu
 fn sampler(self: Device, filter: Int, address: Int) -> Sampler
@@ -2012,7 +2012,7 @@ Checked type: `fn(Device,Rect)->View`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L233).
+method · [source](../src/macos.rinzu#L236).
 
 ```rinzu
 fn surface(self: Device, rect: Rect) -> View
@@ -2024,7 +2024,7 @@ Checked type: `fn(Device,Font,String,Float,Int,Float)->Text2D`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L389).
+method · [source](../src/macos.rinzu#L392).
 
 ```rinzu
 fn text2D(self: Device, font: Font, text: String, width: Float, alignment: Int, scale: Float) -> Text2D
@@ -2036,7 +2036,7 @@ Checked type: `fn(Device,Int,Int,Int,Int)->Texture`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L248).
+method · [source](../src/macos.rinzu#L251).
 
 ```rinzu
 fn texture2D(self: Device, width: Int, height: Int, format: Int, usage: Int) -> Texture
@@ -2051,7 +2051,7 @@ Checked type: `fn(Device,Int)->Buffer`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L269).
+method · [source](../src/macos.rinzu#L272).
 
 ```rinzu
 fn vertexBuffer2D(self: Device, capacity: Int) -> Buffer
@@ -2063,7 +2063,7 @@ Allocate packed float32 x,y,u,v,r,g,b,a vertices (32 bytes each).
 
 Checked type: `DeviceHandle`.
 
-opaque · [source](../src/macos.rinzu#L1656).
+opaque · [source](../src/macos.rinzu#L1653).
 
 ```rinzu
 opaque DeviceHandle;
@@ -2073,7 +2073,7 @@ opaque DeviceHandle;
 
 Checked type: `Display`.
 
-native-record · [source](../src/macos.rinzu#L682).
+native-record · [source](../src/macos.rinzu#L685).
 
 ```rinzu
 record Display
@@ -2081,7 +2081,7 @@ record Display
 
 ### field identifier
 
-[source](../src/macos.rinzu#L683).
+[source](../src/macos.rinzu#L686).
 
 ```rinzu
 identifier: Int
@@ -2089,7 +2089,7 @@ identifier: Int
 
 ### field x
 
-[source](../src/macos.rinzu#L684).
+[source](../src/macos.rinzu#L687).
 
 ```rinzu
 x: Float
@@ -2097,7 +2097,7 @@ x: Float
 
 ### field y
 
-[source](../src/macos.rinzu#L685).
+[source](../src/macos.rinzu#L688).
 
 ```rinzu
 y: Float
@@ -2105,7 +2105,7 @@ y: Float
 
 ### field width
 
-[source](../src/macos.rinzu#L686).
+[source](../src/macos.rinzu#L689).
 
 ```rinzu
 width: Float
@@ -2113,7 +2113,7 @@ width: Float
 
 ### field height
 
-[source](../src/macos.rinzu#L687).
+[source](../src/macos.rinzu#L690).
 
 ```rinzu
 height: Float
@@ -2121,7 +2121,7 @@ height: Float
 
 ## rinzu.macos.Document
 
-class · [source](../src/document.rinzu#L123).
+class · [source](../src/document.rinzu#L111).
 
 ```rinzu
 class Document
@@ -2132,7 +2132,7 @@ Public mutations finish synchronously under cancellation masking.
 
 ### field undo
 
-[source](../src/document.rinzu#L127).
+[source](../src/document.rinzu#L115).
 
 ```rinzu
 const undo: DocumentHistory
@@ -2140,7 +2140,7 @@ const undo: DocumentHistory
 
 ### field redo
 
-[source](../src/document.rinzu#L128).
+[source](../src/document.rinzu#L116).
 
 ```rinzu
 const redo: DocumentHistory
@@ -2148,7 +2148,7 @@ const redo: DocumentHistory
 
 ### field text
 
-[source](../src/document.rinzu#L129).
+[source](../src/document.rinzu#L117).
 
 ```rinzu
 text: String
@@ -2156,7 +2156,7 @@ text: String
 
 ### field start
 
-[source](../src/document.rinzu#L130).
+[source](../src/document.rinzu#L118).
 
 ```rinzu
 start: Int
@@ -2164,7 +2164,7 @@ start: Int
 
 ### field end
 
-[source](../src/document.rinzu#L131).
+[source](../src/document.rinzu#L119).
 
 ```rinzu
 end: Int
@@ -2172,7 +2172,7 @@ end: Int
 
 ### field version
 
-[source](../src/document.rinzu#L132).
+[source](../src/document.rinzu#L120).
 
 ```rinzu
 version: Int
@@ -2180,7 +2180,7 @@ version: Int
 
 ### field savedVersion
 
-[source](../src/document.rinzu#L133).
+[source](../src/document.rinzu#L121).
 
 ```rinzu
 savedVersion: Int
@@ -2188,7 +2188,7 @@ savedVersion: Int
 
 ### field accepting
 
-[source](../src/document.rinzu#L134).
+[source](../src/document.rinzu#L122).
 
 ```rinzu
 accepting: Bool
@@ -2196,7 +2196,7 @@ accepting: Bool
 
 ### field edits
 
-[source](../src/document.rinzu#L135).
+[source](../src/document.rinzu#L123).
 
 ```rinzu
 edits: Int
@@ -2208,7 +2208,7 @@ Checked type: `fn(document::Document,document::DocumentSnapshot)->Bool`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/document.rinzu#L323).
+method · [source](../src/document.rinzu#L311).
 
 ```rinzu
 fn accepts(self: Document, snapshot: DocumentSnapshot) -> Bool
@@ -2220,7 +2220,7 @@ Checked type: `fn(String,Bool)->document::Document`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L137).
+method · [source](../src/document.rinzu#L125).
 
 ```rinzu
 fn create(text: String, saved: Bool) -> Document
@@ -2232,7 +2232,7 @@ Checked type: `fn(document::Document)->Bool`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/document.rinzu#L202).
+method · [source](../src/document.rinzu#L190).
 
 ```rinzu
 fn dirty(self: Document) -> Bool
@@ -2244,7 +2244,7 @@ Checked type: `fn(document::Document,String,Int,Int)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L228).
+method · [source](../src/document.rinzu#L216).
 
 ```rinzu
 fn edit(self: Document, text: String, start: Int, end: Int) -> Bool
@@ -2256,7 +2256,7 @@ Checked type: `fn(document::Document,document::DocumentSnapshot)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L312).
+method · [source](../src/document.rinzu#L300).
 
 ```rinzu
 fn markSaved(self: Document, snapshot: DocumentSnapshot)
@@ -2268,7 +2268,7 @@ Checked type: `fn(document::Document)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L284).
+method · [source](../src/document.rinzu#L272).
 
 ```rinzu
 fn redoEdit(self: Document) -> Bool
@@ -2280,7 +2280,7 @@ Checked type: `fn(document::Document,String,Bool)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L177).
+method · [source](../src/document.rinzu#L165).
 
 ```rinzu
 fn reset(self: Document, text: String, saved: Bool) -> Bool
@@ -2294,7 +2294,7 @@ Checked type: `fn(document::Document,Int,Int)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L213).
+method · [source](../src/document.rinzu#L201).
 
 ```rinzu
 fn select(self: Document, start: Int, end: Int)
@@ -2306,7 +2306,7 @@ Checked type: `fn(document::Document)->document::DocumentSnapshot`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/document.rinzu#L165).
+method · [source](../src/document.rinzu#L153).
 
 ```rinzu
 fn snapshot(self: Document) -> DocumentSnapshot
@@ -2318,7 +2318,7 @@ Checked type: `fn(document::Document)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L256).
+method · [source](../src/document.rinzu#L244).
 
 ```rinzu
 fn undoEdit(self: Document) -> Bool
@@ -2330,7 +2330,7 @@ Checked type: `fn(String,Bool,Int,Int)->document::Document`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L141).
+method · [source](../src/document.rinzu#L129).
 
 ```rinzu
 fn withHistory(text: String, saved: Bool, maximumEntries: Int, maximumBytes: Int) -> Document
@@ -2338,7 +2338,7 @@ fn withHistory(text: String, saved: Bool, maximumEntries: Int, maximumBytes: Int
 
 ## rinzu.macos.DocumentBinding
 
-class · [source](../src/macos.rinzu#L4087).
+class · [source](../src/macos.rinzu#L4079).
 
 ```rinzu
 class DocumentBinding
@@ -2348,7 +2348,7 @@ A Source document bound to an existing TextView. The Window owns the native View
 
 ### field session
 
-[source](../src/macos.rinzu#L4088).
+[source](../src/macos.rinzu#L4080).
 
 ```rinzu
 const session: Session
@@ -2356,7 +2356,7 @@ const session: Session
 
 ### field input
 
-[source](../src/macos.rinzu#L4089).
+[source](../src/macos.rinzu#L4081).
 
 ```rinzu
 const input: TextView
@@ -2364,7 +2364,7 @@ const input: TextView
 
 ### field document
 
-[source](../src/macos.rinzu#L4090).
+[source](../src/macos.rinzu#L4082).
 
 ```rinzu
 const document: documents.Document
@@ -2372,7 +2372,7 @@ const document: documents.Document
 
 ### field barrier
 
-[source](../src/macos.rinzu#L4091).
+[source](../src/macos.rinzu#L4083).
 
 ```rinzu
 barrier: Int
@@ -2384,7 +2384,7 @@ Checked type: `fn(DocumentBinding)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4104).
+method · [source](../src/macos.rinzu#L4096).
 
 ```rinzu
 fn capture(self: DocumentBinding) -> Bool
@@ -2396,7 +2396,7 @@ Checked type: `fn(Session,TextView,document::Document)->DocumentBinding`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4093).
+method · [source](../src/macos.rinzu#L4085).
 
 ```rinzu
 fn create(session: Session, input: TextView, document: documents.Document) -> DocumentBinding
@@ -2408,7 +2408,7 @@ Checked type: `fn(DocumentBinding,String)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4116).
+method · [source](../src/macos.rinzu#L4108).
 
 ```rinzu
 fn load(self: DocumentBinding, text: String) -> Bool
@@ -2422,7 +2422,7 @@ Checked type: `fn(DocumentBinding,UiEvent)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4142).
+method · [source](../src/macos.rinzu#L4134).
 
 ```rinzu
 fn receive(self: DocumentBinding, event: UiEvent) -> Bool
@@ -2434,7 +2434,7 @@ Checked type: `fn(DocumentBinding)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4213).
+method · [source](../src/macos.rinzu#L4205).
 
 ```rinzu
 fn redoEdit(self: DocumentBinding) -> Bool
@@ -2446,7 +2446,7 @@ Checked type: `fn(DocumentBinding,String,Int,Int)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4162).
+method · [source](../src/macos.rinzu#L4154).
 
 ```rinzu
 fn replace(self: DocumentBinding, text: String, start: Int, end: Int) -> Bool
@@ -2458,7 +2458,7 @@ Checked type: `fn(DocumentBinding,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4238).
+method · [source](../src/macos.rinzu#L4230).
 
 ```rinzu
 fn setAccepting(self: DocumentBinding, accepting: Bool) -> Int
@@ -2470,7 +2470,7 @@ Checked type: `fn(DocumentBinding)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4188).
+method · [source](../src/macos.rinzu#L4180).
 
 ```rinzu
 fn undoEdit(self: DocumentBinding) -> Bool
@@ -2478,7 +2478,7 @@ fn undoEdit(self: DocumentBinding) -> Bool
 
 ## rinzu.macos.DocumentHistory
 
-class · [source](../src/document.rinzu#L19).
+class · [source](../src/document.rinzu#L20).
 
 ```rinzu
 class DocumentHistory
@@ -2486,7 +2486,7 @@ class DocumentHistory
 
 ### field maximumEntries
 
-[source](../src/document.rinzu#L20).
+[source](../src/document.rinzu#L21).
 
 ```rinzu
 const maximumEntries: Int
@@ -2494,7 +2494,7 @@ const maximumEntries: Int
 
 ### field maximumBytes
 
-[source](../src/document.rinzu#L21).
+[source](../src/document.rinzu#L22).
 
 ```rinzu
 const maximumBytes: Int
@@ -2502,7 +2502,7 @@ const maximumBytes: Int
 
 ### field entries
 
-[source](../src/document.rinzu#L22).
+[source](../src/document.rinzu#L23).
 
 ```rinzu
 entries: List<DocumentSnapshot>
@@ -2510,7 +2510,7 @@ entries: List<DocumentSnapshot>
 
 ### field bytes
 
-[source](../src/document.rinzu#L23).
+[source](../src/document.rinzu#L24).
 
 ```rinzu
 bytes: Int
@@ -2522,7 +2522,7 @@ Checked type: `fn(document::DocumentHistory)->Unit`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/document.rinzu#L32).
+method · [source](../src/document.rinzu#L33).
 
 ```rinzu
 fn clear(self: DocumentHistory)
@@ -2534,7 +2534,7 @@ Checked type: `fn(Int,Int)->document::DocumentHistory`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L25).
+method · [source](../src/document.rinzu#L26).
 
 ```rinzu
 fn create(maximumEntries: Int, maximumBytes: Int) -> DocumentHistory
@@ -2546,7 +2546,7 @@ Checked type: `fn(document::DocumentHistory)->Int`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/document.rinzu#L44).
+method · [source](../src/document.rinzu#L45).
 
 ```rinzu
 fn length(self: DocumentHistory) -> Int
@@ -2558,7 +2558,7 @@ Checked type: `fn(document::DocumentHistory)->Option<document::DocumentSnapshot>
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/document.rinzu#L48).
+method · [source](../src/document.rinzu#L49).
 
 ```rinzu
 fn peek(self: DocumentHistory) -> Option<DocumentSnapshot>
@@ -2570,7 +2570,7 @@ Checked type: `fn(document::DocumentHistory)->Option<document::DocumentSnapshot>
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L55).
+method · [source](../src/document.rinzu#L53).
 
 ```rinzu
 fn pop(self: DocumentHistory) -> Option<DocumentSnapshot>
@@ -2582,7 +2582,7 @@ Checked type: `fn(document::DocumentHistory,document::DocumentSnapshot)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/document.rinzu#L84).
+method · [source](../src/document.rinzu#L75).
 
 ```rinzu
 fn push(self: DocumentHistory, snapshot: DocumentSnapshot)
@@ -2590,7 +2590,7 @@ fn push(self: DocumentHistory, snapshot: DocumentSnapshot)
 
 ## rinzu.macos.DocumentSnapshot
 
-class · [source](../src/document.rinzu#L10).
+class · [source](../src/document.rinzu#L11).
 
 ```rinzu
 class DocumentSnapshot
@@ -2600,7 +2600,7 @@ Immutable, transferable input for saving and background analysis.
 
 ### field documentId
 
-[source](../src/document.rinzu#L11).
+[source](../src/document.rinzu#L12).
 
 ```rinzu
 const documentId: Int
@@ -2608,7 +2608,7 @@ const documentId: Int
 
 ### field generation
 
-[source](../src/document.rinzu#L12).
+[source](../src/document.rinzu#L13).
 
 ```rinzu
 const generation: Int
@@ -2616,7 +2616,7 @@ const generation: Int
 
 ### field text
 
-[source](../src/document.rinzu#L13).
+[source](../src/document.rinzu#L14).
 
 ```rinzu
 const text: String
@@ -2624,7 +2624,7 @@ const text: String
 
 ### field start
 
-[source](../src/document.rinzu#L14).
+[source](../src/document.rinzu#L15).
 
 ```rinzu
 const start: Int
@@ -2632,7 +2632,7 @@ const start: Int
 
 ### field end
 
-[source](../src/document.rinzu#L15).
+[source](../src/document.rinzu#L16).
 
 ```rinzu
 const end: Int
@@ -2640,7 +2640,7 @@ const end: Int
 
 ### field version
 
-[source](../src/document.rinzu#L16).
+[source](../src/document.rinzu#L17).
 
 ```rinzu
 const version: Int
@@ -2650,7 +2650,7 @@ const version: Int
 
 Checked type: `Environment`.
 
-native-record · [source](../src/macos.rinzu#L1704).
+native-record · [source](../src/macos.rinzu#L1701).
 
 ```rinzu
 record Environment
@@ -2658,7 +2658,7 @@ record Environment
 
 ### field generation
 
-[source](../src/macos.rinzu#L1705).
+[source](../src/macos.rinzu#L1702).
 
 ```rinzu
 generation: Int
@@ -2666,7 +2666,7 @@ generation: Int
 
 ### field fontGeneration
 
-[source](../src/macos.rinzu#L1706).
+[source](../src/macos.rinzu#L1703).
 
 ```rinzu
 fontGeneration: Int
@@ -2674,7 +2674,7 @@ fontGeneration: Int
 
 ### field preferences
 
-[source](../src/macos.rinzu#L1707).
+[source](../src/macos.rinzu#L1704).
 
 ```rinzu
 preferences: Int
@@ -2682,7 +2682,7 @@ preferences: Int
 
 ### field observing
 
-[source](../src/macos.rinzu#L1708).
+[source](../src/macos.rinzu#L1705).
 
 ```rinzu
 observing: CBool
@@ -2692,7 +2692,7 @@ observing: CBool
 
 Checked type: `Event`.
 
-native-record · [source](../src/macos.rinzu#L1810).
+native-record · [source](../src/macos.rinzu#L1807).
 
 ```rinzu
 record Event
@@ -2700,7 +2700,7 @@ record Event
 
 ### field kind
 
-[source](../src/macos.rinzu#L1811).
+[source](../src/macos.rinzu#L1808).
 
 ```rinzu
 kind: Int
@@ -2708,7 +2708,7 @@ kind: Int
 
 ### field windowId
 
-[source](../src/macos.rinzu#L1812).
+[source](../src/macos.rinzu#L1809).
 
 ```rinzu
 windowId: Int
@@ -2716,7 +2716,7 @@ windowId: Int
 
 ### field viewId
 
-[source](../src/macos.rinzu#L1813).
+[source](../src/macos.rinzu#L1810).
 
 ```rinzu
 viewId: Int
@@ -2724,7 +2724,7 @@ viewId: Int
 
 ### field sequence
 
-[source](../src/macos.rinzu#L1814).
+[source](../src/macos.rinzu#L1811).
 
 ```rinzu
 sequence: Int
@@ -2732,7 +2732,7 @@ sequence: Int
 
 ### field x
 
-[source](../src/macos.rinzu#L1815).
+[source](../src/macos.rinzu#L1812).
 
 ```rinzu
 x: Float
@@ -2740,7 +2740,7 @@ x: Float
 
 ### field y
 
-[source](../src/macos.rinzu#L1816).
+[source](../src/macos.rinzu#L1813).
 
 ```rinzu
 y: Float
@@ -2748,7 +2748,7 @@ y: Float
 
 ### field width
 
-[source](../src/macos.rinzu#L1817).
+[source](../src/macos.rinzu#L1814).
 
 ```rinzu
 width: Float
@@ -2756,7 +2756,7 @@ width: Float
 
 ### field height
 
-[source](../src/macos.rinzu#L1818).
+[source](../src/macos.rinzu#L1815).
 
 ```rinzu
 height: Float
@@ -2764,7 +2764,7 @@ height: Float
 
 ### field scale
 
-[source](../src/macos.rinzu#L1819).
+[source](../src/macos.rinzu#L1816).
 
 ```rinzu
 scale: Float
@@ -2772,7 +2772,7 @@ scale: Float
 
 ### field keyCode
 
-[source](../src/macos.rinzu#L1820).
+[source](../src/macos.rinzu#L1817).
 
 ```rinzu
 keyCode: Int
@@ -2780,7 +2780,7 @@ keyCode: Int
 
 ### field modifiers
 
-[source](../src/macos.rinzu#L1821).
+[source](../src/macos.rinzu#L1818).
 
 ```rinzu
 modifiers: Int
@@ -2788,7 +2788,7 @@ modifiers: Int
 
 ### field action
 
-[source](../src/macos.rinzu#L1822).
+[source](../src/macos.rinzu#L1819).
 
 ```rinzu
 action: Int
@@ -2796,7 +2796,7 @@ action: Int
 
 ### field selectionStart
 
-[source](../src/macos.rinzu#L1823).
+[source](../src/macos.rinzu#L1820).
 
 ```rinzu
 selectionStart: Int
@@ -2804,7 +2804,7 @@ selectionStart: Int
 
 ### field selectionEnd
 
-[source](../src/macos.rinzu#L1824).
+[source](../src/macos.rinzu#L1821).
 
 ```rinzu
 selectionEnd: Int
@@ -2812,7 +2812,7 @@ selectionEnd: Int
 
 ### field flags
 
-[source](../src/macos.rinzu#L1825).
+[source](../src/macos.rinzu#L1822).
 
 ```rinzu
 flags: Int
@@ -2820,7 +2820,7 @@ flags: Int
 
 ### field value
 
-[source](../src/macos.rinzu#L1826).
+[source](../src/macos.rinzu#L1823).
 
 ```rinzu
 value: Float
@@ -2828,7 +2828,7 @@ value: Float
 
 ### field deltaX
 
-[source](../src/macos.rinzu#L1827).
+[source](../src/macos.rinzu#L1824).
 
 ```rinzu
 deltaX: Float
@@ -2836,7 +2836,7 @@ deltaX: Float
 
 ### field deltaY
 
-[source](../src/macos.rinzu#L1828).
+[source](../src/macos.rinzu#L1825).
 
 ```rinzu
 deltaY: Float
@@ -2844,7 +2844,7 @@ deltaY: Float
 
 ## rinzu.macos.Font
 
-class · [source](../src/macos.rinzu#L414).
+class · [source](../src/macos.rinzu#L417).
 
 ```rinzu
 class Font
@@ -2852,7 +2852,7 @@ class Font
 
 ### field handle
 
-[source](../src/macos.rinzu#L415).
+[source](../src/macos.rinzu#L418).
 
 ```rinzu
 const handle: FontHandle
@@ -2864,7 +2864,7 @@ Checked type: `fn(Font)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L471).
+method · [source](../src/macos.rinzu#L474).
 
 ```rinzu
 fn destroy(self: Font) -> Int
@@ -2876,7 +2876,7 @@ Checked type: `fn(Font) throws(Error)->{axes:List<{identifier:Int,initial:Float,
 
 Error contract: `throws(Error)` (declared).
 
-method · [source](../src/macos.rinzu#L418).
+method · [source](../src/macos.rinzu#L421).
 
 ```rinzu
 fn info(self: Font) throws(Error) -> textValues.FontInfo
@@ -2890,7 +2890,7 @@ Checked type: `fn(Font,String,Float,Int)->TextLayout`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L445).
+method · [source](../src/macos.rinzu#L448).
 
 ```rinzu
 fn layout(self: Font, text: String, width: Float, alignment: Int) -> TextLayout
@@ -2904,7 +2904,7 @@ Checked type: `fn(Font)->FontMetrics`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L458).
+method · [source](../src/macos.rinzu#L461).
 
 ```rinzu
 fn metrics(self: Font) -> FontMetrics
@@ -2918,7 +2918,7 @@ Checked type: `fn(Font,String,Bool) throws(Error)->TextLayout`.
 
 Error contract: `throws(Error)` (declared).
 
-method · [source](../src/macos.rinzu#L435).
+method · [source](../src/macos.rinzu#L438).
 
 ```rinzu
 fn shape(self: Font, text: String, ligatures: Bool) throws(Error) -> TextLayout
@@ -2933,7 +2933,7 @@ Checked type: `fn(Font,Int) throws(Error)->Font`.
 
 Error contract: `throws(Error)` (declared).
 
-method · [source](../src/macos.rinzu#L424).
+method · [source](../src/macos.rinzu#L427).
 
 ```rinzu
 fn withTraits(self: Font, traits: Int) throws(Error) -> Font
@@ -2947,7 +2947,7 @@ Checked type: `fn(Font,Int,Float) throws(Error)->Font`.
 
 Error contract: `throws(Error)` (declared).
 
-method · [source](../src/macos.rinzu#L429).
+method · [source](../src/macos.rinzu#L432).
 
 ```rinzu
 fn withVariation(self: Font, identifier: Int, value: Float) throws(Error) -> Font
@@ -2959,7 +2959,7 @@ Derive a face with one supported axis value. The original face is unchanged.
 
 Checked type: `{identifier:Int,initial:Float,maximum:Float,minimum:Float,name:String,value:Float}`.
 
-type-alias · [source](../src/text.rinzu#L17).
+type-alias · [source](../src/text.rinzu#L19).
 
 ```rinzu
 type FontAxis = {
@@ -2976,7 +2976,7 @@ type FontAxis = {
 
 Checked type: `{faces:List<{family:String,postscriptName:String,traits:Int}>,version:Int}`.
 
-type-alias · [source](../src/text.rinzu#L42).
+type-alias · [source](../src/text.rinzu#L44).
 
 ```rinzu
 type FontCatalog = { version: Int, faces: List<FontFace> };
@@ -2986,7 +2986,7 @@ type FontCatalog = { version: Int, faces: List<FontFace> };
 
 Checked type: `{family:String,postscriptName:String,traits:Int}`.
 
-type-alias · [source](../src/text.rinzu#L36).
+type-alias · [source](../src/text.rinzu#L38).
 
 ```rinzu
 type FontFace = {
@@ -3000,7 +3000,7 @@ type FontFace = {
 
 Checked type: `FontHandle`.
 
-opaque · [source](../src/macos.rinzu#L1664).
+opaque · [source](../src/macos.rinzu#L1661).
 
 ```rinzu
 opaque FontHandle;
@@ -3010,7 +3010,7 @@ opaque FontHandle;
 
 Checked type: `{axes:List<{identifier:Int,initial:Float,maximum:Float,minimum:Float,name:String,value:Float}>,family:String,matrix:{a:Float,b:Float,c:Float,d:Float,tx:Float,ty:Float},postscriptName:String,size:Float,traits:Int,version:Int}`.
 
-type-alias · [source](../src/text.rinzu#L26).
+type-alias · [source](../src/text.rinzu#L28).
 
 ```rinzu
 type FontInfo = {
@@ -3028,7 +3028,7 @@ type FontInfo = {
 
 Checked type: `{a:Float,b:Float,c:Float,d:Float,tx:Float,ty:Float}`.
 
-type-alias · [source](../src/text.rinzu#L8).
+type-alias · [source](../src/text.rinzu#L10).
 
 ```rinzu
 type FontMatrix = {
@@ -3047,7 +3047,7 @@ Immutable, owned CoreText snapshots. Indices use UTF-16 code units, ranges are h
 
 Checked type: `FontMetrics`.
 
-native-record · [source](../src/macos.rinzu#L1739).
+native-record · [source](../src/macos.rinzu#L1736).
 
 ```rinzu
 record FontMetrics
@@ -3055,7 +3055,7 @@ record FontMetrics
 
 ### field ascent
 
-[source](../src/macos.rinzu#L1740).
+[source](../src/macos.rinzu#L1737).
 
 ```rinzu
 ascent: Float
@@ -3063,7 +3063,7 @@ ascent: Float
 
 ### field descent
 
-[source](../src/macos.rinzu#L1741).
+[source](../src/macos.rinzu#L1738).
 
 ```rinzu
 descent: Float
@@ -3071,7 +3071,7 @@ descent: Float
 
 ### field leading
 
-[source](../src/macos.rinzu#L1742).
+[source](../src/macos.rinzu#L1739).
 
 ```rinzu
 leading: Float
@@ -3079,7 +3079,7 @@ leading: Float
 
 ### field underlinePosition
 
-[source](../src/macos.rinzu#L1743).
+[source](../src/macos.rinzu#L1740).
 
 ```rinzu
 underlinePosition: Float
@@ -3087,7 +3087,7 @@ underlinePosition: Float
 
 ### field underlineThickness
 
-[source](../src/macos.rinzu#L1744).
+[source](../src/macos.rinzu#L1741).
 
 ```rinzu
 underlineThickness: Float
@@ -3095,7 +3095,7 @@ underlineThickness: Float
 
 ### field unitsPerEm
 
-[source](../src/macos.rinzu#L1745).
+[source](../src/macos.rinzu#L1742).
 
 ```rinzu
 unitsPerEm: Int
@@ -3103,7 +3103,7 @@ unitsPerEm: Int
 
 ## rinzu.macos.Frame2D
 
-class · [source](../src/macos.rinzu#L4921).
+class · [source](../src/macos.rinzu#L4887).
 
 ```rinzu
 class Frame2D
@@ -3113,7 +3113,7 @@ A frame begins in AppKit points / top-left; usePixels restores Batch2D pixel uni
 
 ### field info
 
-[source](../src/macos.rinzu#L4922).
+[source](../src/macos.rinzu#L4888).
 
 ```rinzu
 const info: FrameInfo
@@ -3121,7 +3121,7 @@ const info: FrameInfo
 
 ### field batch
 
-[source](../src/macos.rinzu#L4923).
+[source](../src/macos.rinzu#L4889).
 
 ```rinzu
 const batch: Batch2D
@@ -3129,7 +3129,7 @@ const batch: Batch2D
 
 ### field width
 
-[source](../src/macos.rinzu#L4924).
+[source](../src/macos.rinzu#L4890).
 
 ```rinzu
 const width: Float
@@ -3137,7 +3137,7 @@ const width: Float
 
 ### field height
 
-[source](../src/macos.rinzu#L4925).
+[source](../src/macos.rinzu#L4891).
 
 ```rinzu
 const height: Float
@@ -3149,7 +3149,7 @@ Checked type: `fn(Frame2D)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4927).
+method · [source](../src/macos.rinzu#L4893).
 
 ```rinzu
 fn usePixels(self: Frame2D)
@@ -3161,7 +3161,7 @@ Checked type: `fn(Frame2D)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4931).
+method · [source](../src/macos.rinzu#L4897).
 
 ```rinzu
 fn usePoints(self: Frame2D)
@@ -3169,7 +3169,7 @@ fn usePoints(self: Frame2D)
 
 ## rinzu.macos.FrameClock
 
-class · [source](../src/macos.rinzu#L476).
+class · [source](../src/macos.rinzu#L479).
 
 ```rinzu
 class FrameClock
@@ -3177,7 +3177,7 @@ class FrameClock
 
 ### field handle
 
-[source](../src/macos.rinzu#L477).
+[source](../src/macos.rinzu#L480).
 
 ```rinzu
 const handle: FrameClockHandle
@@ -3189,7 +3189,7 @@ Checked type: `fn(FrameClock)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L499).
+method · [source](../src/macos.rinzu#L502).
 
 ```rinzu
 fn destroy(self: FrameClock) -> Int
@@ -3201,7 +3201,7 @@ Checked type: `fn(FrameClock)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L479).
+method · [source](../src/macos.rinzu#L482).
 
 ```rinzu
 fn invalidate(self: FrameClock) -> Int
@@ -3213,7 +3213,7 @@ Checked type: `async(FrameClock)->Option<FrameInfo>`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L525).
+method · [source](../src/macos.rinzu#L528).
 
 ```rinzu
 async fn next(self: FrameClock) -> Option<FrameInfo>
@@ -3227,7 +3227,7 @@ Checked type: `fn(FrameClock)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L491).
+method · [source](../src/macos.rinzu#L494).
 
 ```rinzu
 fn presented(self: FrameClock) -> Int
@@ -3239,7 +3239,7 @@ Checked type: `fn(FrameClock)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L487).
+method · [source](../src/macos.rinzu#L490).
 
 ```rinzu
 fn retry(self: FrameClock) -> Int
@@ -3251,7 +3251,7 @@ Checked type: `fn(FrameClock,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L483).
+method · [source](../src/macos.rinzu#L486).
 
 ```rinzu
 fn setAnimating(self: FrameClock, enabled: Bool) -> Int
@@ -3263,7 +3263,7 @@ Checked type: `fn(FrameClock)->FrameStatistics`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L509).
+method · [source](../src/macos.rinzu#L512).
 
 ```rinzu
 fn statistics(self: FrameClock) -> FrameStatistics
@@ -3275,7 +3275,7 @@ Checked type: `fn(FrameClock)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L495).
+method · [source](../src/macos.rinzu#L498).
 
 ```rinzu
 fn stop(self: FrameClock) -> Int
@@ -3287,7 +3287,7 @@ Checked type: `fn(FrameClock)->FrameTiming`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L503).
+method · [source](../src/macos.rinzu#L506).
 
 ```rinzu
 fn timing(self: FrameClock) -> FrameTiming
@@ -3297,7 +3297,7 @@ fn timing(self: FrameClock) -> FrameTiming
 
 Checked type: `FrameClockHandle`.
 
-opaque · [source](../src/macos.rinzu#L1668).
+opaque · [source](../src/macos.rinzu#L1665).
 
 ```rinzu
 opaque FrameClockHandle;
@@ -3307,7 +3307,7 @@ opaque FrameClockHandle;
 
 Checked type: `FrameInfo`.
 
-native-record · [source](../src/macos.rinzu#L1711).
+native-record · [source](../src/macos.rinzu#L1708).
 
 ```rinzu
 record FrameInfo
@@ -3315,7 +3315,7 @@ record FrameInfo
 
 ### field sequence
 
-[source](../src/macos.rinzu#L1712).
+[source](../src/macos.rinzu#L1709).
 
 ```rinzu
 sequence: Int
@@ -3323,7 +3323,7 @@ sequence: Int
 
 ### field width
 
-[source](../src/macos.rinzu#L1713).
+[source](../src/macos.rinzu#L1710).
 
 ```rinzu
 width: Int
@@ -3331,7 +3331,7 @@ width: Int
 
 ### field height
 
-[source](../src/macos.rinzu#L1714).
+[source](../src/macos.rinzu#L1711).
 
 ```rinzu
 height: Int
@@ -3339,7 +3339,7 @@ height: Int
 
 ### field scale
 
-[source](../src/macos.rinzu#L1715).
+[source](../src/macos.rinzu#L1712).
 
 ```rinzu
 scale: Float
@@ -3347,7 +3347,7 @@ scale: Float
 
 ### field time
 
-[source](../src/macos.rinzu#L1716).
+[source](../src/macos.rinzu#L1713).
 
 ```rinzu
 time: Float
@@ -3355,7 +3355,7 @@ time: Float
 
 ### field delta
 
-[source](../src/macos.rinzu#L1717).
+[source](../src/macos.rinzu#L1714).
 
 ```rinzu
 delta: Float
@@ -3365,7 +3365,7 @@ delta: Float
 
 Checked type: `FrameStatistics`.
 
-native-record · [source](../src/macos.rinzu#L1728).
+native-record · [source](../src/macos.rinzu#L1725).
 
 ```rinzu
 record FrameStatistics
@@ -3373,7 +3373,7 @@ record FrameStatistics
 
 ### field requests
 
-[source](../src/macos.rinzu#L1729).
+[source](../src/macos.rinzu#L1726).
 
 ```rinzu
 requests: Int
@@ -3381,7 +3381,7 @@ requests: Int
 
 ### field coalesced
 
-[source](../src/macos.rinzu#L1730).
+[source](../src/macos.rinzu#L1727).
 
 ```rinzu
 coalesced: Int
@@ -3389,7 +3389,7 @@ coalesced: Int
 
 ### field ticks
 
-[source](../src/macos.rinzu#L1731).
+[source](../src/macos.rinzu#L1728).
 
 ```rinzu
 ticks: Int
@@ -3397,7 +3397,7 @@ ticks: Int
 
 ### field retries
 
-[source](../src/macos.rinzu#L1732).
+[source](../src/macos.rinzu#L1729).
 
 ```rinzu
 retries: Int
@@ -3405,7 +3405,7 @@ retries: Int
 
 ### field pending
 
-[source](../src/macos.rinzu#L1733).
+[source](../src/macos.rinzu#L1730).
 
 ```rinzu
 pending: CBool
@@ -3413,7 +3413,7 @@ pending: CBool
 
 ### field visible
 
-[source](../src/macos.rinzu#L1734).
+[source](../src/macos.rinzu#L1731).
 
 ```rinzu
 visible: CBool
@@ -3421,7 +3421,7 @@ visible: CBool
 
 ### field animating
 
-[source](../src/macos.rinzu#L1735).
+[source](../src/macos.rinzu#L1732).
 
 ```rinzu
 animating: CBool
@@ -3429,7 +3429,7 @@ animating: CBool
 
 ### field stopped
 
-[source](../src/macos.rinzu#L1736).
+[source](../src/macos.rinzu#L1733).
 
 ```rinzu
 stopped: CBool
@@ -3439,7 +3439,7 @@ stopped: CBool
 
 Checked type: `FrameTiming`.
 
-native-record · [source](../src/macos.rinzu#L1720).
+native-record · [source](../src/macos.rinzu#L1717).
 
 ```rinzu
 record FrameTiming
@@ -3447,7 +3447,7 @@ record FrameTiming
 
 ### field source
 
-[source](../src/macos.rinzu#L1721).
+[source](../src/macos.rinzu#L1718).
 
 ```rinzu
 source: Int
@@ -3455,7 +3455,7 @@ source: Int
 
 ### field maximumFPS
 
-[source](../src/macos.rinzu#L1722).
+[source](../src/macos.rinzu#L1719).
 
 ```rinzu
 maximumFPS: Int
@@ -3463,7 +3463,7 @@ maximumFPS: Int
 
 ### field timestamp
 
-[source](../src/macos.rinzu#L1723).
+[source](../src/macos.rinzu#L1720).
 
 ```rinzu
 timestamp: Float
@@ -3471,7 +3471,7 @@ timestamp: Float
 
 ### field targetTimestamp
 
-[source](../src/macos.rinzu#L1724).
+[source](../src/macos.rinzu#L1721).
 
 ```rinzu
 targetTimestamp: Float
@@ -3479,7 +3479,7 @@ targetTimestamp: Float
 
 ### field period
 
-[source](../src/macos.rinzu#L1725).
+[source](../src/macos.rinzu#L1722).
 
 ```rinzu
 period: Float
@@ -3489,7 +3489,7 @@ period: Float
 
 Checked type: `{lines:List<ByteArray>,scale:Float,xEdges:List<Int>,yEdges:List<Int>}`.
 
-type-alias · [source](../src/input.rinzu#L46).
+type-alias · [source](../src/input.rinzu#L49).
 
 ```rinzu
 type InputGrid = {
@@ -3509,7 +3509,7 @@ horizontal edge of each line. Zero-width clusters can describe newlines.
 
 Checked type: `{button:Int,buttons:Int,clicks:Int,command:String,deltaX:Float,deltaY:Float,epoch:Int,flags:Int,keyCode:Int,keyType:Int,kind:Int,modifiers:Int,momentum:Int,phase:Int,rangeBase:Int,replacementLength:Int,replacementStart:Int,revision:Int,selectionLength:Int,selectionStart:Int,source:String,text:String,unmodified:String,version:Int,x:Float,y:Float}`.
 
-type-alias · [source](../src/input.rinzu#L58).
+type-alias · [source](../src/input.rinzu#L61).
 
 ```rinzu
 type InputPacket = {
@@ -3552,7 +3552,7 @@ Scroll flags: precise=1. keyType preserves the original NSEvent type.
 
 Checked type: `{ack:Int,caretHeight:Float,caretWidth:Float,caretX:Float,caretY:Float,enabled:Bool,epoch:Int,focused:Bool,inputLength:Int,inputStart:Int,markedLength:Int,markedStart:Int,raw:Bool,rawCodes:List<Int>,rawModifiers:Int,revision:Int,selectedLength:Int,selectedStart:Int,spans:List<{height:Float,length:Int,line:Int,start:Int,width:Float,x:Float,y:Float}>,text:String}`.
 
-type-alias · [source](../src/input.rinzu#L19).
+type-alias · [source](../src/input.rinzu#L22).
 
 ```rinzu
 type InputSnapshot = {
@@ -3583,7 +3583,7 @@ type InputSnapshot = {
 
 Checked type: `{height:Float,length:Int,line:Int,start:Int,width:Float,x:Float,y:Float}`.
 
-type-alias · [source](../src/input.rinzu#L9).
+type-alias · [source](../src/input.rinzu#L12).
 
 ```rinzu
 type InputSpan = {
@@ -3604,7 +3604,7 @@ nonoverlapping text clusters in document order; line is a visual line index.
 
 Checked type: `InputState`.
 
-native-record · [source](../src/macos.rinzu#L5743).
+native-record · [source](../src/macos.rinzu#L5645).
 
 ```rinzu
 record InputState
@@ -3612,7 +3612,7 @@ record InputState
 
 ### field epoch
 
-[source](../src/macos.rinzu#L5744).
+[source](../src/macos.rinzu#L5646).
 
 ```rinzu
 epoch: Int
@@ -3620,7 +3620,7 @@ epoch: Int
 
 ### field selectedStart
 
-[source](../src/macos.rinzu#L5745).
+[source](../src/macos.rinzu#L5647).
 
 ```rinzu
 selectedStart: Int
@@ -3628,7 +3628,7 @@ selectedStart: Int
 
 ### field selectedLength
 
-[source](../src/macos.rinzu#L5746).
+[source](../src/macos.rinzu#L5648).
 
 ```rinzu
 selectedLength: Int
@@ -3636,7 +3636,7 @@ selectedLength: Int
 
 ### field markedStart
 
-[source](../src/macos.rinzu#L5747).
+[source](../src/macos.rinzu#L5649).
 
 ```rinzu
 markedStart: Int
@@ -3644,7 +3644,7 @@ markedStart: Int
 
 ### field markedLength
 
-[source](../src/macos.rinzu#L5748).
+[source](../src/macos.rinzu#L5650).
 
 ```rinzu
 markedLength: Int
@@ -3652,7 +3652,7 @@ markedLength: Int
 
 ### field x
 
-[source](../src/macos.rinzu#L5749).
+[source](../src/macos.rinzu#L5651).
 
 ```rinzu
 x: Float
@@ -3660,7 +3660,7 @@ x: Float
 
 ### field y
 
-[source](../src/macos.rinzu#L5750).
+[source](../src/macos.rinzu#L5652).
 
 ```rinzu
 y: Float
@@ -3668,7 +3668,7 @@ y: Float
 
 ### field width
 
-[source](../src/macos.rinzu#L5751).
+[source](../src/macos.rinzu#L5653).
 
 ```rinzu
 width: Float
@@ -3676,7 +3676,7 @@ width: Float
 
 ### field height
 
-[source](../src/macos.rinzu#L5752).
+[source](../src/macos.rinzu#L5654).
 
 ```rinzu
 height: Float
@@ -3684,7 +3684,7 @@ height: Float
 
 ### field enabled
 
-[source](../src/macos.rinzu#L5753).
+[source](../src/macos.rinzu#L5655).
 
 ```rinzu
 enabled: CBool
@@ -3692,7 +3692,7 @@ enabled: CBool
 
 ### field focused
 
-[source](../src/macos.rinzu#L5754).
+[source](../src/macos.rinzu#L5656).
 
 ```rinzu
 focused: CBool
@@ -3700,7 +3700,7 @@ focused: CBool
 
 ### field composing
 
-[source](../src/macos.rinzu#L5755).
+[source](../src/macos.rinzu#L5657).
 
 ```rinzu
 composing: CBool
@@ -3708,7 +3708,7 @@ composing: CBool
 
 ## rinzu.macos.Label
 
-class · [source](../src/macos.rinzu#L3600).
+class · [source](../src/macos.rinzu#L3597).
 
 ```rinzu
 class Label
@@ -3716,7 +3716,7 @@ class Label
 
 ### field view
 
-[source](../src/macos.rinzu#L3601).
+[source](../src/macos.rinzu#L3598).
 
 ```rinzu
 const view: View
@@ -3728,7 +3728,7 @@ Checked type: `fn(Label)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3607).
+method · [source](../src/macos.rinzu#L3604).
 
 ```rinzu
 fn destroy(self: Label) -> Int
@@ -3740,7 +3740,7 @@ Checked type: `fn(Label)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3603).
+method · [source](../src/macos.rinzu#L3600).
 
 ```rinzu
 fn identity(self: Label) -> Int
@@ -3752,7 +3752,7 @@ Checked type: `fn(Label,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3611).
+method · [source](../src/macos.rinzu#L3608).
 
 ```rinzu
 fn setEnabled(self: Label, enabled: Bool) -> Int
@@ -3764,7 +3764,7 @@ Checked type: `fn(Label,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3619).
+method · [source](../src/macos.rinzu#L3616).
 
 ```rinzu
 fn setText(self: Label, value: String) -> Int
@@ -3776,7 +3776,7 @@ Checked type: `fn(Label)->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3615).
+method · [source](../src/macos.rinzu#L3612).
 
 ```rinzu
 fn text(self: Label) -> String
@@ -3784,7 +3784,7 @@ fn text(self: Label) -> String
 
 ## rinzu.macos.LayoutItem
 
-class · [source](../src/macos.rinzu#L5146).
+class · [source](../src/macos.rinzu#L5105).
 
 ```rinzu
 class LayoutItem
@@ -3794,7 +3794,7 @@ Fixed extent plus a nonnegative proportional share of remaining space.
 
 ### field view
 
-[source](../src/macos.rinzu#L5147).
+[source](../src/macos.rinzu#L5106).
 
 ```rinzu
 const view: View
@@ -3802,7 +3802,7 @@ const view: View
 
 ### field fixed
 
-[source](../src/macos.rinzu#L5148).
+[source](../src/macos.rinzu#L5107).
 
 ```rinzu
 const fixed: Float
@@ -3810,7 +3810,7 @@ const fixed: Float
 
 ### field grow
 
-[source](../src/macos.rinzu#L5149).
+[source](../src/macos.rinzu#L5108).
 
 ```rinzu
 const grow: Float
@@ -3818,7 +3818,7 @@ const grow: Float
 
 ## rinzu.macos.Library
 
-class · [source](../src/macos.rinzu#L555).
+class · [source](../src/macos.rinzu#L558).
 
 ```rinzu
 class Library
@@ -3826,7 +3826,7 @@ class Library
 
 ### field handle
 
-[source](../src/macos.rinzu#L556).
+[source](../src/macos.rinzu#L559).
 
 ```rinzu
 const handle: LibraryHandle
@@ -3838,7 +3838,7 @@ Checked type: `fn(Library,String)->ComputePipeline`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L558).
+method · [source](../src/macos.rinzu#L561).
 
 ```rinzu
 fn computePipeline(self: Library, name: String) -> ComputePipeline
@@ -3850,7 +3850,7 @@ Checked type: `fn(Library)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L586).
+method · [source](../src/macos.rinzu#L589).
 
 ```rinzu
 fn destroy(self: Library) -> Int
@@ -3862,7 +3862,7 @@ Checked type: `fn(Library,String,String)->RenderPipeline`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L567).
+method · [source](../src/macos.rinzu#L570).
 
 ```rinzu
 fn renderPipeline(self: Library, vertex: String, fragment: String) -> RenderPipeline
@@ -3874,7 +3874,7 @@ Checked type: `fn(Library,String,String,Int,Int)->RenderPipeline`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L590).
+method · [source](../src/macos.rinzu#L593).
 
 ```rinzu
 fn renderPipelineWithOptions(self: Library, vertex: String, fragment: String, format: Int, blend: Int)
@@ -3885,7 +3885,7 @@ fn renderPipelineWithOptions(self: Library, vertex: String, fragment: String, fo
 
 Checked type: `LibraryHandle`.
 
-opaque · [source](../src/macos.rinzu#L1670).
+opaque · [source](../src/macos.rinzu#L1667).
 
 ```rinzu
 opaque LibraryHandle;
@@ -3893,7 +3893,7 @@ opaque LibraryHandle;
 
 ## rinzu.macos.Menu
 
-class · [source](../src/macos.rinzu#L605).
+class · [source](../src/macos.rinzu#L608).
 
 ```rinzu
 class Menu
@@ -3901,7 +3901,7 @@ class Menu
 
 ### field handle
 
-[source](../src/macos.rinzu#L606).
+[source](../src/macos.rinzu#L609).
 
 ```rinzu
 const handle: MenuHandle
@@ -3913,7 +3913,7 @@ Checked type: `fn(Menu,String,Int,String,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L608).
+method · [source](../src/macos.rinzu#L611).
 
 ```rinzu
 fn addAction(self: Menu, title: String, action: Int, key: String, modifiers: Int) -> Int
@@ -3925,7 +3925,7 @@ Checked type: `fn(Menu)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L652).
+method · [source](../src/macos.rinzu#L655).
 
 ```rinzu
 fn addSeparator(self: Menu) -> Int
@@ -3937,7 +3937,7 @@ Checked type: `fn(Menu,String,Int,String,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L628).
+method · [source](../src/macos.rinzu#L631).
 
 ```rinzu
 fn addStandard(self: Menu, title: String, command: Int, key: String, modifiers: Int) -> Int
@@ -3949,7 +3949,7 @@ Checked type: `fn(Menu,Menu)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L648).
+method · [source](../src/macos.rinzu#L651).
 
 ```rinzu
 fn addSubmenu(self: Menu, child: Menu) -> Int
@@ -3961,7 +3961,7 @@ Checked type: `fn(Menu)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L660).
+method · [source](../src/macos.rinzu#L663).
 
 ```rinzu
 fn destroy(self: Menu) -> Int
@@ -3973,7 +3973,7 @@ Checked type: `fn(Menu,Int,Bool,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L656).
+method · [source](../src/macos.rinzu#L659).
 
 ```rinzu
 fn setState(self: Menu, action: Int, enabled: Bool, isChecked: Bool) -> Int
@@ -3983,7 +3983,7 @@ fn setState(self: Menu, action: Int, enabled: Bool, isChecked: Bool) -> Int
 
 Checked type: `MenuHandle`.
 
-opaque · [source](../src/macos.rinzu#L1678).
+opaque · [source](../src/macos.rinzu#L1675).
 
 ```rinzu
 opaque MenuHandle;
@@ -3991,7 +3991,7 @@ opaque MenuHandle;
 
 ## rinzu.macos.OpenPanelOptions
 
-class · [source](../src/macos.rinzu#L1314).
+class · [source](../src/macos.rinzu#L1311).
 
 ```rinzu
 class OpenPanelOptions
@@ -3999,7 +3999,7 @@ class OpenPanelOptions
 
 ### field title
 
-[source](../src/macos.rinzu#L1315).
+[source](../src/macos.rinzu#L1312).
 
 ```rinzu
 title: String
@@ -4007,7 +4007,7 @@ title: String
 
 ### field directory
 
-[source](../src/macos.rinzu#L1316).
+[source](../src/macos.rinzu#L1313).
 
 ```rinzu
 directory: String
@@ -4015,7 +4015,7 @@ directory: String
 
 ### field contentTypes
 
-[source](../src/macos.rinzu#L1317).
+[source](../src/macos.rinzu#L1314).
 
 ```rinzu
 contentTypes: List<String>
@@ -4023,7 +4023,7 @@ contentTypes: List<String>
 
 ### field canChooseFiles
 
-[source](../src/macos.rinzu#L1318).
+[source](../src/macos.rinzu#L1315).
 
 ```rinzu
 canChooseFiles: Bool
@@ -4031,7 +4031,7 @@ canChooseFiles: Bool
 
 ### field canChooseDirectories
 
-[source](../src/macos.rinzu#L1319).
+[source](../src/macos.rinzu#L1316).
 
 ```rinzu
 canChooseDirectories: Bool
@@ -4039,7 +4039,7 @@ canChooseDirectories: Bool
 
 ### field allowsMultipleSelection
 
-[source](../src/macos.rinzu#L1320).
+[source](../src/macos.rinzu#L1317).
 
 ```rinzu
 allowsMultipleSelection: Bool
@@ -4047,7 +4047,7 @@ allowsMultipleSelection: Bool
 
 ### field canCreateDirectories
 
-[source](../src/macos.rinzu#L1321).
+[source](../src/macos.rinzu#L1318).
 
 ```rinzu
 canCreateDirectories: Bool
@@ -4059,7 +4059,7 @@ Checked type: `fn(String,String)->OpenPanelOptions`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L1323).
+method · [source](../src/macos.rinzu#L1320).
 
 ```rinzu
 fn create(title: String, directory: String) -> OpenPanelOptions
@@ -4067,7 +4067,7 @@ fn create(title: String, directory: String) -> OpenPanelOptions
 
 ## rinzu.macos.OwnedWindow
 
-class · [source](../src/macos.rinzu#L3320).
+class · [source](../src/macos.rinzu#L3317).
 
 ```rinzu
 class OwnedWindow
@@ -4077,7 +4077,7 @@ A dynamically opened window and its independent, explicitly settled scope.
 
 ### field scope
 
-[source](../src/macos.rinzu#L3321).
+[source](../src/macos.rinzu#L3318).
 
 ```rinzu
 const scope: UiScope
@@ -4089,7 +4089,7 @@ Checked type: `async(OwnedWindow)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3342).
+method · [source](../src/macos.rinzu#L3339).
 
 ```rinzu
 async fn close(self: OwnedWindow) -> Int
@@ -4101,7 +4101,7 @@ Checked type: `fn(Session,String,WindowOptions)->OwnedWindow`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3326).
+method · [source](../src/macos.rinzu#L3323).
 
 ```rinzu
 fn open(session: Session, title: String, options: WindowOptions) -> OwnedWindow
@@ -4109,7 +4109,7 @@ fn open(session: Session, title: String, options: WindowOptions) -> OwnedWindow
 
 ## rinzu.macos.Quad2D
 
-class · [source](../src/macos.rinzu#L4408).
+class · [source](../src/macos.rinzu#L4387).
 
 ```rinzu
 class Quad2D
@@ -4119,7 +4119,7 @@ Six vertices per quad; quad index (not a byte or vertex offset).
 
 ### field destination
 
-[source](../src/macos.rinzu#L4409).
+[source](../src/macos.rinzu#L4388).
 
 ```rinzu
 const destination: Rect
@@ -4127,7 +4127,7 @@ const destination: Rect
 
 ### field uv
 
-[source](../src/macos.rinzu#L4410).
+[source](../src/macos.rinzu#L4389).
 
 ```rinzu
 const uv: Rect
@@ -4135,7 +4135,7 @@ const uv: Rect
 
 ### field tint
 
-[source](../src/macos.rinzu#L4411).
+[source](../src/macos.rinzu#L4390).
 
 ```rinzu
 const tint: Color
@@ -4143,7 +4143,7 @@ const tint: Color
 
 ### field transform
 
-[source](../src/macos.rinzu#L4412).
+[source](../src/macos.rinzu#L4391).
 
 ```rinzu
 const transform: Transform2D
@@ -4153,7 +4153,7 @@ const transform: Transform2D
 
 Checked type: `Rect`.
 
-native-record · [source](../src/macos.rinzu#L1682).
+native-record · [source](../src/macos.rinzu#L1679).
 
 ```rinzu
 record Rect
@@ -4161,7 +4161,7 @@ record Rect
 
 ### field x
 
-[source](../src/macos.rinzu#L1683).
+[source](../src/macos.rinzu#L1680).
 
 ```rinzu
 x: Float
@@ -4169,7 +4169,7 @@ x: Float
 
 ### field y
 
-[source](../src/macos.rinzu#L1684).
+[source](../src/macos.rinzu#L1681).
 
 ```rinzu
 y: Float
@@ -4177,7 +4177,7 @@ y: Float
 
 ### field width
 
-[source](../src/macos.rinzu#L1685).
+[source](../src/macos.rinzu#L1682).
 
 ```rinzu
 width: Float
@@ -4185,7 +4185,7 @@ width: Float
 
 ### field height
 
-[source](../src/macos.rinzu#L1686).
+[source](../src/macos.rinzu#L1683).
 
 ```rinzu
 height: Float
@@ -4193,7 +4193,7 @@ height: Float
 
 ## rinzu.macos.RenderPipeline
 
-class · [source](../src/macos.rinzu#L665).
+class · [source](../src/macos.rinzu#L668).
 
 ```rinzu
 class RenderPipeline
@@ -4201,7 +4201,7 @@ class RenderPipeline
 
 ### field handle
 
-[source](../src/macos.rinzu#L666).
+[source](../src/macos.rinzu#L669).
 
 ```rinzu
 const handle: RenderPipelineHandle
@@ -4213,7 +4213,7 @@ Checked type: `fn(RenderPipeline)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L668).
+method · [source](../src/macos.rinzu#L671).
 
 ```rinzu
 fn destroy(self: RenderPipeline) -> Int
@@ -4223,7 +4223,7 @@ fn destroy(self: RenderPipeline) -> Int
 
 Checked type: `RenderPipelineHandle`.
 
-opaque · [source](../src/macos.rinzu#L1674).
+opaque · [source](../src/macos.rinzu#L1671).
 
 ```rinzu
 opaque RenderPipelineHandle;
@@ -4233,7 +4233,7 @@ opaque RenderPipelineHandle;
 
 Checked type: `{session:Session}`.
 
-type-alias · [source](../src/macos.rinzu#L1647).
+type-alias · [source](../src/macos.rinzu#L1644).
 
 ```rinzu
 type RunContext = { session: Session };
@@ -4241,7 +4241,7 @@ type RunContext = { session: Session };
 
 ## rinzu.macos.Sampler
 
-class · [source](../src/macos.rinzu#L673).
+class · [source](../src/macos.rinzu#L676).
 
 ```rinzu
 class Sampler
@@ -4249,7 +4249,7 @@ class Sampler
 
 ### field handle
 
-[source](../src/macos.rinzu#L674).
+[source](../src/macos.rinzu#L677).
 
 ```rinzu
 const handle: SamplerHandle
@@ -4261,7 +4261,7 @@ Checked type: `fn(Sampler)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L676).
+method · [source](../src/macos.rinzu#L679).
 
 ```rinzu
 fn destroy(self: Sampler) -> Int
@@ -4271,7 +4271,7 @@ fn destroy(self: Sampler) -> Int
 
 Checked type: `SamplerHandle`.
 
-opaque · [source](../src/macos.rinzu#L1662).
+opaque · [source](../src/macos.rinzu#L1659).
 
 ```rinzu
 opaque SamplerHandle;
@@ -4279,7 +4279,7 @@ opaque SamplerHandle;
 
 ## rinzu.macos.SavePanelOptions
 
-class · [source](../src/macos.rinzu#L1336).
+class · [source](../src/macos.rinzu#L1333).
 
 ```rinzu
 class SavePanelOptions
@@ -4287,7 +4287,7 @@ class SavePanelOptions
 
 ### field title
 
-[source](../src/macos.rinzu#L1337).
+[source](../src/macos.rinzu#L1334).
 
 ```rinzu
 title: String
@@ -4295,7 +4295,7 @@ title: String
 
 ### field directory
 
-[source](../src/macos.rinzu#L1338).
+[source](../src/macos.rinzu#L1335).
 
 ```rinzu
 directory: String
@@ -4303,7 +4303,7 @@ directory: String
 
 ### field name
 
-[source](../src/macos.rinzu#L1339).
+[source](../src/macos.rinzu#L1336).
 
 ```rinzu
 name: String
@@ -4311,7 +4311,7 @@ name: String
 
 ### field contentTypes
 
-[source](../src/macos.rinzu#L1340).
+[source](../src/macos.rinzu#L1337).
 
 ```rinzu
 contentTypes: List<String>
@@ -4319,7 +4319,7 @@ contentTypes: List<String>
 
 ### field canCreateDirectories
 
-[source](../src/macos.rinzu#L1341).
+[source](../src/macos.rinzu#L1338).
 
 ```rinzu
 canCreateDirectories: Bool
@@ -4331,7 +4331,7 @@ Checked type: `fn(String,String,String)->SavePanelOptions`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L1343).
+method · [source](../src/macos.rinzu#L1340).
 
 ```rinzu
 fn create(title: String, directory: String, name: String) -> SavePanelOptions
@@ -4341,7 +4341,7 @@ fn create(title: String, directory: String, name: String) -> SavePanelOptions
 
 Checked type: `Scissor`.
 
-native-record · [source](../src/macos.rinzu#L1803).
+native-record · [source](../src/macos.rinzu#L1800).
 
 ```rinzu
 record Scissor
@@ -4349,7 +4349,7 @@ record Scissor
 
 ### field x
 
-[source](../src/macos.rinzu#L1804).
+[source](../src/macos.rinzu#L1801).
 
 ```rinzu
 x: Int
@@ -4357,7 +4357,7 @@ x: Int
 
 ### field y
 
-[source](../src/macos.rinzu#L1805).
+[source](../src/macos.rinzu#L1802).
 
 ```rinzu
 y: Int
@@ -4365,7 +4365,7 @@ y: Int
 
 ### field width
 
-[source](../src/macos.rinzu#L1806).
+[source](../src/macos.rinzu#L1803).
 
 ```rinzu
 width: Int
@@ -4373,7 +4373,7 @@ width: Int
 
 ### field height
 
-[source](../src/macos.rinzu#L1807).
+[source](../src/macos.rinzu#L1804).
 
 ```rinzu
 height: Int
@@ -4381,7 +4381,7 @@ height: Int
 
 ## rinzu.macos.ScrollView
 
-class · [source](../src/macos.rinzu#L3951).
+class · [source](../src/macos.rinzu#L3948).
 
 ```rinzu
 class ScrollView
@@ -4389,7 +4389,7 @@ class ScrollView
 
 ### field view
 
-[source](../src/macos.rinzu#L3952).
+[source](../src/macos.rinzu#L3949).
 
 ```rinzu
 const view: View
@@ -4401,7 +4401,7 @@ Checked type: `fn(ScrollView)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3958).
+method · [source](../src/macos.rinzu#L3955).
 
 ```rinzu
 fn destroy(self: ScrollView) -> Int
@@ -4413,7 +4413,7 @@ Checked type: `fn(ScrollView)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3954).
+method · [source](../src/macos.rinzu#L3951).
 
 ```rinzu
 fn identity(self: ScrollView) -> Int
@@ -4425,7 +4425,7 @@ Checked type: `fn(ScrollView,Float,Float)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3970).
+method · [source](../src/macos.rinzu#L3967).
 
 ```rinzu
 fn scrollTo(self: ScrollView, x: Float, y: Float) -> Int
@@ -4437,7 +4437,7 @@ Checked type: `fn(ScrollView,View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3966).
+method · [source](../src/macos.rinzu#L3963).
 
 ```rinzu
 fn setContent(self: ScrollView, content: View) -> Int
@@ -4449,7 +4449,7 @@ Checked type: `fn(ScrollView,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3962).
+method · [source](../src/macos.rinzu#L3959).
 
 ```rinzu
 fn setEnabled(self: ScrollView, enabled: Bool) -> Int
@@ -4461,7 +4461,7 @@ Checked type: `fn(ScrollView)->Rect`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3974).
+method · [source](../src/macos.rinzu#L3971).
 
 ```rinzu
 fn visibleRect(self: ScrollView) -> Rect
@@ -4471,7 +4471,7 @@ fn visibleRect(self: ScrollView) -> Rect
 
 Checked type: `Selection`.
 
-native-record · [source](../src/macos.rinzu#L1861).
+native-record · [source](../src/macos.rinzu#L1858).
 
 ```rinzu
 record Selection
@@ -4479,7 +4479,7 @@ record Selection
 
 ### field start
 
-[source](../src/macos.rinzu#L1862).
+[source](../src/macos.rinzu#L1859).
 
 ```rinzu
 start: Int
@@ -4487,7 +4487,7 @@ start: Int
 
 ### field end
 
-[source](../src/macos.rinzu#L1863).
+[source](../src/macos.rinzu#L1860).
 
 ```rinzu
 end: Int
@@ -4495,7 +4495,7 @@ end: Int
 
 ## rinzu.macos.Session
 
-class · [source](../src/macos.rinzu#L732).
+class · [source](../src/macos.rinzu#L735).
 
 ```rinzu
 class Session
@@ -4503,7 +4503,7 @@ class Session
 
 ### field handle
 
-[source](../src/macos.rinzu#L733).
+[source](../src/macos.rinzu#L736).
 
 ```rinzu
 const handle: SessionHandle
@@ -4515,7 +4515,7 @@ Checked type: `fn(Session,String,Rect,Int)->Button`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L869).
+method · [source](../src/macos.rinzu#L866).
 
 ```rinzu
 fn button(self: Session, title: String, frame: Rect, action: Int) -> Button
@@ -4527,7 +4527,7 @@ Checked type: `fn(Session,String,Rect,Int)->Checkbox`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L873).
+method · [source](../src/macos.rinzu#L870).
 
 ```rinzu
 fn checkbox(self: Session, title: String, frame: Rect, action: Int) -> Checkbox
@@ -4539,7 +4539,7 @@ Checked type: `fn(Session)->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L898).
+method · [source](../src/macos.rinzu#L895).
 
 ```rinzu
 fn clipboardText(self: Session) -> String
@@ -4551,7 +4551,7 @@ Checked type: `async(Session)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L861).
+method · [source](../src/macos.rinzu#L858).
 
 ```rinzu
 async fn close(self: Session) -> Int
@@ -4563,7 +4563,7 @@ Checked type: `fn(Session)->Device`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L849).
+method · [source](../src/macos.rinzu#L846).
 
 ```rinzu
 fn device(self: Session) -> Device
@@ -4575,7 +4575,7 @@ Checked type: `fn(Session,String,Bool)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L762).
+method · [source](../src/macos.rinzu#L765).
 
 ```rinzu
 fn directory(self: Session, path: String, create: Bool) -> Bool
@@ -4589,7 +4589,7 @@ Checked type: `fn(Session)->List<Display>`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L743).
+method · [source](../src/macos.rinzu#L746).
 
 ```rinzu
 fn displays(self: Session) -> List<Display>
@@ -4604,7 +4604,7 @@ Checked type: `fn(Session)->Environment`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L772).
+method · [source](../src/macos.rinzu#L775).
 
 ```rinzu
 fn environment(self: Session) -> Environment
@@ -4616,7 +4616,7 @@ Checked type: `fn(Session)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L912).
+method · [source](../src/macos.rinzu#L909).
 
 ```rinzu
 fn eventSequence(self: Session) -> Int
@@ -4630,7 +4630,7 @@ Checked type: `fn(Session,String,Float,Bool)->Font`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L922).
+method · [source](../src/macos.rinzu#L919).
 
 ```rinzu
 fn font(self: Session, name: String, size: Float, bold: Bool) -> Font
@@ -4642,7 +4642,7 @@ Checked type: `fn(Session) throws(Error)->{faces:List<{family:String,postscriptN
 
 Error contract: `throws(Error)` (declared).
 
-method · [source](../src/macos.rinzu#L917).
+method · [source](../src/macos.rinzu#L914).
 
 ```rinzu
 fn fontCatalog(self: Session) throws(Error) -> textValues.FontCatalog
@@ -4656,7 +4656,7 @@ Checked type: `fn(Session)->Bool`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L800).
+method · [source](../src/macos.rinzu#L797).
 
 ```rinzu
 fn isRunning(self: Session) -> Bool
@@ -4668,7 +4668,7 @@ Checked type: `fn(Session,String,Rect)->Label`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L865).
+method · [source](../src/macos.rinzu#L862).
 
 ```rinzu
 fn label(self: Session, title: String, frame: Rect) -> Label
@@ -4680,7 +4680,7 @@ Checked type: `async(Session)->UiEvent`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L813).
+method · [source](../src/macos.rinzu#L810).
 
 ```rinzu
 async fn nextEvent(self: Session) -> UiEvent
@@ -4692,7 +4692,7 @@ Checked type: `fn(Session,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L768).
+method · [source](../src/macos.rinzu#L771).
 
 ```rinzu
 fn observeEnvironment(self: Session, enabled: Bool) -> Int
@@ -4704,7 +4704,7 @@ Checked type: `fn(Session,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L736).
+method · [source](../src/macos.rinzu#L739).
 
 ```rinzu
 fn openURL(self: Session, url: String) -> Int
@@ -4718,7 +4718,7 @@ Checked type: `fn(Session,String)->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L787).
+method · [source](../src/macos.rinzu#L790).
 
 ```rinzu
 fn resourcePath(self: Session, relative: String) -> String
@@ -4732,7 +4732,7 @@ Checked type: `fn(Session)->Option<String>`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L778).
+method · [source](../src/macos.rinzu#L781).
 
 ```rinzu
 fn resourceRoot(self: Session) -> Option<String>
@@ -4744,7 +4744,7 @@ Checked type: `async(Session,fn($rinzu_record_f7c713f12e29ebb74f67222ddd835128,E
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L853).
+method · [source](../src/macos.rinzu#L850).
 
 ```rinzu
 async fn run(self: Session, handler: fn (RunContext, Event) -> Unit) -> Int
@@ -4756,7 +4756,7 @@ Checked type: `fn(Session)->Future<Int>`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L804).
+method · [source](../src/macos.rinzu#L801).
 
 ```rinzu
 fn runEvents(self: Session) -> Future<Int>
@@ -4768,7 +4768,7 @@ Checked type: `fn(Session,Rect)->ScrollView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L889).
+method · [source](../src/macos.rinzu#L886).
 
 ```rinzu
 fn scrollView(self: Session, frame: Rect) -> ScrollView
@@ -4780,7 +4780,7 @@ Checked type: `fn(Session,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L841).
+method · [source](../src/macos.rinzu#L838).
 
 ```rinzu
 fn setActivationPolicy(self: Session, policy: Int) -> Int
@@ -4794,7 +4794,7 @@ Checked type: `fn(Session,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L893).
+method · [source](../src/macos.rinzu#L890).
 
 ```rinzu
 fn setClipboardText(self: Session, value: String) -> Int
@@ -4806,7 +4806,7 @@ Checked type: `fn(Session,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L809).
+method · [source](../src/macos.rinzu#L806).
 
 ```rinzu
 fn setEventOverflowRecovery(self: Session, enabled: Bool) -> Int
@@ -4820,7 +4820,7 @@ Checked type: `fn(Session,Menu)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L757).
+method · [source](../src/macos.rinzu#L760).
 
 ```rinzu
 fn setMenu(self: Session, menu: Menu) -> Int
@@ -4834,7 +4834,7 @@ Checked type: `fn(Session)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L857).
+method · [source](../src/macos.rinzu#L854).
 
 ```rinzu
 fn stop(self: Session) -> Int
@@ -4846,7 +4846,7 @@ Checked type: `fn(Session,String,Rect,Int)->TextField`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L877).
+method · [source](../src/macos.rinzu#L874).
 
 ```rinzu
 fn textField(self: Session, title: String, frame: Rect, action: Int) -> TextField
@@ -4858,7 +4858,7 @@ Checked type: `fn(Session,String,Rect)->TextView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L881).
+method · [source](../src/macos.rinzu#L878).
 
 ```rinzu
 fn textView(self: Session, title: String, frame: Rect) -> TextView
@@ -4870,7 +4870,7 @@ Checked type: `fn(Session,String,Rect,TextViewOptions)->TextView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L885).
+method · [source](../src/macos.rinzu#L882).
 
 ```rinzu
 fn textViewWithOptions(self: Session, title: String, frame: Rect, options: TextViewOptions) -> TextView
@@ -4882,7 +4882,7 @@ Checked type: `fn(Session,Rect)->View`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L845).
+method · [source](../src/macos.rinzu#L842).
 
 ```rinzu
 fn view(self: Session, rect: Rect) -> View
@@ -4894,7 +4894,7 @@ Checked type: `fn(Session,String,Float,Float)->Window`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L817).
+method · [source](../src/macos.rinzu#L814).
 
 ```rinzu
 fn window(self: Session, title: String, width: Float, height: Float) -> Window
@@ -4906,7 +4906,7 @@ Checked type: `fn(Session,String,WindowOptions)->Window`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L826).
+method · [source](../src/macos.rinzu#L823).
 
 ```rinzu
 fn windowWithOptions(self: Session, title: String, options: WindowOptions) -> Window
@@ -4916,7 +4916,7 @@ fn windowWithOptions(self: Session, title: String, options: WindowOptions) -> Wi
 
 Checked type: `SessionHandle`.
 
-opaque · [source](../src/macos.rinzu#L1650).
+opaque · [source](../src/macos.rinzu#L1647).
 
 ```rinzu
 opaque SessionHandle;
@@ -4926,7 +4926,7 @@ opaque SessionHandle;
 
 Checked type: `Statistics`.
 
-native-record · [source](../src/macos.rinzu#L1831).
+native-record · [source](../src/macos.rinzu#L1828).
 
 ```rinzu
 record Statistics
@@ -4934,7 +4934,7 @@ record Statistics
 
 ### field sessions
 
-[source](../src/macos.rinzu#L1832).
+[source](../src/macos.rinzu#L1829).
 
 ```rinzu
 sessions: Int
@@ -4942,7 +4942,7 @@ sessions: Int
 
 ### field windows
 
-[source](../src/macos.rinzu#L1833).
+[source](../src/macos.rinzu#L1830).
 
 ```rinzu
 windows: Int
@@ -4950,7 +4950,7 @@ windows: Int
 
 ### field views
 
-[source](../src/macos.rinzu#L1834).
+[source](../src/macos.rinzu#L1831).
 
 ```rinzu
 views: Int
@@ -4958,7 +4958,7 @@ views: Int
 
 ### field devices
 
-[source](../src/macos.rinzu#L1835).
+[source](../src/macos.rinzu#L1832).
 
 ```rinzu
 devices: Int
@@ -4966,7 +4966,7 @@ devices: Int
 
 ### field buffers
 
-[source](../src/macos.rinzu#L1836).
+[source](../src/macos.rinzu#L1833).
 
 ```rinzu
 buffers: Int
@@ -4974,7 +4974,7 @@ buffers: Int
 
 ### field libraries
 
-[source](../src/macos.rinzu#L1837).
+[source](../src/macos.rinzu#L1834).
 
 ```rinzu
 libraries: Int
@@ -4982,7 +4982,7 @@ libraries: Int
 
 ### field pipelines
 
-[source](../src/macos.rinzu#L1838).
+[source](../src/macos.rinzu#L1835).
 
 ```rinzu
 pipelines: Int
@@ -4990,7 +4990,7 @@ pipelines: Int
 
 ### field commands
 
-[source](../src/macos.rinzu#L1839).
+[source](../src/macos.rinzu#L1836).
 
 ```rinzu
 commands: Int
@@ -4998,7 +4998,7 @@ commands: Int
 
 ### field bufferBytes
 
-[source](../src/macos.rinzu#L1840).
+[source](../src/macos.rinzu#L1837).
 
 ```rinzu
 bufferBytes: Int
@@ -5006,7 +5006,7 @@ bufferBytes: Int
 
 ### field retainedControls
 
-[source](../src/macos.rinzu#L1841).
+[source](../src/macos.rinzu#L1838).
 
 ```rinzu
 retainedControls: Int
@@ -5014,7 +5014,7 @@ retainedControls: Int
 
 ### field queuedEvents
 
-[source](../src/macos.rinzu#L1842).
+[source](../src/macos.rinzu#L1839).
 
 ```rinzu
 queuedEvents: Int
@@ -5022,7 +5022,7 @@ queuedEvents: Int
 
 ### field eventPayloadBytes
 
-[source](../src/macos.rinzu#L1843).
+[source](../src/macos.rinzu#L1840).
 
 ```rinzu
 eventPayloadBytes: Int
@@ -5030,7 +5030,7 @@ eventPayloadBytes: Int
 
 ### field snapshotBytes
 
-[source](../src/macos.rinzu#L1844).
+[source](../src/macos.rinzu#L1841).
 
 ```rinzu
 snapshotBytes: Int
@@ -5038,7 +5038,7 @@ snapshotBytes: Int
 
 ### field sheets
 
-[source](../src/macos.rinzu#L1845).
+[source](../src/macos.rinzu#L1842).
 
 ```rinzu
 sheets: Int
@@ -5046,7 +5046,7 @@ sheets: Int
 
 ### field sheetBytes
 
-[source](../src/macos.rinzu#L1846).
+[source](../src/macos.rinzu#L1843).
 
 ```rinzu
 sheetBytes: Int
@@ -5054,7 +5054,7 @@ sheetBytes: Int
 
 ### field textures
 
-[source](../src/macos.rinzu#L1847).
+[source](../src/macos.rinzu#L1844).
 
 ```rinzu
 textures: Int
@@ -5062,7 +5062,7 @@ textures: Int
 
 ### field samplers
 
-[source](../src/macos.rinzu#L1848).
+[source](../src/macos.rinzu#L1845).
 
 ```rinzu
 samplers: Int
@@ -5070,7 +5070,7 @@ samplers: Int
 
 ### field textureBytes
 
-[source](../src/macos.rinzu#L1849).
+[source](../src/macos.rinzu#L1846).
 
 ```rinzu
 textureBytes: Int
@@ -5078,7 +5078,7 @@ textureBytes: Int
 
 ### field fonts
 
-[source](../src/macos.rinzu#L1850).
+[source](../src/macos.rinzu#L1847).
 
 ```rinzu
 fonts: Int
@@ -5086,7 +5086,7 @@ fonts: Int
 
 ### field textLayouts
 
-[source](../src/macos.rinzu#L1851).
+[source](../src/macos.rinzu#L1848).
 
 ```rinzu
 textLayouts: Int
@@ -5094,7 +5094,7 @@ textLayouts: Int
 
 ### field textBytes
 
-[source](../src/macos.rinzu#L1852).
+[source](../src/macos.rinzu#L1849).
 
 ```rinzu
 textBytes: Int
@@ -5102,7 +5102,7 @@ textBytes: Int
 
 ### field frameClocks
 
-[source](../src/macos.rinzu#L1853).
+[source](../src/macos.rinzu#L1850).
 
 ```rinzu
 frameClocks: Int
@@ -5110,7 +5110,7 @@ frameClocks: Int
 
 ### field frameTimers
 
-[source](../src/macos.rinzu#L1854).
+[source](../src/macos.rinzu#L1851).
 
 ```rinzu
 frameTimers: Int
@@ -5118,7 +5118,7 @@ frameTimers: Int
 
 ### field frameWaiters
 
-[source](../src/macos.rinzu#L1855).
+[source](../src/macos.rinzu#L1852).
 
 ```rinzu
 frameWaiters: Int
@@ -5126,7 +5126,7 @@ frameWaiters: Int
 
 ### field dataRows
 
-[source](../src/macos.rinzu#L1856).
+[source](../src/macos.rinzu#L1853).
 
 ```rinzu
 dataRows: Int
@@ -5134,7 +5134,7 @@ dataRows: Int
 
 ### field dataBytes
 
-[source](../src/macos.rinzu#L1857).
+[source](../src/macos.rinzu#L1854).
 
 ```rinzu
 dataBytes: Int
@@ -5142,7 +5142,7 @@ dataBytes: Int
 
 ### field dataUpdates
 
-[source](../src/macos.rinzu#L1858).
+[source](../src/macos.rinzu#L1855).
 
 ```rinzu
 dataUpdates: Int
@@ -5150,7 +5150,7 @@ dataUpdates: Int
 
 ## rinzu.macos.Text2D
 
-class · [source](../src/macos.rinzu#L4877).
+class · [source](../src/macos.rinzu#L4843).
 
 ```rinzu
 class Text2D
@@ -5160,7 +5160,7 @@ Reusable text snapshot. Keep it across frames; reraster only after text/style ch
 
 ### field layout
 
-[source](../src/macos.rinzu#L4878).
+[source](../src/macos.rinzu#L4844).
 
 ```rinzu
 const layout: TextLayout
@@ -5168,7 +5168,7 @@ const layout: TextLayout
 
 ### field texture
 
-[source](../src/macos.rinzu#L4879).
+[source](../src/macos.rinzu#L4845).
 
 ```rinzu
 const texture: Texture
@@ -5176,7 +5176,7 @@ const texture: Texture
 
 ### field metrics
 
-[source](../src/macos.rinzu#L4880).
+[source](../src/macos.rinzu#L4846).
 
 ```rinzu
 const metrics: TextMetrics
@@ -5184,7 +5184,7 @@ const metrics: TextMetrics
 
 ### field scale
 
-[source](../src/macos.rinzu#L4881).
+[source](../src/macos.rinzu#L4847).
 
 ```rinzu
 const scale: Float
@@ -5192,7 +5192,7 @@ const scale: Float
 
 ### field width
 
-[source](../src/macos.rinzu#L4882).
+[source](../src/macos.rinzu#L4848).
 
 ```rinzu
 const width: Int
@@ -5200,7 +5200,7 @@ const width: Int
 
 ### field height
 
-[source](../src/macos.rinzu#L4883).
+[source](../src/macos.rinzu#L4849).
 
 ```rinzu
 const height: Int
@@ -5212,7 +5212,7 @@ Checked type: `fn(Text2D)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L4885).
+method · [source](../src/macos.rinzu#L4851).
 
 ```rinzu
 fn destroy(self: Text2D)
@@ -5220,7 +5220,7 @@ fn destroy(self: Text2D)
 
 ## rinzu.macos.TextField
 
-class · [source](../src/macos.rinzu#L3691).
+class · [source](../src/macos.rinzu#L3688).
 
 ```rinzu
 class TextField
@@ -5228,7 +5228,7 @@ class TextField
 
 ### field view
 
-[source](../src/macos.rinzu#L3692).
+[source](../src/macos.rinzu#L3689).
 
 ```rinzu
 const view: View
@@ -5240,7 +5240,7 @@ Checked type: `fn(TextField)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3698).
+method · [source](../src/macos.rinzu#L3695).
 
 ```rinzu
 fn destroy(self: TextField) -> Int
@@ -5252,7 +5252,7 @@ Checked type: `fn(TextField)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3694).
+method · [source](../src/macos.rinzu#L3691).
 
 ```rinzu
 fn identity(self: TextField) -> Int
@@ -5264,7 +5264,7 @@ Checked type: `fn(TextField)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3722).
+method · [source](../src/macos.rinzu#L3719).
 
 ```rinzu
 fn isComposing(self: TextField) -> Bool
@@ -5276,7 +5276,7 @@ Checked type: `fn(TextField,Int,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3718).
+method · [source](../src/macos.rinzu#L3715).
 
 ```rinzu
 fn select(self: TextField, start: Int, end: Int) -> Int
@@ -5288,7 +5288,7 @@ Checked type: `fn(TextField)->Selection`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3714).
+method · [source](../src/macos.rinzu#L3711).
 
 ```rinzu
 fn selection(self: TextField) -> Selection
@@ -5300,7 +5300,7 @@ Checked type: `fn(TextField,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3702).
+method · [source](../src/macos.rinzu#L3699).
 
 ```rinzu
 fn setEnabled(self: TextField, enabled: Bool) -> Int
@@ -5312,7 +5312,7 @@ Checked type: `fn(TextField,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3710).
+method · [source](../src/macos.rinzu#L3707).
 
 ```rinzu
 fn setText(self: TextField, value: String) -> Int
@@ -5324,7 +5324,7 @@ Checked type: `fn(TextField)->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3706).
+method · [source](../src/macos.rinzu#L3703).
 
 ```rinzu
 fn text(self: TextField) -> String
@@ -5334,7 +5334,7 @@ fn text(self: TextField) -> String
 
 Checked type: `{advanceX:Float,advanceY:Float,end:Int,identity:Int,start:Int,x:Float,y:Float}`.
 
-type-alias · [source](../src/text.rinzu#L44).
+type-alias · [source](../src/text.rinzu#L46).
 
 ```rinzu
 type TextGlyph = {
@@ -5352,7 +5352,7 @@ type TextGlyph = {
 
 Checked type: `{action:Int,command:Int,context:Int,key:String,modifiers:Int}`.
 
-type-alias · [source](../src/macos.rinzu#L3872).
+type-alias · [source](../src/macos.rinzu#L3869).
 
 ```rinzu
 type TextKeyBinding = {
@@ -5368,7 +5368,7 @@ type TextKeyBinding = {
 
 Checked type: `{blockCaret:Bool,consumeReadOnlyKeys:Bool,findBar:Bool}`.
 
-type-alias · [source](../src/macos.rinzu#L3880).
+type-alias · [source](../src/macos.rinzu#L3877).
 
 ```rinzu
 type TextKeyOptions = {
@@ -5380,7 +5380,7 @@ type TextKeyOptions = {
 
 ## rinzu.macos.TextLayout
 
-class · [source](../src/macos.rinzu#L932).
+class · [source](../src/macos.rinzu#L929).
 
 ```rinzu
 class TextLayout
@@ -5388,7 +5388,7 @@ class TextLayout
 
 ### field handle
 
-[source](../src/macos.rinzu#L933).
+[source](../src/macos.rinzu#L930).
 
 ```rinzu
 const handle: TextLayoutHandle
@@ -5400,7 +5400,7 @@ Checked type: `fn(TextLayout)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L966).
+method · [source](../src/macos.rinzu#L963).
 
 ```rinzu
 fn destroy(self: TextLayout) -> Int
@@ -5412,7 +5412,7 @@ Checked type: `fn(TextLayout,Int,Int) throws(Error)->TextLayout`.
 
 Error contract: `throws(Error)` (declared).
 
-method · [source](../src/macos.rinzu#L944).
+method · [source](../src/macos.rinzu#L941).
 
 ```rinzu
 fn fragment(self: TextLayout, start: Int, end: Int) throws(Error) -> TextLayout
@@ -5428,7 +5428,7 @@ Checked type: `fn(TextLayout)->TextMetrics`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L948).
+method · [source](../src/macos.rinzu#L945).
 
 ```rinzu
 fn metrics(self: TextLayout) -> TextMetrics
@@ -5440,7 +5440,7 @@ Checked type: `fn(TextLayout) throws(Error)->{advance:Float,runs:List<{end:Int,f
 
 Error contract: `throws(Error)` (declared).
 
-method · [source](../src/macos.rinzu#L936).
+method · [source](../src/macos.rinzu#L933).
 
 ```rinzu
 fn shaping(self: TextLayout) throws(Error) -> textValues.TextShape
@@ -5452,7 +5452,7 @@ An owned snapshot independent of this handle's lifetime; only available on shape
 
 Checked type: `TextLayoutHandle`.
 
-opaque · [source](../src/macos.rinzu#L1666).
+opaque · [source](../src/macos.rinzu#L1663).
 
 ```rinzu
 opaque TextLayoutHandle;
@@ -5462,7 +5462,7 @@ opaque TextLayoutHandle;
 
 Checked type: `TextMetrics`.
 
-native-record · [source](../src/macos.rinzu#L1748).
+native-record · [source](../src/macos.rinzu#L1745).
 
 ```rinzu
 record TextMetrics
@@ -5470,7 +5470,7 @@ record TextMetrics
 
 ### field width
 
-[source](../src/macos.rinzu#L1749).
+[source](../src/macos.rinzu#L1746).
 
 ```rinzu
 width: Float
@@ -5478,7 +5478,7 @@ width: Float
 
 ### field height
 
-[source](../src/macos.rinzu#L1750).
+[source](../src/macos.rinzu#L1747).
 
 ```rinzu
 height: Float
@@ -5486,7 +5486,7 @@ height: Float
 
 ### field baseline
 
-[source](../src/macos.rinzu#L1751).
+[source](../src/macos.rinzu#L1748).
 
 ```rinzu
 baseline: Float
@@ -5494,7 +5494,7 @@ baseline: Float
 
 ### field ascent
 
-[source](../src/macos.rinzu#L1752).
+[source](../src/macos.rinzu#L1749).
 
 ```rinzu
 ascent: Float
@@ -5502,7 +5502,7 @@ ascent: Float
 
 ### field descent
 
-[source](../src/macos.rinzu#L1753).
+[source](../src/macos.rinzu#L1750).
 
 ```rinzu
 descent: Float
@@ -5510,7 +5510,7 @@ descent: Float
 
 ### field leading
 
-[source](../src/macos.rinzu#L1754).
+[source](../src/macos.rinzu#L1751).
 
 ```rinzu
 leading: Float
@@ -5518,7 +5518,7 @@ leading: Float
 
 ### field left
 
-[source](../src/macos.rinzu#L1755).
+[source](../src/macos.rinzu#L1752).
 
 ```rinzu
 left: Float
@@ -5526,7 +5526,7 @@ left: Float
 
 ### field top
 
-[source](../src/macos.rinzu#L1756).
+[source](../src/macos.rinzu#L1753).
 
 ```rinzu
 top: Float
@@ -5534,7 +5534,7 @@ top: Float
 
 ### field rasterWidth
 
-[source](../src/macos.rinzu#L1757).
+[source](../src/macos.rinzu#L1754).
 
 ```rinzu
 rasterWidth: Float
@@ -5542,7 +5542,7 @@ rasterWidth: Float
 
 ### field rasterHeight
 
-[source](../src/macos.rinzu#L1758).
+[source](../src/macos.rinzu#L1755).
 
 ```rinzu
 rasterHeight: Float
@@ -5550,7 +5550,7 @@ rasterHeight: Float
 
 ### field lines
 
-[source](../src/macos.rinzu#L1759).
+[source](../src/macos.rinzu#L1756).
 
 ```rinzu
 lines: Int
@@ -5560,7 +5560,7 @@ lines: Int
 
 Checked type: `{end:Int,font:{axes:List<{identifier:Int,initial:Float,maximum:Float,minimum:Float,name:String,value:Float}>,family:String,matrix:{a:Float,b:Float,c:Float,d:Float,tx:Float,ty:Float},postscriptName:String,size:Float,traits:Int,version:Int},glyphs:List<{advanceX:Float,advanceY:Float,end:Int,identity:Int,start:Int,x:Float,y:Float}>,isFallback:Bool,matrix:{a:Float,b:Float,c:Float,d:Float,tx:Float,ty:Float},rtl:Bool,start:Int}`.
 
-type-alias · [source](../src/text.rinzu#L54).
+type-alias · [source](../src/text.rinzu#L56).
 
 ```rinzu
 type TextRun = {
@@ -5578,7 +5578,7 @@ type TextRun = {
 
 Checked type: `{advance:Float,runs:List<{end:Int,font:{axes:List<{identifier:Int,initial:Float,maximum:Float,minimum:Float,name:String,value:Float}>,family:String,matrix:{a:Float,b:Float,c:Float,d:Float,tx:Float,ty:Float},postscriptName:String,size:Float,traits:Int,version:Int},glyphs:List<{advanceX:Float,advanceY:Float,end:Int,identity:Int,start:Int,x:Float,y:Float}>,isFallback:Bool,matrix:{a:Float,b:Float,c:Float,d:Float,tx:Float,ty:Float},rtl:Bool,start:Int}>,utf16Length:Int,version:Int}`.
 
-type-alias · [source](../src/text.rinzu#L64).
+type-alias · [source](../src/text.rinzu#L66).
 
 ```rinzu
 type TextShape = {
@@ -5591,7 +5591,7 @@ type TextShape = {
 
 ## rinzu.macos.TextView
 
-class · [source](../src/macos.rinzu#L3762).
+class · [source](../src/macos.rinzu#L3759).
 
 ```rinzu
 class TextView
@@ -5599,7 +5599,7 @@ class TextView
 
 ### field view
 
-[source](../src/macos.rinzu#L3763).
+[source](../src/macos.rinzu#L3760).
 
 ```rinzu
 const view: View
@@ -5611,7 +5611,7 @@ Checked type: `fn(TextView,TextViewOptions)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3827).
+method · [source](../src/macos.rinzu#L3824).
 
 ```rinzu
 fn configure(self: TextView, options: TextViewOptions) -> Int
@@ -5625,7 +5625,7 @@ Checked type: `fn(TextView,List<$rinzu_record_6a3d7beebb03f8efbf5e0a6c635f1354>,
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3788).
+method · [source](../src/macos.rinzu#L3785).
 
 ```rinzu
 fn configureKeys(self: TextView, bindings: List<TextKeyBinding>, options: TextKeyOptions) -> Int
@@ -5640,7 +5640,7 @@ Checked type: `fn(TextView)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3769).
+method · [source](../src/macos.rinzu#L3766).
 
 ```rinzu
 fn destroy(self: TextView) -> Int
@@ -5652,7 +5652,7 @@ Checked type: `fn(TextView)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3765).
+method · [source](../src/macos.rinzu#L3762).
 
 ```rinzu
 fn identity(self: TextView) -> Int
@@ -5664,7 +5664,7 @@ Checked type: `fn(TextView)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3867).
+method · [source](../src/macos.rinzu#L3864).
 
 ```rinzu
 fn isComposing(self: TextView) -> Bool
@@ -5676,7 +5676,7 @@ Checked type: `fn(TextView)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3782).
+method · [source](../src/macos.rinzu#L3779).
 
 ```rinzu
 fn isEditable(self: TextView) -> Bool
@@ -5688,7 +5688,7 @@ Checked type: `fn(TextView,Int,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3863).
+method · [source](../src/macos.rinzu#L3860).
 
 ```rinzu
 fn select(self: TextView, start: Int, end: Int) -> Int
@@ -5700,7 +5700,7 @@ Checked type: `fn(TextView)->Selection`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3859).
+method · [source](../src/macos.rinzu#L3856).
 
 ```rinzu
 fn selection(self: TextView) -> Selection
@@ -5712,7 +5712,7 @@ Checked type: `fn(TextView,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3778).
+method · [source](../src/macos.rinzu#L3775).
 
 ```rinzu
 fn setEditable(self: TextView, editable: Bool) -> Int
@@ -5726,7 +5726,7 @@ Checked type: `fn(TextView,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3773).
+method · [source](../src/macos.rinzu#L3770).
 
 ```rinzu
 fn setEnabled(self: TextView, enabled: Bool) -> Int
@@ -5738,7 +5738,7 @@ Checked type: `fn(TextView,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3855).
+method · [source](../src/macos.rinzu#L3852).
 
 ```rinzu
 fn setText(self: TextView, value: String) -> Int
@@ -5750,7 +5750,7 @@ Checked type: `fn(TextView)->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3851).
+method · [source](../src/macos.rinzu#L3848).
 
 ```rinzu
 fn text(self: TextView) -> String
@@ -5758,7 +5758,7 @@ fn text(self: TextView) -> String
 
 ## rinzu.macos.TextViewOptions
 
-class · [source](../src/macos.rinzu#L3729).
+class · [source](../src/macos.rinzu#L3726).
 
 ```rinzu
 class TextViewOptions
@@ -5766,7 +5766,7 @@ class TextViewOptions
 
 ### field fontName
 
-[source](../src/macos.rinzu#L3730).
+[source](../src/macos.rinzu#L3727).
 
 ```rinzu
 fontName: String
@@ -5774,7 +5774,7 @@ fontName: String
 
 ### field fontSize
 
-[source](../src/macos.rinzu#L3731).
+[source](../src/macos.rinzu#L3728).
 
 ```rinzu
 fontSize: Float
@@ -5782,7 +5782,7 @@ fontSize: Float
 
 ### field monospacedSystemFont
 
-[source](../src/macos.rinzu#L3732).
+[source](../src/macos.rinzu#L3729).
 
 ```rinzu
 monospacedSystemFont: Bool
@@ -5790,7 +5790,7 @@ monospacedSystemFont: Bool
 
 ### field allowsUndo
 
-[source](../src/macos.rinzu#L3733).
+[source](../src/macos.rinzu#L3730).
 
 ```rinzu
 allowsUndo: Bool
@@ -5798,7 +5798,7 @@ allowsUndo: Bool
 
 ### field automaticQuoteSubstitution
 
-[source](../src/macos.rinzu#L3734).
+[source](../src/macos.rinzu#L3731).
 
 ```rinzu
 automaticQuoteSubstitution: Bool
@@ -5806,7 +5806,7 @@ automaticQuoteSubstitution: Bool
 
 ### field automaticDashSubstitution
 
-[source](../src/macos.rinzu#L3735).
+[source](../src/macos.rinzu#L3732).
 
 ```rinzu
 automaticDashSubstitution: Bool
@@ -5814,7 +5814,7 @@ automaticDashSubstitution: Bool
 
 ### field automaticTextReplacement
 
-[source](../src/macos.rinzu#L3736).
+[source](../src/macos.rinzu#L3733).
 
 ```rinzu
 automaticTextReplacement: Bool
@@ -5826,7 +5826,7 @@ Checked type: `fn()->TextViewOptions`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L3738).
+method · [source](../src/macos.rinzu#L3735).
 
 ```rinzu
 fn create() -> TextViewOptions
@@ -5834,7 +5834,7 @@ fn create() -> TextViewOptions
 
 ## rinzu.macos.Texture
 
-class · [source](../src/macos.rinzu#L971).
+class · [source](../src/macos.rinzu#L968).
 
 ```rinzu
 class Texture
@@ -5842,7 +5842,7 @@ class Texture
 
 ### field handle
 
-[source](../src/macos.rinzu#L972).
+[source](../src/macos.rinzu#L969).
 
 ```rinzu
 const handle: TextureHandle
@@ -5854,7 +5854,7 @@ Checked type: `fn(Texture)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L981).
+method · [source](../src/macos.rinzu#L978).
 
 ```rinzu
 fn alphaMode(self: Texture) -> Int
@@ -5868,7 +5868,7 @@ Checked type: `fn(Texture)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1009).
+method · [source](../src/macos.rinzu#L1006).
 
 ```rinzu
 fn destroy(self: Texture) -> Int
@@ -5880,7 +5880,7 @@ Checked type: `fn(Texture)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1013).
+method · [source](../src/macos.rinzu#L1010).
 
 ```rinzu
 fn identity(self: Texture) -> Int
@@ -5892,7 +5892,7 @@ Checked type: `fn(Texture)->TextureInfo`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L974).
+method · [source](../src/macos.rinzu#L971).
 
 ```rinzu
 fn info(self: Texture) -> TextureInfo
@@ -5904,7 +5904,7 @@ Checked type: `fn(Texture,Scissor)->ByteArray`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L998).
+method · [source](../src/macos.rinzu#L995).
 
 ```rinzu
 fn read(self: Texture, region: Scissor) -> ByteArray
@@ -5918,7 +5918,7 @@ Checked type: `fn(Texture,Scissor,Int)->ByteArray`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1004).
+method · [source](../src/macos.rinzu#L1001).
 
 ```rinzu
 fn readChannel(self: Texture, region: Scissor, channel: Int) -> ByteArray
@@ -5932,7 +5932,7 @@ Checked type: `fn(Texture,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L986).
+method · [source](../src/macos.rinzu#L983).
 
 ```rinzu
 fn setAlphaMode(self: Texture, mode: Int) -> Int
@@ -5946,7 +5946,7 @@ Checked type: `fn(Texture,Scissor,Int,ByteArray)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L990).
+method · [source](../src/macos.rinzu#L987).
 
 ```rinzu
 fn write(self: Texture, region: Scissor, rowBytes: Int, bytes: ByteArray) -> Int
@@ -5956,7 +5956,7 @@ fn write(self: Texture, region: Scissor, rowBytes: Int, bytes: ByteArray) -> Int
 
 Checked type: `TextureHandle`.
 
-opaque · [source](../src/macos.rinzu#L1660).
+opaque · [source](../src/macos.rinzu#L1657).
 
 ```rinzu
 opaque TextureHandle;
@@ -5966,7 +5966,7 @@ opaque TextureHandle;
 
 Checked type: `TextureInfo`.
 
-native-record · [source](../src/macos.rinzu#L1696).
+native-record · [source](../src/macos.rinzu#L1693).
 
 ```rinzu
 record TextureInfo
@@ -5974,7 +5974,7 @@ record TextureInfo
 
 ### field width
 
-[source](../src/macos.rinzu#L1697).
+[source](../src/macos.rinzu#L1694).
 
 ```rinzu
 width: Int
@@ -5982,7 +5982,7 @@ width: Int
 
 ### field height
 
-[source](../src/macos.rinzu#L1698).
+[source](../src/macos.rinzu#L1695).
 
 ```rinzu
 height: Int
@@ -5990,7 +5990,7 @@ height: Int
 
 ### field format
 
-[source](../src/macos.rinzu#L1699).
+[source](../src/macos.rinzu#L1696).
 
 ```rinzu
 format: Int
@@ -5998,7 +5998,7 @@ format: Int
 
 ### field usage
 
-[source](../src/macos.rinzu#L1700).
+[source](../src/macos.rinzu#L1697).
 
 ```rinzu
 usage: Int
@@ -6006,7 +6006,7 @@ usage: Int
 
 ### field bytes
 
-[source](../src/macos.rinzu#L1701).
+[source](../src/macos.rinzu#L1698).
 
 ```rinzu
 bytes: Int
@@ -6016,7 +6016,7 @@ bytes: Int
 
 Checked type: `Transform2D`.
 
-native-record · [source](../src/macos.rinzu#L1773).
+native-record · [source](../src/macos.rinzu#L1770).
 
 ```rinzu
 record Transform2D
@@ -6024,7 +6024,7 @@ record Transform2D
 
 ### field a
 
-[source](../src/macos.rinzu#L1774).
+[source](../src/macos.rinzu#L1771).
 
 ```rinzu
 a: Float
@@ -6032,7 +6032,7 @@ a: Float
 
 ### field b
 
-[source](../src/macos.rinzu#L1775).
+[source](../src/macos.rinzu#L1772).
 
 ```rinzu
 b: Float
@@ -6040,7 +6040,7 @@ b: Float
 
 ### field c
 
-[source](../src/macos.rinzu#L1776).
+[source](../src/macos.rinzu#L1773).
 
 ```rinzu
 c: Float
@@ -6048,7 +6048,7 @@ c: Float
 
 ### field d
 
-[source](../src/macos.rinzu#L1777).
+[source](../src/macos.rinzu#L1774).
 
 ```rinzu
 d: Float
@@ -6056,7 +6056,7 @@ d: Float
 
 ### field tx
 
-[source](../src/macos.rinzu#L1778).
+[source](../src/macos.rinzu#L1775).
 
 ```rinzu
 tx: Float
@@ -6064,7 +6064,7 @@ tx: Float
 
 ### field ty
 
-[source](../src/macos.rinzu#L1779).
+[source](../src/macos.rinzu#L1776).
 
 ```rinzu
 ty: Float
@@ -6072,7 +6072,7 @@ ty: Float
 
 ## rinzu.macos.UiAction
 
-class · [source](../src/macos.rinzu#L5067).
+class · [source](../src/macos.rinzu#L5026).
 
 ```rinzu
 class UiAction
@@ -6082,7 +6082,7 @@ Source-only handler storage. A binding admits one active job at a time.
 
 ### field action
 
-[source](../src/macos.rinzu#L5068).
+[source](../src/macos.rinzu#L5027).
 
 ```rinzu
 const action: Int
@@ -6090,7 +6090,7 @@ const action: Int
 
 ### field handler
 
-[source](../src/macos.rinzu#L5069).
+[source](../src/macos.rinzu#L5028).
 
 ```rinzu
 const handler: fn (UiJob, UiEvent) -> Future<Unit>
@@ -6098,7 +6098,7 @@ const handler: fn (UiJob, UiEvent) -> Future<Unit>
 
 ### field busy
 
-[source](../src/macos.rinzu#L5070).
+[source](../src/macos.rinzu#L5029).
 
 ```rinzu
 busy: Bool
@@ -6106,7 +6106,7 @@ busy: Bool
 
 ## rinzu.macos.UiActions
 
-class · [source](../src/macos.rinzu#L5073).
+class · [source](../src/macos.rinzu#L5032).
 
 ```rinzu
 class UiActions
@@ -6114,7 +6114,7 @@ class UiActions
 
 ### field bindings
 
-[source](../src/macos.rinzu#L5074).
+[source](../src/macos.rinzu#L5033).
 
 ```rinzu
 bindings: List<UiAction>
@@ -6126,7 +6126,7 @@ Checked type: `fn(UiActions,UiScope,UiEvent)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5092).
+method · [source](../src/macos.rinzu#L5051).
 
 ```rinzu
 fn handle(self: UiActions, scope: UiScope, event: UiEvent)
@@ -6138,7 +6138,7 @@ Checked type: `fn(UiActions,Int,$rinzu_closure_735ce3cd6d5e35d7)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L5076).
+method · [source](../src/macos.rinzu#L5035).
 
 ```rinzu
 fn on(self: UiActions, action: Int, handler: fn (UiJob, UiEvent) -> Future<Unit>)
@@ -6146,7 +6146,7 @@ fn on(self: UiActions, action: Int, handler: fn (UiJob, UiEvent) -> Future<Unit>
 
 ## rinzu.macos.UiApplication
 
-class · [source](../src/macos.rinzu#L3413).
+class · [source](../src/macos.rinzu#L3410).
 
 ```rinzu
 class UiApplication
@@ -6156,7 +6156,7 @@ Application body context. Each Window keeps its own UiScope.
 
 ### field session
 
-[source](../src/macos.rinzu#L3414).
+[source](../src/macos.rinzu#L3411).
 
 ```rinzu
 const session: Session
@@ -6164,7 +6164,7 @@ const session: Session
 
 ### field primary
 
-[source](../src/macos.rinzu#L3415).
+[source](../src/macos.rinzu#L3412).
 
 ```rinzu
 const primary: UiScope
@@ -6172,7 +6172,7 @@ const primary: UiScope
 
 ## rinzu.macos.UiControl
 
-class · [source](../src/macos.rinzu#L2792).
+class · [source](../src/macos.rinzu#L2789).
 
 ```rinzu
 class UiControl
@@ -6182,7 +6182,7 @@ Shared stop state contains no task handles.
 
 ### field stopping
 
-[source](../src/macos.rinzu#L2793).
+[source](../src/macos.rinzu#L2790).
 
 ```rinzu
 stopping: Bool
@@ -6190,7 +6190,7 @@ stopping: Bool
 
 ### field closed
 
-[source](../src/macos.rinzu#L2794).
+[source](../src/macos.rinzu#L2791).
 
 ```rinzu
 closed: Bool
@@ -6198,7 +6198,7 @@ closed: Bool
 
 ## rinzu.macos.UiEvent
 
-class · [source](../src/macos.rinzu#L2506).
+class · [source](../src/macos.rinzu#L2503).
 
 ```rinzu
 class UiEvent
@@ -6208,7 +6208,7 @@ An owned event. Text remains valid after the native queue is acknowledged.
 
 ### field kind
 
-[source](../src/macos.rinzu#L2507).
+[source](../src/macos.rinzu#L2504).
 
 ```rinzu
 const kind: Int
@@ -6216,7 +6216,7 @@ const kind: Int
 
 ### field windowId
 
-[source](../src/macos.rinzu#L2508).
+[source](../src/macos.rinzu#L2505).
 
 ```rinzu
 const windowId: Int
@@ -6224,7 +6224,7 @@ const windowId: Int
 
 ### field viewId
 
-[source](../src/macos.rinzu#L2509).
+[source](../src/macos.rinzu#L2506).
 
 ```rinzu
 const viewId: Int
@@ -6232,7 +6232,7 @@ const viewId: Int
 
 ### field sequence
 
-[source](../src/macos.rinzu#L2510).
+[source](../src/macos.rinzu#L2507).
 
 ```rinzu
 const sequence: Int
@@ -6240,7 +6240,7 @@ const sequence: Int
 
 ### field x
 
-[source](../src/macos.rinzu#L2511).
+[source](../src/macos.rinzu#L2508).
 
 ```rinzu
 const x: Float
@@ -6248,7 +6248,7 @@ const x: Float
 
 ### field y
 
-[source](../src/macos.rinzu#L2512).
+[source](../src/macos.rinzu#L2509).
 
 ```rinzu
 const y: Float
@@ -6256,7 +6256,7 @@ const y: Float
 
 ### field width
 
-[source](../src/macos.rinzu#L2513).
+[source](../src/macos.rinzu#L2510).
 
 ```rinzu
 const width: Float
@@ -6264,7 +6264,7 @@ const width: Float
 
 ### field height
 
-[source](../src/macos.rinzu#L2514).
+[source](../src/macos.rinzu#L2511).
 
 ```rinzu
 const height: Float
@@ -6272,7 +6272,7 @@ const height: Float
 
 ### field scale
 
-[source](../src/macos.rinzu#L2515).
+[source](../src/macos.rinzu#L2512).
 
 ```rinzu
 const scale: Float
@@ -6280,7 +6280,7 @@ const scale: Float
 
 ### field keyCode
 
-[source](../src/macos.rinzu#L2516).
+[source](../src/macos.rinzu#L2513).
 
 ```rinzu
 const keyCode: Int
@@ -6288,7 +6288,7 @@ const keyCode: Int
 
 ### field modifiers
 
-[source](../src/macos.rinzu#L2517).
+[source](../src/macos.rinzu#L2514).
 
 ```rinzu
 const modifiers: Int
@@ -6296,7 +6296,7 @@ const modifiers: Int
 
 ### field action
 
-[source](../src/macos.rinzu#L2518).
+[source](../src/macos.rinzu#L2515).
 
 ```rinzu
 const action: Int
@@ -6304,7 +6304,7 @@ const action: Int
 
 ### field selectionStart
 
-[source](../src/macos.rinzu#L2519).
+[source](../src/macos.rinzu#L2516).
 
 ```rinzu
 const selectionStart: Int
@@ -6312,7 +6312,7 @@ const selectionStart: Int
 
 ### field selectionEnd
 
-[source](../src/macos.rinzu#L2520).
+[source](../src/macos.rinzu#L2517).
 
 ```rinzu
 const selectionEnd: Int
@@ -6320,7 +6320,7 @@ const selectionEnd: Int
 
 ### field flags
 
-[source](../src/macos.rinzu#L2521).
+[source](../src/macos.rinzu#L2518).
 
 ```rinzu
 const flags: Int
@@ -6328,7 +6328,7 @@ const flags: Int
 
 ### field value
 
-[source](../src/macos.rinzu#L2522).
+[source](../src/macos.rinzu#L2519).
 
 ```rinzu
 const value: Float
@@ -6336,7 +6336,7 @@ const value: Float
 
 ### field deltaX
 
-[source](../src/macos.rinzu#L2523).
+[source](../src/macos.rinzu#L2520).
 
 ```rinzu
 const deltaX: Float
@@ -6344,7 +6344,7 @@ const deltaX: Float
 
 ### field deltaY
 
-[source](../src/macos.rinzu#L2524).
+[source](../src/macos.rinzu#L2521).
 
 ```rinzu
 const deltaY: Float
@@ -6352,7 +6352,7 @@ const deltaY: Float
 
 ### field text
 
-[source](../src/macos.rinzu#L2525).
+[source](../src/macos.rinzu#L2522).
 
 ```rinzu
 const text: String
@@ -6364,7 +6364,7 @@ Checked type: `fn(UiEvent)->Float`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L2528).
+method · [source](../src/macos.rinzu#L2525).
 
 ```rinzu
 fn pointerUptime(self: UiEvent) -> Float
@@ -6374,7 +6374,7 @@ AppKit event time in seconds since boot, for raw mouse events only.
 
 ## rinzu.macos.UiJob
 
-class · [source](../src/macos.rinzu#L2798).
+class · [source](../src/macos.rinzu#L2795).
 
 ```rinzu
 class UiJob
@@ -6384,7 +6384,7 @@ A job receives native UI capabilities and stop state, without the job registry.
 
 ### field session
 
-[source](../src/macos.rinzu#L2799).
+[source](../src/macos.rinzu#L2796).
 
 ```rinzu
 const session: Session
@@ -6392,7 +6392,7 @@ const session: Session
 
 ### field window
 
-[source](../src/macos.rinzu#L2800).
+[source](../src/macos.rinzu#L2797).
 
 ```rinzu
 const window: Window
@@ -6400,7 +6400,7 @@ const window: Window
 
 ### field windowId
 
-[source](../src/macos.rinzu#L2801).
+[source](../src/macos.rinzu#L2798).
 
 ```rinzu
 const windowId: Int
@@ -6408,7 +6408,7 @@ const windowId: Int
 
 ### field control
 
-[source](../src/macos.rinzu#L2802).
+[source](../src/macos.rinzu#L2799).
 
 ```rinzu
 const control: UiControl
@@ -6420,7 +6420,7 @@ Checked type: `fn(UiJob)->Bool`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L2804).
+method · [source](../src/macos.rinzu#L2801).
 
 ```rinzu
 fn isStopping(self: UiJob) -> Bool
@@ -6432,7 +6432,7 @@ Checked type: `fn(UiJob)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2808).
+method · [source](../src/macos.rinzu#L2805).
 
 ```rinzu
 fn requestStop(self: UiJob)
@@ -6444,7 +6444,7 @@ Checked type: `fn(UiJob)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2813).
+method · [source](../src/macos.rinzu#L2810).
 
 ```rinzu
 fn wake(self: UiJob) -> Int
@@ -6452,7 +6452,7 @@ fn wake(self: UiJob) -> Int
 
 ## rinzu.macos.UiScope
 
-class · [source](../src/macos.rinzu#L2822).
+class · [source](../src/macos.rinzu#L2819).
 
 ```rinzu
 class UiScope
@@ -6462,7 +6462,7 @@ Main-owned Window resources and Source jobs. Jobs receive a UiJob context.
 
 ### field session
 
-[source](../src/macos.rinzu#L2823).
+[source](../src/macos.rinzu#L2820).
 
 ```rinzu
 const session: Session
@@ -6470,7 +6470,7 @@ const session: Session
 
 ### field window
 
-[source](../src/macos.rinzu#L2824).
+[source](../src/macos.rinzu#L2821).
 
 ```rinzu
 const window: Window
@@ -6478,7 +6478,7 @@ const window: Window
 
 ### field windowId
 
-[source](../src/macos.rinzu#L2825).
+[source](../src/macos.rinzu#L2822).
 
 ```rinzu
 const windowId: Int
@@ -6486,7 +6486,7 @@ const windowId: Int
 
 ### field tasks
 
-[source](../src/macos.rinzu#L2826).
+[source](../src/macos.rinzu#L2823).
 
 ```rinzu
 tasks: List<UiTask>
@@ -6494,7 +6494,7 @@ tasks: List<UiTask>
 
 ### field canvases
 
-[source](../src/macos.rinzu#L2827).
+[source](../src/macos.rinzu#L2824).
 
 ```rinzu
 canvases: List<Canvas2D>
@@ -6502,7 +6502,7 @@ canvases: List<Canvas2D>
 
 ### field errors
 
-[source](../src/macos.rinzu#L2828).
+[source](../src/macos.rinzu#L2825).
 
 ```rinzu
 errors: List<Error>
@@ -6510,7 +6510,7 @@ errors: List<Error>
 
 ### field reportedErrors
 
-[source](../src/macos.rinzu#L2829).
+[source](../src/macos.rinzu#L2826).
 
 ```rinzu
 reportedErrors: Int
@@ -6518,7 +6518,7 @@ reportedErrors: Int
 
 ### field control
 
-[source](../src/macos.rinzu#L2830).
+[source](../src/macos.rinzu#L2827).
 
 ```rinzu
 const control: UiControl
@@ -6526,7 +6526,7 @@ const control: UiControl
 
 ### field ownsWindow
 
-[source](../src/macos.rinzu#L2831).
+[source](../src/macos.rinzu#L2828).
 
 ```rinzu
 const ownsWindow: Bool
@@ -6538,7 +6538,7 @@ Checked type: `fn(UiScope,String,Rect,Int)->Button`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3132).
+method · [source](../src/macos.rinzu#L3129).
 
 ```rinzu
 fn button(self: UiScope, title: String, frame: Rect, action: Int) -> Button
@@ -6550,7 +6550,7 @@ Checked type: `fn(UiScope,Device,Rect,Int,Int,Color,$rinzu_closure_efe2dcc12b934
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2972).
+method · [source](../src/macos.rinzu#L2969).
 
 ```rinzu
 fn canvas2D(
@@ -6572,7 +6572,7 @@ Checked type: `fn(UiScope,Device,Rect,CanvasOptions,$rinzu_closure_efe2dcc12b934
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2984).
+method · [source](../src/macos.rinzu#L2981).
 
 ```rinzu
 fn canvas2DWithOptions(
@@ -6590,7 +6590,7 @@ Checked type: `fn(UiScope,String,Rect,Int)->Checkbox`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3136).
+method · [source](../src/macos.rinzu#L3133).
 
 ```rinzu
 fn checkbox(self: UiScope, title: String, frame: Rect, action: Int) -> Checkbox
@@ -6602,7 +6602,7 @@ Checked type: `fn(UiScope)->UiScope`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2835).
+method · [source](../src/macos.rinzu#L2832).
 
 ```rinzu
 fn child(self: UiScope) -> UiScope
@@ -6617,7 +6617,7 @@ Checked type: `async(UiScope)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2914).
+method · [source](../src/macos.rinzu#L2911).
 
 ```rinzu
 async fn close(self: UiScope) -> Int
@@ -6629,7 +6629,7 @@ Checked type: `async(UiScope,Canvas2D)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3089).
+method · [source](../src/macos.rinzu#L3086).
 
 ```rinzu
 async fn closeCanvas(self: UiScope, canvas: Canvas2D) -> Int
@@ -6644,7 +6644,7 @@ Checked type: `async(UiScope,$rinzu_closure_6d2f0d3cfa7112a6)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2902).
+method · [source](../src/macos.rinzu#L2899).
 
 ```rinzu
 async fn dispatch(self: UiScope, handler: fn (UiScope, UiEvent) -> Future<Unit>)
@@ -6658,7 +6658,7 @@ Checked type: `async(UiScope,UiActions)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3120).
+method · [source](../src/macos.rinzu#L3117).
 
 ```rinzu
 async fn dispatchActions(self: UiScope, actions: UiActions)
@@ -6670,7 +6670,7 @@ Checked type: `fn(UiScope)->Bool`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L2871).
+method · [source](../src/macos.rinzu#L2868).
 
 ```rinzu
 fn isStopping(self: UiScope) -> Bool
@@ -6682,7 +6682,7 @@ Checked type: `async(UiScope)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2896).
+method · [source](../src/macos.rinzu#L2893).
 
 ```rinzu
 async fn join(self: UiScope) -> Int
@@ -6696,7 +6696,7 @@ Checked type: `fn(UiScope,String,Rect)->Label`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3128).
+method · [source](../src/macos.rinzu#L3125).
 
 ```rinzu
 fn label(self: UiScope, title: String, frame: Rect) -> Label
@@ -6708,7 +6708,7 @@ Checked type: `fn(UiScope,Rect,Int)->DataView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2940).
+method · [source](../src/macos.rinzu#L2937).
 
 ```rinzu
 fn listView(self: UiScope, frame: Rect, action: Int) -> DataView
@@ -6720,7 +6720,7 @@ Checked type: `fn(UiScope,Rect,Int,DataViewOptions)->DataView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2952).
+method · [source](../src/macos.rinzu#L2949).
 
 ```rinzu
 fn listViewWithOptions(self: UiScope, frame: Rect, action: Int, options: DataViewOptions) -> DataView
@@ -6732,7 +6732,7 @@ Checked type: `fn(UiScope,String)->Menu`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3156).
+method · [source](../src/macos.rinzu#L3153).
 
 ```rinzu
 fn menu(self: UiScope, title: String) -> Menu
@@ -6744,7 +6744,7 @@ Checked type: `fn(UiScope)->Unit`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2875).
+method · [source](../src/macos.rinzu#L2872).
 
 ```rinzu
 fn requestStop(self: UiScope)
@@ -6756,7 +6756,7 @@ Checked type: `fn(UiScope,Rect)->ScrollView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3152).
+method · [source](../src/macos.rinzu#L3149).
 
 ```rinzu
 fn scrollView(self: UiScope, frame: Rect) -> ScrollView
@@ -6768,7 +6768,7 @@ Checked type: `fn(UiScope,$rinzu_closure_2671e076e7dc3bc9)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2842).
+method · [source](../src/macos.rinzu#L2839).
 
 ```rinzu
 fn start(self: UiScope, work: fn (UiJob) -> Future<Unit>) -> Int
@@ -6780,7 +6780,7 @@ Checked type: `fn(UiScope,Device,Rect)->View`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2934).
+method · [source](../src/macos.rinzu#L2931).
 
 ```rinzu
 fn surface(self: UiScope, device: Device, frame: Rect) -> View
@@ -6792,7 +6792,7 @@ Checked type: `fn(UiScope,List<DataColumn>,Rect,Int)->DataView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2944).
+method · [source](../src/macos.rinzu#L2941).
 
 ```rinzu
 fn tableView(self: UiScope, columns: List<DataColumn>, frame: Rect, action: Int) -> DataView
@@ -6804,7 +6804,7 @@ Checked type: `fn(UiScope,List<DataColumn>,Rect,Int,DataViewOptions)->DataView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2956).
+method · [source](../src/macos.rinzu#L2953).
 
 ```rinzu
 fn tableViewWithOptions(
@@ -6822,7 +6822,7 @@ Checked type: `fn(UiScope,String,Rect,Int)->TextField`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3140).
+method · [source](../src/macos.rinzu#L3137).
 
 ```rinzu
 fn textField(self: UiScope, title: String, frame: Rect, action: Int) -> TextField
@@ -6834,7 +6834,7 @@ Checked type: `fn(UiScope,String,Rect)->TextView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3144).
+method · [source](../src/macos.rinzu#L3141).
 
 ```rinzu
 fn textView(self: UiScope, title: String, frame: Rect) -> TextView
@@ -6846,7 +6846,7 @@ Checked type: `fn(UiScope,String,Rect,TextViewOptions)->TextView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L3148).
+method · [source](../src/macos.rinzu#L3145).
 
 ```rinzu
 fn textViewWithOptions(self: UiScope, title: String, frame: Rect, options: TextViewOptions) -> TextView
@@ -6858,7 +6858,7 @@ Checked type: `fn(UiScope,List<DataColumn>,Rect,Int)->DataView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2948).
+method · [source](../src/macos.rinzu#L2945).
 
 ```rinzu
 fn treeView(self: UiScope, columns: List<DataColumn>, frame: Rect, action: Int) -> DataView
@@ -6870,7 +6870,7 @@ Checked type: `fn(UiScope,List<DataColumn>,Rect,Int,DataViewOptions)->DataView`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2966).
+method · [source](../src/macos.rinzu#L2963).
 
 ```rinzu
 fn treeViewWithOptions(self: UiScope, columns: List<DataColumn>, frame: Rect, action: Int, options: DataViewOptions)
@@ -6883,7 +6883,7 @@ Checked type: `fn(UiScope)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L2888).
+method · [source](../src/macos.rinzu#L2885).
 
 ```rinzu
 fn wake(self: UiScope) -> Int
@@ -6893,7 +6893,7 @@ Wake the single dispatcher after Source state changes outside an input handler.
 
 ## rinzu.macos.UiTask
 
-class · [source](../src/macos.rinzu#L2785).
+class · [source](../src/macos.rinzu#L2782).
 
 ```rinzu
 class UiTask
@@ -6903,7 +6903,7 @@ A cooperative job registered with a UI scope. Prefer UiScope.start.
 
 ### field pending
 
-[source](../src/macos.rinzu#L2786).
+[source](../src/macos.rinzu#L2783).
 
 ```rinzu
 pending: Option<Future<Unit>>
@@ -6911,7 +6911,7 @@ pending: Option<Future<Unit>>
 
 ### field done
 
-[source](../src/macos.rinzu#L2787).
+[source](../src/macos.rinzu#L2784).
 
 ```rinzu
 done: Bool
@@ -6919,7 +6919,7 @@ done: Bool
 
 ### field started
 
-[source](../src/macos.rinzu#L2788).
+[source](../src/macos.rinzu#L2785).
 
 ```rinzu
 started: Bool
@@ -6929,7 +6929,7 @@ started: Bool
 
 Checked type: `Vertex2D`.
 
-native-record · [source](../src/macos.rinzu#L1762).
+native-record · [source](../src/macos.rinzu#L1759).
 
 ```rinzu
 record Vertex2D
@@ -6937,7 +6937,7 @@ record Vertex2D
 
 ### field x
 
-[source](../src/macos.rinzu#L1763).
+[source](../src/macos.rinzu#L1760).
 
 ```rinzu
 x: Float
@@ -6945,7 +6945,7 @@ x: Float
 
 ### field y
 
-[source](../src/macos.rinzu#L1764).
+[source](../src/macos.rinzu#L1761).
 
 ```rinzu
 y: Float
@@ -6953,7 +6953,7 @@ y: Float
 
 ### field u
 
-[source](../src/macos.rinzu#L1765).
+[source](../src/macos.rinzu#L1762).
 
 ```rinzu
 u: Float
@@ -6961,7 +6961,7 @@ u: Float
 
 ### field v
 
-[source](../src/macos.rinzu#L1766).
+[source](../src/macos.rinzu#L1763).
 
 ```rinzu
 v: Float
@@ -6969,7 +6969,7 @@ v: Float
 
 ### field red
 
-[source](../src/macos.rinzu#L1767).
+[source](../src/macos.rinzu#L1764).
 
 ```rinzu
 red: Float
@@ -6977,7 +6977,7 @@ red: Float
 
 ### field green
 
-[source](../src/macos.rinzu#L1768).
+[source](../src/macos.rinzu#L1765).
 
 ```rinzu
 green: Float
@@ -6985,7 +6985,7 @@ green: Float
 
 ### field blue
 
-[source](../src/macos.rinzu#L1769).
+[source](../src/macos.rinzu#L1766).
 
 ```rinzu
 blue: Float
@@ -6993,7 +6993,7 @@ blue: Float
 
 ### field alpha
 
-[source](../src/macos.rinzu#L1770).
+[source](../src/macos.rinzu#L1767).
 
 ```rinzu
 alpha: Float
@@ -7001,7 +7001,7 @@ alpha: Float
 
 ## rinzu.macos.View
 
-class · [source](../src/macos.rinzu#L1018).
+class · [source](../src/macos.rinzu#L1015).
 
 ```rinzu
 class View
@@ -7009,7 +7009,7 @@ class View
 
 ### field handle
 
-[source](../src/macos.rinzu#L1019).
+[source](../src/macos.rinzu#L1016).
 
 ```rinzu
 const handle: ViewHandle
@@ -7021,7 +7021,7 @@ Checked type: `fn(View,Int,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1061).
+method · [source](../src/macos.rinzu#L1058).
 
 ```rinzu
 fn acknowledgeInput(self: View, epoch: Int, sequence: Int) -> Int
@@ -7033,7 +7033,7 @@ Checked type: `fn(View,View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1144).
+method · [source](../src/macos.rinzu#L1141).
 
 ```rinzu
 fn addSubview(self: View, child: View) -> Int
@@ -7045,7 +7045,7 @@ Checked type: `fn(View,Rect,Int)->Rect`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1131).
+method · [source](../src/macos.rinzu#L1128).
 
 ```rinzu
 fn convertRect(self: View, rect: Rect, space: Int) -> Rect
@@ -7059,7 +7059,7 @@ Checked type: `fn(View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1152).
+method · [source](../src/macos.rinzu#L1149).
 
 ```rinzu
 fn destroy(self: View) -> Int
@@ -7071,7 +7071,7 @@ Checked type: `fn(View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1053).
+method · [source](../src/macos.rinzu#L1050).
 
 ```rinzu
 fn detachInput(self: View) -> Int
@@ -7083,7 +7083,7 @@ Checked type: `fn(View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1057).
+method · [source](../src/macos.rinzu#L1054).
 
 ```rinzu
 fn discardMarkedText(self: View) -> Int
@@ -7095,7 +7095,7 @@ Checked type: `fn(View,Int)->FrameClock`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1250).
+method · [source](../src/macos.rinzu#L1247).
 
 ```rinzu
 fn displayClock(self: View, maximumFPS: Int) -> FrameClock
@@ -7110,7 +7110,7 @@ Checked type: `fn(View)->Rect`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1207).
+method · [source](../src/macos.rinzu#L1204).
 
 ```rinzu
 fn drawableSize(self: View) -> Rect
@@ -7122,7 +7122,7 @@ Checked type: `fn(View,View,Float)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1188).
+method · [source](../src/macos.rinzu#L1185).
 
 ```rinzu
 fn fill(self: View, parent: View, inset: Float) -> Int
@@ -7136,7 +7136,7 @@ Checked type: `fn(View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1168).
+method · [source](../src/macos.rinzu#L1165).
 
 ```rinzu
 fn focus(self: View) -> Int
@@ -7148,7 +7148,7 @@ Checked type: `fn(View)->Rect`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1124).
+method · [source](../src/macos.rinzu#L1121).
 
 ```rinzu
 fn frame(self: View) -> Rect
@@ -7160,7 +7160,7 @@ Checked type: `fn(View,Int)->FrameClock`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1256).
+method · [source](../src/macos.rinzu#L1253).
 
 ```rinzu
 fn frameClock(self: View, fps: Int) -> FrameClock
@@ -7172,7 +7172,7 @@ Checked type: `fn(View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1120).
+method · [source](../src/macos.rinzu#L1117).
 
 ```rinzu
 fn identity(self: View) -> Int
@@ -7184,7 +7184,7 @@ Checked type: `fn(View,UiEvent)->$rinzu_record_96aa4881bf57c1a9f8c8727785244b2e`
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1084).
+method · [source](../src/macos.rinzu#L1081).
 
 ```rinzu
 fn inputPacket(self: View, event: UiEvent) -> inputValues.InputPacket
@@ -7196,7 +7196,7 @@ Checked type: `fn(View)->InputState`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1065).
+method · [source](../src/macos.rinzu#L1062).
 
 ```rinzu
 fn inputState(self: View) -> InputState
@@ -7208,7 +7208,7 @@ Checked type: `fn(View)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1172).
+method · [source](../src/macos.rinzu#L1169).
 
 ```rinzu
 fn isEnabled(self: View) -> Bool
@@ -7220,7 +7220,7 @@ Checked type: `fn(View)->Bool`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1177).
+method · [source](../src/macos.rinzu#L1174).
 
 ```rinzu
 fn isHidden(self: View) -> Bool
@@ -7232,7 +7232,7 @@ Checked type: `fn(View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1244).
+method · [source](../src/macos.rinzu#L1241).
 
 ```rinzu
 fn pixelFormat(self: View) -> Int
@@ -7244,7 +7244,7 @@ Checked type: `fn(View,Float)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1203).
+method · [source](../src/macos.rinzu#L1200).
 
 ```rinzu
 fn presentedTag(self: View, uptime: Float) -> Int
@@ -7260,7 +7260,7 @@ Checked type: `fn(View,$rinzu_record_7cbe9194647772263b53fcaa9ac66647,$rinzu_rec
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1036).
+method · [source](../src/macos.rinzu#L1033).
 
 ```rinzu
 fn publishGridInput(self: View, snapshot: inputValues.InputSnapshot, grid: inputValues.InputGrid) -> Int
@@ -7275,7 +7275,7 @@ Checked type: `fn(View,$rinzu_record_7cbe9194647772263b53fcaa9ac66647)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1029).
+method · [source](../src/macos.rinzu#L1026).
 
 ```rinzu
 fn publishInput(self: View, snapshot: inputValues.InputSnapshot) -> Int
@@ -7287,7 +7287,7 @@ Checked type: `fn(View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1148).
+method · [source](../src/macos.rinzu#L1145).
 
 ```rinzu
 fn removeFromSuperview(self: View) -> Int
@@ -7299,7 +7299,7 @@ Checked type: `fn(View)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1156).
+method · [source](../src/macos.rinzu#L1153).
 
 ```rinzu
 fn requestDraw(self: View) -> Int
@@ -7311,7 +7311,7 @@ Checked type: `fn(View,String,String,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1095).
+method · [source](../src/macos.rinzu#L1092).
 
 ```rinzu
 fn setAccessibility(self: View, label: String, help: String, identifier: String) -> Int
@@ -7323,7 +7323,7 @@ Checked type: `fn(View,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1183).
+method · [source](../src/macos.rinzu#L1180).
 
 ```rinzu
 fn setAutoresizing(self: View, mask: Int) -> Int
@@ -7337,7 +7337,7 @@ Checked type: `fn(View,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1022).
+method · [source](../src/macos.rinzu#L1019).
 
 ```rinzu
 fn setCursor(self: View, cursor: Int) -> Int
@@ -7351,7 +7351,7 @@ Checked type: `fn(View,Device)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1216).
+method · [source](../src/macos.rinzu#L1213).
 
 ```rinzu
 fn setDevice(self: View, device: Device) -> Int
@@ -7367,7 +7367,7 @@ Checked type: `fn(View,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1160).
+method · [source](../src/macos.rinzu#L1157).
 
 ```rinzu
 fn setEnabled(self: View, enabled: Bool) -> Int
@@ -7379,7 +7379,7 @@ Checked type: `fn(View,Rect)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1140).
+method · [source](../src/macos.rinzu#L1137).
 
 ```rinzu
 fn setFrame(self: View, rect: Rect) -> Int
@@ -7391,7 +7391,7 @@ Checked type: `fn(View,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1164).
+method · [source](../src/macos.rinzu#L1161).
 
 ```rinzu
 fn setHidden(self: View, hidden: Bool) -> Int
@@ -7403,7 +7403,7 @@ Checked type: `fn(View,Color)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1237).
+method · [source](../src/macos.rinzu#L1234).
 
 ```rinzu
 fn setLiveResizeBackground(self: View, background: Color) -> Int
@@ -7417,7 +7417,7 @@ Checked type: `fn(View,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1220).
+method · [source](../src/macos.rinzu#L1217).
 
 ```rinzu
 fn setPixelFormat(self: View, format: Int) -> Int
@@ -7429,7 +7429,7 @@ Checked type: `fn(View,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1225).
+method · [source](../src/macos.rinzu#L1222).
 
 ```rinzu
 fn setSurfaceOpaque(self: View, isOpaque: Bool) -> Int
@@ -7443,7 +7443,7 @@ Checked type: `fn(View,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1232).
+method · [source](../src/macos.rinzu#L1229).
 
 ```rinzu
 fn setSurfaceStretching(self: View, enabled: Bool) -> Int
@@ -7459,7 +7459,7 @@ Checked type: `fn(View,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1115).
+method · [source](../src/macos.rinzu#L1112).
 
 ```rinzu
 fn setTooltip(self: View, text: String) -> Int
@@ -7469,7 +7469,7 @@ fn setTooltip(self: View, text: String) -> Int
 
 Checked type: `ViewHandle`.
 
-opaque · [source](../src/macos.rinzu#L1654).
+opaque · [source](../src/macos.rinzu#L1651).
 
 ```rinzu
 opaque ViewHandle;
@@ -7477,7 +7477,7 @@ opaque ViewHandle;
 
 ## rinzu.macos.Window
 
-class · [source](../src/macos.rinzu#L1381).
+class · [source](../src/macos.rinzu#L1378).
 
 ```rinzu
 class Window
@@ -7485,7 +7485,7 @@ class Window
 
 ### field handle
 
-[source](../src/macos.rinzu#L1382).
+[source](../src/macos.rinzu#L1379).
 
 ```rinzu
 const handle: WindowHandle
@@ -7497,7 +7497,7 @@ Checked type: `async(Window,String,String,String,String,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1529).
+method · [source](../src/macos.rinzu#L1526).
 
 ```rinzu
 async fn alert(self: Window, title: String, message: String, first: String, second: String, third: String) -> Int
@@ -7511,7 +7511,7 @@ Checked type: `async(Window,AlertOptions)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1566).
+method · [source](../src/macos.rinzu#L1563).
 
 ```rinzu
 async fn alertWithOptions(self: Window, options: AlertOptions) -> Int
@@ -7525,7 +7525,7 @@ Checked type: `fn(Window,Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1426).
+method · [source](../src/macos.rinzu#L1423).
 
 ```rinzu
 fn attachTab(self: Window, tab: Window) -> Int
@@ -7537,7 +7537,7 @@ Checked type: `fn(Window,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1473).
+method · [source](../src/macos.rinzu#L1470).
 
 ```rinzu
 fn command(self: Window, command: Int) -> Int
@@ -7549,7 +7549,7 @@ Checked type: `fn(Window)->View`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1454).
+method · [source](../src/macos.rinzu#L1451).
 
 ```rinzu
 fn contentView(self: Window) -> View
@@ -7561,7 +7561,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1458).
+method · [source](../src/macos.rinzu#L1455).
 
 ```rinzu
 fn destroy(self: Window) -> Int
@@ -7573,7 +7573,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1434).
+method · [source](../src/macos.rinzu#L1431).
 
 ```rinzu
 fn detachTab(self: Window) -> Int
@@ -7585,7 +7585,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1600).
+method · [source](../src/macos.rinzu#L1597).
 
 ```rinzu
 fn dismissSheet(self: Window) -> Int
@@ -7599,7 +7599,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1412).
+method · [source](../src/macos.rinzu#L1409).
 
 ```rinzu
 fn display(self: Window) -> Int
@@ -7611,7 +7611,7 @@ Checked type: `fn(Window,Bool)->View`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1450).
+method · [source](../src/macos.rinzu#L1447).
 
 ```rinzu
 fn divider(self: Window, vertical: Bool) -> View
@@ -7625,7 +7625,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1628).
+method · [source](../src/macos.rinzu#L1625).
 
 ```rinzu
 fn effectiveTheme(self: Window) -> Int
@@ -7637,7 +7637,7 @@ Checked type: `fn(Window)->Rect`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1402).
+method · [source](../src/macos.rinzu#L1399).
 
 ```rinzu
 fn frame(self: Window) -> Rect
@@ -7651,7 +7651,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1608).
+method · [source](../src/macos.rinzu#L1605).
 
 ```rinzu
 fn hide(self: Window) -> Int
@@ -7663,7 +7663,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1384).
+method · [source](../src/macos.rinzu#L1381).
 
 ```rinzu
 fn identity(self: Window) -> Int
@@ -7675,7 +7675,7 @@ Checked type: `fn(Window,String)->Menu`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1462).
+method · [source](../src/macos.rinzu#L1459).
 
 ```rinzu
 fn menu(self: Window, title: String) -> Menu
@@ -7687,7 +7687,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1612).
+method · [source](../src/macos.rinzu#L1609).
 
 ```rinzu
 fn minimize(self: Window) -> Int
@@ -7699,7 +7699,7 @@ Checked type: `fn(Window,String,String)->Future<Option<String>>`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L1478).
+method · [source](../src/macos.rinzu#L1475).
 
 ```rinzu
 fn openFile(self: Window, title: String, directory: String) -> Future<Option<String>>
@@ -7713,7 +7713,7 @@ Checked type: `async(Window,OpenPanelOptions)->Option<List<String>>`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1488).
+method · [source](../src/macos.rinzu#L1485).
 
 ```rinzu
 async fn openFiles(self: Window, options: OpenPanelOptions) -> Option<List<String>>
@@ -7727,7 +7727,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1616).
+method · [source](../src/macos.rinzu#L1613).
 
 ```rinzu
 fn restore(self: Window) -> Int
@@ -7739,7 +7739,7 @@ Checked type: `fn(Window,String,String,String)->Future<Option<String>>`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L1483).
+method · [source](../src/macos.rinzu#L1480).
 
 ```rinzu
 fn saveFile(self: Window, title: String, directory: String, name: String) -> Future<Option<String>>
@@ -7753,7 +7753,7 @@ Checked type: `fn(Window,SavePanelOptions)->Future<Option<String>>`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L1520).
+method · [source](../src/macos.rinzu#L1517).
 
 ```rinzu
 fn saveFileWithOptions(self: Window, options: SavePanelOptions) -> Future<Option<String>>
@@ -7765,7 +7765,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1430).
+method · [source](../src/macos.rinzu#L1427).
 
 ```rinzu
 fn selectTab(self: Window) -> Int
@@ -7777,7 +7777,7 @@ Checked type: `fn(Window,Float,Float)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1397).
+method · [source](../src/macos.rinzu#L1394).
 
 ```rinzu
 fn setContentSize(self: Window, width: Float, height: Float) -> Int
@@ -7789,7 +7789,7 @@ Checked type: `fn(Window,Rect)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1408).
+method · [source](../src/macos.rinzu#L1405).
 
 ```rinzu
 fn setFrame(self: Window, frame: Rect) -> Int
@@ -7801,7 +7801,7 @@ Checked type: `fn(Window,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1417).
+method · [source](../src/macos.rinzu#L1414).
 
 ```rinzu
 fn setFullScreen(self: Window, enabled: Bool) -> Int
@@ -7815,7 +7815,7 @@ Checked type: `fn(Window,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1642).
+method · [source](../src/macos.rinzu#L1639).
 
 ```rinzu
 fn setLiveResizePreview(self: Window, enabled: Bool) -> Int
@@ -7830,7 +7830,7 @@ Checked type: `fn(Window,Menu)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1469).
+method · [source](../src/macos.rinzu#L1466).
 
 ```rinzu
 fn setMenu(self: Window, menu: Menu) -> Int
@@ -7842,7 +7842,7 @@ Checked type: `fn(Window,Float,Float)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1620).
+method · [source](../src/macos.rinzu#L1617).
 
 ```rinzu
 fn setMinimumContentSize(self: Window, width: Float, height: Float) -> Int
@@ -7854,7 +7854,7 @@ Checked type: `fn(Window,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1445).
+method · [source](../src/macos.rinzu#L1442).
 
 ```rinzu
 fn setTabColor(self: Window, rgb: Int) -> Int
@@ -7868,7 +7868,7 @@ Checked type: `fn(Window,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1422).
+method · [source](../src/macos.rinzu#L1419).
 
 ```rinzu
 fn setTabbingGroup(self: Window, group: Int) -> Int
@@ -7882,7 +7882,7 @@ Checked type: `fn(Window,Int)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1624).
+method · [source](../src/macos.rinzu#L1621).
 
 ```rinzu
 fn setTheme(self: Window, theme: Int) -> Int
@@ -7894,7 +7894,7 @@ Checked type: `fn(Window,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1392).
+method · [source](../src/macos.rinzu#L1389).
 
 ```rinzu
 fn setTitle(self: Window, title: String) -> Int
@@ -7906,7 +7906,7 @@ Checked type: `fn(Window,Bool)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1633).
+method · [source](../src/macos.rinzu#L1630).
 
 ```rinzu
 fn setTransparentBackground(self: Window, transparent: Bool) -> Int
@@ -7920,7 +7920,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1388).
+method · [source](../src/macos.rinzu#L1385).
 
 ```rinzu
 fn show(self: Window) -> Int
@@ -7932,7 +7932,7 @@ Checked type: `fn(Window)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1604).
+method · [source](../src/macos.rinzu#L1601).
 
 ```rinzu
 fn state(self: Window) -> Int
@@ -7944,7 +7944,7 @@ Checked type: `fn(Window)->WindowTabs`.
 
 Error contract: `throws(Error)` (inferred).
 
-method · [source](../src/macos.rinzu#L1438).
+method · [source](../src/macos.rinzu#L1435).
 
 ```rinzu
 fn tabs(self: Window) -> WindowTabs
@@ -7954,7 +7954,7 @@ fn tabs(self: Window) -> WindowTabs
 
 Checked type: `WindowHandle`.
 
-opaque · [source](../src/macos.rinzu#L1652).
+opaque · [source](../src/macos.rinzu#L1649).
 
 ```rinzu
 opaque WindowHandle;
@@ -7962,7 +7962,7 @@ opaque WindowHandle;
 
 ## rinzu.macos.WindowOptions
 
-class · [source](../src/macos.rinzu#L1278).
+class · [source](../src/macos.rinzu#L1275).
 
 ```rinzu
 class WindowOptions
@@ -7972,7 +7972,7 @@ The frame is a content rectangle in AppKit screen points.
 
 ### field frame
 
-[source](../src/macos.rinzu#L1279).
+[source](../src/macos.rinzu#L1276).
 
 ```rinzu
 frame: Rect
@@ -7980,7 +7980,7 @@ frame: Rect
 
 ### field style
 
-[source](../src/macos.rinzu#L1280).
+[source](../src/macos.rinzu#L1277).
 
 ```rinzu
 style: Int
@@ -7988,7 +7988,7 @@ style: Int
 
 ### field centered
 
-[source](../src/macos.rinzu#L1281).
+[source](../src/macos.rinzu#L1278).
 
 ```rinzu
 centered: Bool
@@ -7996,7 +7996,7 @@ centered: Bool
 
 ### field visible
 
-[source](../src/macos.rinzu#L1282).
+[source](../src/macos.rinzu#L1279).
 
 ```rinzu
 visible: Bool
@@ -8004,7 +8004,7 @@ visible: Bool
 
 ### field activateOnShow
 
-[source](../src/macos.rinzu#L1283).
+[source](../src/macos.rinzu#L1280).
 
 ```rinzu
 activateOnShow: Bool
@@ -8016,7 +8016,7 @@ Checked type: `fn(Float,Float)->WindowOptions`.
 
 Error contract: `nothrow` (inferred).
 
-method · [source](../src/macos.rinzu#L1285).
+method · [source](../src/macos.rinzu#L1282).
 
 ```rinzu
 fn create(width: Float, height: Float) -> WindowOptions
@@ -8026,7 +8026,7 @@ fn create(width: Float, height: Float) -> WindowOptions
 
 Checked type: `WindowTabs`.
 
-native-record · [source](../src/macos.rinzu#L690).
+native-record · [source](../src/macos.rinzu#L693).
 
 ```rinzu
 record WindowTabs
@@ -8034,7 +8034,7 @@ record WindowTabs
 
 ### field first
 
-[source](../src/macos.rinzu#L691).
+[source](../src/macos.rinzu#L694).
 
 ```rinzu
 first: Int
@@ -8042,7 +8042,7 @@ first: Int
 
 ### field selected
 
-[source](../src/macos.rinzu#L692).
+[source](../src/macos.rinzu#L695).
 
 ```rinzu
 selected: Int
@@ -8050,7 +8050,7 @@ selected: Int
 
 ### field index
 
-[source](../src/macos.rinzu#L693).
+[source](../src/macos.rinzu#L696).
 
 ```rinzu
 index: Int
@@ -8058,7 +8058,7 @@ index: Int
 
 ### field count
 
-[source](../src/macos.rinzu#L694).
+[source](../src/macos.rinzu#L697).
 
 ```rinzu
 count: Int
@@ -8068,7 +8068,7 @@ count: Int
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4007).
+constant · [source](../src/macos.rinzu#L4004).
 
 ```rinzu
 let actionRedo = -2;
@@ -8078,7 +8078,7 @@ let actionRedo = -2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4005).
+constant · [source](../src/macos.rinzu#L4002).
 
 ```rinzu
 let actionUndo = -1;
@@ -8090,7 +8090,7 @@ Checked type: `fn()->UiActions`.
 
 Error contract: `nothrow` (inferred).
 
-function · [source](../src/macos.rinzu#L5141).
+function · [source](../src/macos.rinzu#L5100).
 
 ```rinzu
 fn actions() -> UiActions
@@ -8100,7 +8100,7 @@ fn actions() -> UiActions
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1275).
+constant · [source](../src/macos.rinzu#L1272).
 
 ```rinzu
 let activationAccessory = 1;
@@ -8110,7 +8110,7 @@ let activationAccessory = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1271).
+constant · [source](../src/macos.rinzu#L1268).
 
 ```rinzu
 let activationKeepCurrent = -1;
@@ -8120,7 +8120,7 @@ let activationKeepCurrent = -1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1273).
+constant · [source](../src/macos.rinzu#L1270).
 
 ```rinzu
 let activationRegular = 0;
@@ -8130,7 +8130,7 @@ let activationRegular = 0;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4446).
+constant · [source](../src/macos.rinzu#L4425).
 
 ```rinzu
 let addressClamp = 0;
@@ -8140,7 +8140,7 @@ let addressClamp = 0;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4450).
+constant · [source](../src/macos.rinzu#L4429).
 
 ```rinzu
 let addressMirror = 2;
@@ -8150,7 +8150,7 @@ let addressMirror = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4448).
+constant · [source](../src/macos.rinzu#L4427).
 
 ```rinzu
 let addressRepeat = 1;
@@ -8160,7 +8160,7 @@ let addressRepeat = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1358).
+constant · [source](../src/macos.rinzu#L1355).
 
 ```rinzu
 let alertCritical = 2;
@@ -8170,7 +8170,7 @@ let alertCritical = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1356).
+constant · [source](../src/macos.rinzu#L1353).
 
 ```rinzu
 let alertInformational = 1;
@@ -8180,7 +8180,7 @@ let alertInformational = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1354).
+constant · [source](../src/macos.rinzu#L1351).
 
 ```rinzu
 let alertWarning = 0;
@@ -8192,7 +8192,7 @@ Checked type: `async(String,Float,Float,fn(UiApplication)->Future<Unit>)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L3507).
+function · [source](../src/macos.rinzu#L3504).
 
 ```rinzu
 async fn application(title: String, width: Float, height: Float, body: fn (UiApplication) -> Future<Unit>) -> Int
@@ -8206,7 +8206,7 @@ Checked type: `async(String,ApplicationOptions,fn(UiApplication)->Future<Unit>)-
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L3435).
+function · [source](../src/macos.rinzu#L3432).
 
 ```rinzu
 async fn applicationWithOptions(title: String, options: ApplicationOptions, body: fn (UiApplication) -> Future<Unit>)
@@ -8221,7 +8221,7 @@ Checked type: `async(String,Float,Float,fn(UiApplication)->Future<Unit>)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L3512).
+function · [source](../src/macos.rinzu#L3509).
 
 ```rinzu
 async fn applicationWithSignals(title: String, width: Float, height: Float, body: fn (UiApplication) -> Future<Unit>)
@@ -8234,7 +8234,7 @@ Opt into cooperative process signals, including rinzu dev cooperative restart.
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4452).
+constant · [source](../src/macos.rinzu#L4431).
 
 ```rinzu
 let blendOpaque = 0;
@@ -8244,7 +8244,7 @@ let blendOpaque = 0;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4454).
+constant · [source](../src/macos.rinzu#L4433).
 
 ```rinzu
 let blendPremultiplied = 1;
@@ -8254,7 +8254,7 @@ let blendPremultiplied = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4456).
+constant · [source](../src/macos.rinzu#L4435).
 
 ```rinzu
 let blendStraight = 2;
@@ -8266,7 +8266,7 @@ Checked type: `async(Session)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2704).
+function · [source](../src/macos.rinzu#L2701).
 
 ```rinzu
 async fn close(session: Session) -> Int
@@ -8280,7 +8280,7 @@ Checked type: `async()->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2727).
+function · [source](../src/macos.rinzu#L2724).
 
 ```rinzu
 async fn closeOwnerSessions() -> Int
@@ -8294,7 +8294,7 @@ Checked type: `fn(View,List<View>,Float,Float)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L4056).
+function · [source](../src/macos.rinzu#L4048).
 
 ```rinzu
 fn column(parent: View, children: List<View>, padding: Float, gap: Float) -> Int
@@ -8304,7 +8304,7 @@ fn column(parent: View, children: List<View>, padding: Float, gap: Float) -> Int
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3993).
+constant · [source](../src/macos.rinzu#L3990).
 
 ```rinzu
 let commandCopy = 2;
@@ -8314,7 +8314,7 @@ let commandCopy = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3991).
+constant · [source](../src/macos.rinzu#L3988).
 
 ```rinzu
 let commandCut = 1;
@@ -8324,7 +8324,7 @@ let commandCut = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3995).
+constant · [source](../src/macos.rinzu#L3992).
 
 ```rinzu
 let commandPaste = 3;
@@ -8334,7 +8334,7 @@ let commandPaste = 3;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4003).
+constant · [source](../src/macos.rinzu#L4000).
 
 ```rinzu
 let commandQuit = 7;
@@ -8344,7 +8344,7 @@ let commandQuit = 7;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4001).
+constant · [source](../src/macos.rinzu#L3998).
 
 ```rinzu
 let commandRedo = 6;
@@ -8354,7 +8354,7 @@ let commandRedo = 6;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3997).
+constant · [source](../src/macos.rinzu#L3994).
 
 ```rinzu
 let commandSelectAll = 4;
@@ -8364,7 +8364,7 @@ let commandSelectAll = 4;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3999).
+constant · [source](../src/macos.rinzu#L3996).
 
 ```rinzu
 let commandUndo = 5;
@@ -8376,7 +8376,7 @@ Checked type: `fn(Transform2D,Transform2D)->Transform2D`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L4506).
+function · [source](../src/macos.rinzu#L4485).
 
 ```rinzu
 fn compose2D(first: Transform2D, next: Transform2D) -> Transform2D
@@ -8388,7 +8388,7 @@ Apply first, then next: next \* first.
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5650).
+constant · [source](../src/macos.rinzu#L5552).
 
 ```rinzu
 let dataActivated = 2;
@@ -8398,7 +8398,7 @@ let dataActivated = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5654).
+constant · [source](../src/macos.rinzu#L5556).
 
 ```rinzu
 let dataCollapsed = 4;
@@ -8408,7 +8408,7 @@ let dataCollapsed = 4;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5652).
+constant · [source](../src/macos.rinzu#L5554).
 
 ```rinzu
 let dataExpanded = 3;
@@ -8418,7 +8418,7 @@ let dataExpanded = 3;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5648).
+constant · [source](../src/macos.rinzu#L5550).
 
 ```rinzu
 let dataSelected = 1;
@@ -8428,7 +8428,7 @@ let dataSelected = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5656).
+constant · [source](../src/macos.rinzu#L5558).
 
 ```rinzu
 let dataSorted = 5;
@@ -8440,7 +8440,7 @@ Checked type: `fn(String)->$rinzu_record_96aa4881bf57c1a9f8c8727785244b2e`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/input.rinzu#L87).
+function · [source](../src/input.rinzu#L90).
 
 ```rinzu
 fn decodeInputPacket(text: String) -> InputPacket
@@ -8452,7 +8452,7 @@ Checked type: `fn()->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2537).
+function · [source](../src/macos.rinzu#L2534).
 
 ```rinzu
 fn diagnostic() -> String
@@ -8466,7 +8466,7 @@ Checked type: `fn($rinzu_record_7cbe9194647772263b53fcaa9ac66647)->ByteArray`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/input.rinzu#L188).
+function · [source](../src/input.rinzu#L183).
 
 ```rinzu
 fn encodeInputSnapshot(value: InputSnapshot) -> ByteArray
@@ -8476,7 +8476,7 @@ fn encodeInputSnapshot(value: InputSnapshot) -> ByteArray
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5720).
+constant · [source](../src/macos.rinzu#L5622).
 
 ```rinzu
 let environmentDevices = 16;
@@ -8486,7 +8486,7 @@ let environmentDevices = 16;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5716).
+constant · [source](../src/macos.rinzu#L5618).
 
 ```rinzu
 let environmentDisplays = 4;
@@ -8496,7 +8496,7 @@ let environmentDisplays = 4;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5712).
+constant · [source](../src/macos.rinzu#L5614).
 
 ```rinzu
 let environmentFonts = 1;
@@ -8506,7 +8506,7 @@ let environmentFonts = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5714).
+constant · [source](../src/macos.rinzu#L5616).
 
 ```rinzu
 let environmentPreferences = 2;
@@ -8516,7 +8516,7 @@ let environmentPreferences = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5718).
+constant · [source](../src/macos.rinzu#L5620).
 
 ```rinzu
 let environmentWake = 8;
@@ -8526,7 +8526,7 @@ let environmentWake = 8;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2475).
+constant · [source](../src/macos.rinzu#L2472).
 
 ```rinzu
 let eventAction = 12;
@@ -8536,7 +8536,7 @@ let eventAction = 12;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2452).
+constant · [source](../src/macos.rinzu#L2449).
 
 ```rinzu
 let eventCloseRequested = 2;
@@ -8546,7 +8546,7 @@ let eventCloseRequested = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5646).
+constant · [source](../src/macos.rinzu#L5548).
 
 ```rinzu
 let eventData = 20;
@@ -8556,7 +8556,7 @@ let eventData = 20;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2491).
+constant · [source](../src/macos.rinzu#L2488).
 
 ```rinzu
 let eventDivider = 26;
@@ -8566,7 +8566,7 @@ let eventDivider = 26;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2456).
+constant · [source](../src/macos.rinzu#L2453).
 
 ```rinzu
 let eventDraw = 4;
@@ -8576,7 +8576,7 @@ let eventDraw = 4;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5705).
+constant · [source](../src/macos.rinzu#L5607).
 
 ```rinzu
 let eventEnvironment = 21;
@@ -8588,7 +8588,7 @@ Opt-in OS notifications and current accessibility display preferences.
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2483).
+constant · [source](../src/macos.rinzu#L2480).
 
 ```rinzu
 let eventFocus = 16;
@@ -8598,7 +8598,7 @@ let eventFocus = 16;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5707).
+constant · [source](../src/macos.rinzu#L5609).
 
 ```rinzu
 let eventInput = 22;
@@ -8608,7 +8608,7 @@ let eventInput = 22;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3538).
+constant · [source](../src/macos.rinzu#L3535).
 
 ```rinzu
 let eventInputLimit = 19;
@@ -8618,7 +8618,7 @@ let eventInputLimit = 19;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2460).
+constant · [source](../src/macos.rinzu#L2457).
 
 ```rinzu
 let eventKeyDown = 6;
@@ -8628,7 +8628,7 @@ let eventKeyDown = 6;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2462).
+constant · [source](../src/macos.rinzu#L2459).
 
 ```rinzu
 let eventKeyUp = 7;
@@ -8638,7 +8638,7 @@ let eventKeyUp = 7;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2467).
+constant · [source](../src/macos.rinzu#L2464).
 
 ```rinzu
 let eventMouseDown = 8;
@@ -8648,7 +8648,7 @@ let eventMouseDown = 8;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2471).
+constant · [source](../src/macos.rinzu#L2468).
 
 ```rinzu
 let eventMouseMoved = 10;
@@ -8658,7 +8658,7 @@ let eventMouseMoved = 10;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2469).
+constant · [source](../src/macos.rinzu#L2466).
 
 ```rinzu
 let eventMouseUp = 9;
@@ -8668,7 +8668,7 @@ let eventMouseUp = 9;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2495).
+constant · [source](../src/macos.rinzu#L2492).
 
 ```rinzu
 let eventNewTab = 28;
@@ -8678,7 +8678,7 @@ let eventNewTab = 28;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5710).
+constant · [source](../src/macos.rinzu#L5612).
 
 ```rinzu
 let eventOverflow = 23;
@@ -8690,7 +8690,7 @@ Session-wide loss notice. UiEvent.action counts the dropped events represented b
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2458).
+constant · [source](../src/macos.rinzu#L2455).
 
 ```rinzu
 let eventQuitRequested = 5;
@@ -8700,7 +8700,7 @@ let eventQuitRequested = 5;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2493).
+constant · [source](../src/macos.rinzu#L2490).
 
 ```rinzu
 let eventReopen = 27;
@@ -8710,7 +8710,7 @@ let eventReopen = 27;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2454).
+constant · [source](../src/macos.rinzu#L2451).
 
 ```rinzu
 let eventResized = 3;
@@ -8720,7 +8720,7 @@ let eventResized = 3;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2481).
+constant · [source](../src/macos.rinzu#L2478).
 
 ```rinzu
 let eventScroll = 15;
@@ -8730,7 +8730,7 @@ let eventScroll = 15;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2479).
+constant · [source](../src/macos.rinzu#L2476).
 
 ```rinzu
 let eventSelectionChanged = 14;
@@ -8740,7 +8740,7 @@ let eventSelectionChanged = 14;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2450).
+constant · [source](../src/macos.rinzu#L2447).
 
 ```rinzu
 let eventStarted = 1;
@@ -8750,7 +8750,7 @@ let eventStarted = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2473).
+constant · [source](../src/macos.rinzu#L2470).
 
 ```rinzu
 let eventStopped = 11;
@@ -8760,7 +8760,7 @@ let eventStopped = 11;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2503).
+constant · [source](../src/macos.rinzu#L2500).
 
 ```rinzu
 let eventTaskFinished = 18;
@@ -8770,7 +8770,7 @@ let eventTaskFinished = 18;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2477).
+constant · [source](../src/macos.rinzu#L2474).
 
 ```rinzu
 let eventTextChanged = 13;
@@ -8780,7 +8780,7 @@ let eventTextChanged = 13;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2487).
+constant · [source](../src/macos.rinzu#L2484).
 
 ```rinzu
 let eventWindowPlacement = 24;
@@ -8790,7 +8790,7 @@ let eventWindowPlacement = 24;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2485).
+constant · [source](../src/macos.rinzu#L2482).
 
 ```rinzu
 let eventWindowState = 17;
@@ -8800,7 +8800,7 @@ let eventWindowState = 17;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2489).
+constant · [source](../src/macos.rinzu#L2486).
 
 ```rinzu
 let eventWindowTabs = 25;
@@ -8810,7 +8810,7 @@ let eventWindowTabs = 25;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4444).
+constant · [source](../src/macos.rinzu#L4423).
 
 ```rinzu
 let filterLinear = 1;
@@ -8820,7 +8820,7 @@ let filterLinear = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4442).
+constant · [source](../src/macos.rinzu#L4421).
 
 ```rinzu
 let filterNearest = 0;
@@ -8832,7 +8832,7 @@ Checked type: `fn()->Transform2D`.
 
 Error contract: `nothrow` (inferred).
 
-function · [source](../src/macos.rinzu#L4486).
+function · [source](../src/macos.rinzu#L4465).
 
 ```rinzu
 fn identity2D() -> Transform2D
@@ -8842,7 +8842,7 @@ fn identity2D() -> Transform2D
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L2465).
+constant · [source](../src/macos.rinzu#L2462).
 
 ```rinzu
 let keyRepeat = 1;
@@ -8854,7 +8854,7 @@ UiEvent.flags bit for a repeated raw key event on a native view or surface.
 
 Checked type: `native()->Bool`.
 
-native-function · [source](../src/macos.rinzu#L2169).
+native-function · [source](../src/macos.rinzu#L2166).
 
 ```rinzu
 fn metalAvailable() -> CBool symbol "rinzu_macos_metal_available";
@@ -8864,7 +8864,7 @@ fn metalAvailable() -> CBool symbol "rinzu_macos_metal_available";
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3989).
+constant · [source](../src/macos.rinzu#L3986).
 
 ```rinzu
 let modifierCommand = 1048576;
@@ -8874,7 +8874,7 @@ let modifierCommand = 1048576;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3985).
+constant · [source](../src/macos.rinzu#L3982).
 
 ```rinzu
 let modifierControl = 262144;
@@ -8884,7 +8884,7 @@ let modifierControl = 262144;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3987).
+constant · [source](../src/macos.rinzu#L3984).
 
 ```rinzu
 let modifierOption = 524288;
@@ -8894,7 +8894,7 @@ let modifierOption = 524288;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3983).
+constant · [source](../src/macos.rinzu#L3980).
 
 ```rinzu
 let modifierShift = 131072;
@@ -8906,7 +8906,7 @@ Checked type: `async(Session)->UiEvent`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2605).
+function · [source](../src/macos.rinzu#L2602).
 
 ```rinzu
 async fn nextEvent(session: Session) -> UiEvent
@@ -8920,7 +8920,7 @@ Checked type: `fn()->Session`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2549).
+function · [source](../src/macos.rinzu#L2546).
 
 ```rinzu
 fn open() -> Session
@@ -8932,7 +8932,7 @@ Open one Main-owned application resource scope. Close explicitly.
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4427).
+constant · [source](../src/macos.rinzu#L4406).
 
 ```rinzu
 let pixelAlpha8 = 4;
@@ -8944,7 +8944,7 @@ R8Unorm coverage, sampled as (a, a, a, a) for premultiplied composition.
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4421).
+constant · [source](../src/macos.rinzu#L4400).
 
 ```rinzu
 let pixelBGRA8 = 2;
@@ -8954,7 +8954,7 @@ let pixelBGRA8 = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4417).
+constant · [source](../src/macos.rinzu#L4396).
 
 ```rinzu
 let pixelBGRA8Srgb = 6;
@@ -8964,7 +8964,7 @@ let pixelBGRA8Srgb = 6;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4424).
+constant · [source](../src/macos.rinzu#L4403).
 
 ```rinzu
 let pixelR8 = 3;
@@ -8976,7 +8976,7 @@ Single stored R8Unorm channel, sampled as (r, 0, 0, 1).
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4419).
+constant · [source](../src/macos.rinzu#L4398).
 
 ```rinzu
 let pixelRGBA8 = 1;
@@ -8986,7 +8986,7 @@ let pixelRGBA8 = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4415).
+constant · [source](../src/macos.rinzu#L4394).
 
 ```rinzu
 let pixelRGBA8Srgb = 5;
@@ -8996,7 +8996,7 @@ let pixelRGBA8Srgb = 5;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5728).
+constant · [source](../src/macos.rinzu#L5630).
 
 ```rinzu
 let preferenceDifferentiateWithoutColor = 8;
@@ -9006,7 +9006,7 @@ let preferenceDifferentiateWithoutColor = 8;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5726).
+constant · [source](../src/macos.rinzu#L5628).
 
 ```rinzu
 let preferenceIncreaseContrast = 4;
@@ -9016,7 +9016,7 @@ let preferenceIncreaseContrast = 4;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5722).
+constant · [source](../src/macos.rinzu#L5624).
 
 ```rinzu
 let preferenceReduceMotion = 1;
@@ -9026,7 +9026,7 @@ let preferenceReduceMotion = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5724).
+constant · [source](../src/macos.rinzu#L5626).
 
 ```rinzu
 let preferenceReduceTransparency = 2;
@@ -9038,13 +9038,13 @@ Checked type: `async(String)->String`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/document_files.rinzu#L8).
+function · [source](../src/document_files.rinzu#L29).
 
 ```rinzu
 async fn readDocument(path: String) -> String
 ```
 
-Read plain UTF8 with a 1 MiB bound; the enclosing Owner recovers unreceived opens.
+Read plain UTF-8 up to 1 MiB, preserving NULs and line endings.
 
 ## rinzu.macos.rotation2D
 
@@ -9052,7 +9052,7 @@ Checked type: `fn(Float)->Transform2D`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L4499).
+function · [source](../src/macos.rinzu#L4478).
 
 ```rinzu
 fn rotation2D(radians: Float) -> Transform2D
@@ -9066,7 +9066,7 @@ Checked type: `fn(View,List<View>,Float,Float)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L4060).
+function · [source](../src/macos.rinzu#L4052).
 
 ```rinzu
 fn row(parent: View, children: List<View>, padding: Float, gap: Float) -> Int
@@ -9078,7 +9078,7 @@ Checked type: `async(Session,fn($rinzu_record_f7c713f12e29ebb74f67222ddd835128,E
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2589).
+function · [source](../src/macos.rinzu#L2586).
 
 ```rinzu
 async fn run(session: Session, handler: fn (RunContext, Event) -> Unit) -> Int
@@ -9092,7 +9092,7 @@ Checked type: `fn(Session)->Future<Int>`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2599).
+function · [source](../src/macos.rinzu#L2596).
 
 ```rinzu
 fn runEvents(session: Session) -> Future<Int>
@@ -9104,7 +9104,7 @@ Checked type: `async(String,String)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/document_files.rinzu#L34).
+function · [source](../src/document_files.rinzu#L35).
 
 ```rinzu
 async fn saveDocument(path: String, text: String) -> Int
@@ -9119,7 +9119,7 @@ Checked type: `fn(Float,Float)->Transform2D`.
 
 Error contract: `nothrow` (inferred).
 
-function · [source](../src/macos.rinzu#L4494).
+function · [source](../src/macos.rinzu#L4473).
 
 ```rinzu
 fn scale2D(x: Float, y: Float) -> Transform2D
@@ -9129,7 +9129,7 @@ fn scale2D(x: Float, y: Float) -> Transform2D
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4276).
+constant · [source](../src/macos.rinzu#L4268).
 
 ```rinzu
 let scrollPrecise = 1;
@@ -9139,7 +9139,7 @@ let scrollPrecise = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4278).
+constant · [source](../src/macos.rinzu#L4270).
 
 ```rinzu
 let scrollViewport = 2;
@@ -9151,7 +9151,7 @@ Checked type: `fn()->Statistics`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2554).
+function · [source](../src/macos.rinzu#L2551).
 
 ```rinzu
 fn statistics() -> Statistics
@@ -9165,7 +9165,7 @@ Checked type: `fn(Session)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2676).
+function · [source](../src/macos.rinzu#L2673).
 
 ```rinzu
 fn stop(session: Session) -> Int
@@ -9175,7 +9175,7 @@ fn stop(session: Session) -> Int
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4893).
+constant · [source](../src/macos.rinzu#L4859).
 
 ```rinzu
 let textCenter = 1;
@@ -9185,7 +9185,7 @@ let textCenter = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4259).
+constant · [source](../src/macos.rinzu#L4251).
 
 ```rinzu
 let textComposing = 1;
@@ -9197,7 +9197,7 @@ Text snapshots with this flag are provisional IME input, outside document histor
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3904).
+constant · [source](../src/macos.rinzu#L3901).
 
 ```rinzu
 let textKeyDown = 5;
@@ -9207,7 +9207,7 @@ let textKeyDown = 5;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3898).
+constant · [source](../src/macos.rinzu#L3895).
 
 ```rinzu
 let textKeyEditAfter = 2;
@@ -9217,7 +9217,7 @@ let textKeyEditAfter = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3896).
+constant · [source](../src/macos.rinzu#L3893).
 
 ```rinzu
 let textKeyEditBefore = 1;
@@ -9227,7 +9227,7 @@ let textKeyEditBefore = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3890).
+constant · [source](../src/macos.rinzu#L3887).
 
 ```rinzu
 let textKeyEditable = 2;
@@ -9237,7 +9237,7 @@ let textKeyEditable = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3892).
+constant · [source](../src/macos.rinzu#L3889).
 
 ```rinzu
 let textKeyFindBar = 3;
@@ -9247,7 +9247,7 @@ let textKeyFindBar = 3;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3922).
+constant · [source](../src/macos.rinzu#L3919).
 
 ```rinzu
 let textKeyFindNext = 14;
@@ -9257,7 +9257,7 @@ let textKeyFindNext = 14;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3924).
+constant · [source](../src/macos.rinzu#L3921).
 
 ```rinzu
 let textKeyFindPrevious = 15;
@@ -9267,7 +9267,7 @@ let textKeyFindPrevious = 15;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3920).
+constant · [source](../src/macos.rinzu#L3917).
 
 ```rinzu
 let textKeyHideFind = 13;
@@ -9277,7 +9277,7 @@ let textKeyHideFind = 13;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3902).
+constant · [source](../src/macos.rinzu#L3899).
 
 ```rinzu
 let textKeyLeft = 4;
@@ -9287,7 +9287,7 @@ let textKeyLeft = 4;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3912).
+constant · [source](../src/macos.rinzu#L3909).
 
 ```rinzu
 let textKeyLineEnd = 9;
@@ -9297,7 +9297,7 @@ let textKeyLineEnd = 9;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3910).
+constant · [source](../src/macos.rinzu#L3907).
 
 ```rinzu
 let textKeyLineStart = 8;
@@ -9307,7 +9307,7 @@ let textKeyLineStart = 8;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3900).
+constant · [source](../src/macos.rinzu#L3897).
 
 ```rinzu
 let textKeyMakeReadOnly = 3;
@@ -9317,7 +9317,7 @@ let textKeyMakeReadOnly = 3;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3894).
+constant · [source](../src/macos.rinzu#L3891).
 
 ```rinzu
 let textKeyNotify = 0;
@@ -9327,7 +9327,7 @@ let textKeyNotify = 0;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3916).
+constant · [source](../src/macos.rinzu#L3913).
 
 ```rinzu
 let textKeyPageDown = 11;
@@ -9337,7 +9337,7 @@ let textKeyPageDown = 11;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3914).
+constant · [source](../src/macos.rinzu#L3911).
 
 ```rinzu
 let textKeyPageUp = 10;
@@ -9347,7 +9347,7 @@ let textKeyPageUp = 10;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3888).
+constant · [source](../src/macos.rinzu#L3885).
 
 ```rinzu
 let textKeyReadOnly = 1;
@@ -9357,7 +9357,7 @@ let textKeyReadOnly = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3908).
+constant · [source](../src/macos.rinzu#L3905).
 
 ```rinzu
 let textKeyRight = 7;
@@ -9367,7 +9367,7 @@ let textKeyRight = 7;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3918).
+constant · [source](../src/macos.rinzu#L3915).
 
 ```rinzu
 let textKeyShowFind = 12;
@@ -9377,7 +9377,7 @@ let textKeyShowFind = 12;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3906).
+constant · [source](../src/macos.rinzu#L3903).
 
 ```rinzu
 let textKeyUp = 6;
@@ -9387,7 +9387,7 @@ let textKeyUp = 6;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L3886).
+constant · [source](../src/macos.rinzu#L3883).
 
 ```rinzu
 let textKeyWindow = 0;
@@ -9397,7 +9397,7 @@ let textKeyWindow = 0;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4891).
+constant · [source](../src/macos.rinzu#L4857).
 
 ```rinzu
 let textLeft = 0;
@@ -9407,7 +9407,7 @@ let textLeft = 0;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4895).
+constant · [source](../src/macos.rinzu#L4861).
 
 ```rinzu
 let textRight = 2;
@@ -9417,7 +9417,7 @@ let textRight = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4436).
+constant · [source](../src/macos.rinzu#L4415).
 
 ```rinzu
 let textureAlphaDefault = 0;
@@ -9429,7 +9429,7 @@ Keep the legacy Batch2D convention for textures with unspecified alpha represent
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4438).
+constant · [source](../src/macos.rinzu#L4417).
 
 ```rinzu
 let textureAlphaPremultiplied = 1;
@@ -9439,7 +9439,7 @@ let textureAlphaPremultiplied = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4440).
+constant · [source](../src/macos.rinzu#L4419).
 
 ```rinzu
 let textureAlphaStraight = 2;
@@ -9449,7 +9449,7 @@ let textureAlphaStraight = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4431).
+constant · [source](../src/macos.rinzu#L4410).
 
 ```rinzu
 let textureRenderTarget = 2;
@@ -9459,7 +9459,7 @@ let textureRenderTarget = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4429).
+constant · [source](../src/macos.rinzu#L4408).
 
 ```rinzu
 let textureSampled = 1;
@@ -9469,7 +9469,7 @@ let textureSampled = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4433).
+constant · [source](../src/macos.rinzu#L4412).
 
 ```rinzu
 let textureStorage = 4;
@@ -9479,7 +9479,7 @@ let textureStorage = 4;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5662).
+constant · [source](../src/macos.rinzu#L5564).
 
 ```rinzu
 let themeDark = 2;
@@ -9489,7 +9489,7 @@ let themeDark = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5660).
+constant · [source](../src/macos.rinzu#L5562).
 
 ```rinzu
 let themeLight = 1;
@@ -9499,7 +9499,7 @@ let themeLight = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L5658).
+constant · [source](../src/macos.rinzu#L5560).
 
 ```rinzu
 let themeSystem = 0;
@@ -9511,7 +9511,7 @@ Checked type: `fn(Float,Float)->Transform2D`.
 
 Error contract: `nothrow` (inferred).
 
-function · [source](../src/macos.rinzu#L4490).
+function · [source](../src/macos.rinzu#L4469).
 
 ```rinzu
 fn translation2D(x: Float, y: Float) -> Transform2D
@@ -9523,7 +9523,7 @@ Checked type: `async(Command)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L2699).
+function · [source](../src/macos.rinzu#L2696).
 
 ```rinzu
 async fn wait(command: Command) -> Int
@@ -9537,7 +9537,7 @@ Checked type: `fn(View,List<LayoutItem>,Float,Float)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L5215).
+function · [source](../src/macos.rinzu#L5162).
 
 ```rinzu
 fn weightedColumn(parent: View, items: List<LayoutItem>, padding: Float, gap: Float) -> Int
@@ -9549,7 +9549,7 @@ Checked type: `fn(View,List<LayoutItem>,Float,Float)->Int`.
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L5211).
+function · [source](../src/macos.rinzu#L5158).
 
 ```rinzu
 fn weightedRow(parent: View, items: List<LayoutItem>, padding: Float, gap: Float) -> Int
@@ -9559,7 +9559,7 @@ fn weightedRow(parent: View, items: List<LayoutItem>, padding: Float, gap: Float
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4271).
+constant · [source](../src/macos.rinzu#L4263).
 
 ```rinzu
 let windowFullScreen = 32;
@@ -9569,7 +9569,7 @@ let windowFullScreen = 32;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4263).
+constant · [source](../src/macos.rinzu#L4255).
 
 ```rinzu
 let windowKey = 2;
@@ -9579,7 +9579,7 @@ let windowKey = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4265).
+constant · [source](../src/macos.rinzu#L4257).
 
 ```rinzu
 let windowMain = 4;
@@ -9589,7 +9589,7 @@ let windowMain = 4;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4267).
+constant · [source](../src/macos.rinzu#L4259).
 
 ```rinzu
 let windowMinimized = 8;
@@ -9599,7 +9599,7 @@ let windowMinimized = 8;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4274).
+constant · [source](../src/macos.rinzu#L4266).
 
 ```rinzu
 let windowOccluded = 64;
@@ -9611,7 +9611,7 @@ Window has no visible pixels according to AppKit, including occlusion by other w
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1261).
+constant · [source](../src/macos.rinzu#L1258).
 
 ```rinzu
 let windowStyleBorderless = 0;
@@ -9621,7 +9621,7 @@ let windowStyleBorderless = 0;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1265).
+constant · [source](../src/macos.rinzu#L1262).
 
 ```rinzu
 let windowStyleClosable = 2;
@@ -9631,7 +9631,7 @@ let windowStyleClosable = 2;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1267).
+constant · [source](../src/macos.rinzu#L1264).
 
 ```rinzu
 let windowStyleMiniaturizable = 4;
@@ -9641,7 +9641,7 @@ let windowStyleMiniaturizable = 4;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1269).
+constant · [source](../src/macos.rinzu#L1266).
 
 ```rinzu
 let windowStyleResizable = 8;
@@ -9651,7 +9651,7 @@ let windowStyleResizable = 8;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L1263).
+constant · [source](../src/macos.rinzu#L1260).
 
 ```rinzu
 let windowStyleTitled = 1;
@@ -9661,7 +9661,7 @@ let windowStyleTitled = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4261).
+constant · [source](../src/macos.rinzu#L4253).
 
 ```rinzu
 let windowVisible = 1;
@@ -9671,7 +9671,7 @@ let windowVisible = 1;
 
 Checked type: `Int`.
 
-constant · [source](../src/macos.rinzu#L4269).
+constant · [source](../src/macos.rinzu#L4261).
 
 ```rinzu
 let windowZoomed = 16;
@@ -9683,7 +9683,7 @@ Checked type: `async(Session,String,Float,Float,fn(UiScope)->Future<Unit>)->Int`
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L3292).
+function · [source](../src/macos.rinzu#L3289).
 
 ```rinzu
 async fn withWindow(session: Session, title: String, width: Float, height: Float, body: fn (UiScope) -> Future<Unit>)
@@ -9698,7 +9698,7 @@ Checked type: `async(Session,String,WindowOptions,fn(UiScope)->Future<Unit>)->In
 
 Error contract: `throws(Error)` (inferred).
 
-function · [source](../src/macos.rinzu#L3297).
+function · [source](../src/macos.rinzu#L3294).
 
 ```rinzu
 async fn withWindowOptions(session: Session, title: String, options: WindowOptions, body: fn (UiScope) -> Future<Unit>)

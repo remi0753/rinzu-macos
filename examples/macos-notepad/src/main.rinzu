@@ -1,4 +1,4 @@
-import rinzu.list;
+import rinzu.int;
 import rinzu.macos;
 import rinzu.io;
 import rinzu.process;
@@ -16,14 +16,9 @@ let openAction = 3;
 let closeAction = 4;
 
 fn filename(path: String) -> String {
-    let parts = textApi.split(path, "/");
-    switch rinzu.list.get(parts, rinzu.list.length(parts) - 1) {
-        case Option.Some(name): {
-            if name != "" {
-                return name;
-            }
-        }
-        case Option.None: {}
+    let name = textApi.afterLast(path, "/");
+    if !textApi.isEmpty(name) {
+        return name;
     }
     return "Untitled.txt";
 }
@@ -321,7 +316,7 @@ class Notepad {
             }
         }
         else if event.kind == rinzu.macos.eventAction {
-            if event.action >= saveAction && event.action <= closeAction {
+            if rinzu.int.between(event.action, saveAction, closeAction) {
                 self.request(event.action);
             }
             else if event.action == rinzu.macos.actionUndo || event.action == rinzu.macos.actionRedo {

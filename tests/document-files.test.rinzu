@@ -11,20 +11,10 @@ fn scratchFile(name: String) -> String {
     return f"{scratch}/{name}";
 }
 
-fn emojis(doublings: Int) -> String {
-    var result = "🙂";
-    var count = 0;
-    while count < doublings {
-        result = f"{result}{result}";
-        count = count + 1;
-    }
-    return result;
-}
-
 async fn roundTrip() {
     let path = scratchFile("日本語 e\u{301} 🙂.txt");
     // The one-byte prefix puts a multibyte sequence across a 64 KiB boundary.
-    let content = f"A{emojis(15)}\u{0}\r\n日本語 e\u{301}";
+    let content = f"A{text.repeat("🙂", 32768)}\u{0}\r\n日本語 e\u{301}";
     let files = rinzu.io.liveFiles();
     let created = await rinzu.macos.saveDocument(path, "");
     try {
@@ -44,7 +34,7 @@ async fn roundTrip() {
 
 async fn sizeLimit() {
     let path = scratchFile("limit.txt");
-    let exact = emojis(18);
+    let exact = text.repeat("🙂", 262144);
     let tooLarge = f"{exact}x";
     testing.assertEqual<Int>(Int(text.utf8ByteLength(exact)), 1048576, "one MiB in UTF-8");
     let created = await rinzu.macos.saveDocument(path, exact);

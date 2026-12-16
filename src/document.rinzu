@@ -1,3 +1,4 @@
+import rinzu.int;
 import rinzu.list;
 import rinzu.error as err;
 import rinzu.string as textApi;
@@ -23,7 +24,7 @@ class DocumentHistory {
     bytes: Int
 
     fn create(maximumEntries: Int, maximumBytes: Int) -> DocumentHistory {
-        if maximumEntries < 0 || maximumEntries > 10000 || maximumBytes < 0 || maximumBytes > 268435456 {
+        if !rinzu.int.between(maximumEntries, 0, 10000) || !rinzu.int.between(maximumBytes, 0, 268435456) {
             throw err.create(-7820, "document.invalidHistoryLimit");
         }
         return DocumentHistory(maximumEntries: maximumEntries, maximumBytes: maximumBytes, entries: [], bytes: 0);
@@ -46,10 +47,7 @@ class DocumentHistory {
     }
 
     fn peek(self: DocumentHistory) -> Option<DocumentSnapshot> {
-        if rinzu.list.length(self.entries) == 0 {
-            return Option<DocumentSnapshot>.None();
-        }
-        return rinzu.list.get(self.entries, rinzu.list.length(self.entries) - 1);
+        return rinzu.list.last(self.entries);
     }
 
     fn pop(self: DocumentHistory) -> Option<DocumentSnapshot> {
@@ -67,14 +65,7 @@ class DocumentHistory {
                 return Option<DocumentSnapshot>.None();
             }
             case Option.Some(snapshot): {
-                switch rinzu.list.remove(self.entries, rinzu.list.length(self.entries) - 1) {
-                    case Option.Some(next): {
-                        self.entries = next;
-                    }
-                    case Option.None: {
-                        throw err.create(-7820, "document.historyInvariant");
-                    }
-                }
+                self.entries = rinzu.list.take(self.entries, rinzu.list.length(self.entries) - 1);
                 self.bytes = self.bytes - Int(textApi.utf8ByteLength(snapshot.text));
                 return Option<DocumentSnapshot>.Some(value: snapshot);
             }
@@ -95,23 +86,20 @@ class DocumentHistory {
             self.clear();
             return;
         }
-        while rinzu.list.length(self.entries) >= self.maximumEntries || self.bytes + size > self.maximumBytes {
-            switch rinzu.list.get(self.entries, 0) {
-                case Option.Some(oldest): {
-                    self.bytes = self.bytes - Int(textApi.utf8ByteLength(oldest.text));
-                    switch rinzu.list.remove(self.entries, 0) {
-                        case Option.Some(shorter): {
-                            self.entries = shorter;
-                        }
-                        case Option.None: {
-                            throw err.create(-7820, "document.historyInvariant");
-                        }
-                    }
-                }
-                case Option.None: {
-                    throw err.create(-7820, "document.historyInvariant");
-                }
+        // Find the entire prefix to evict before copying any retained entries.
+        let count = rinzu.list.length(self.entries);
+        var skipped = 0;
+        var retained = self.bytes;
+        for oldest in self.entries {
+            if count - skipped < self.maximumEntries && retained <= self.maximumBytes - size {
+                break;
             }
+            retained = retained - Int(textApi.utf8ByteLength(oldest.text));
+            skipped = skipped + 1;
+        }
+        if skipped != 0 {
+            self.entries = rinzu.list.drop(self.entries, skipped);
+            self.bytes = retained;
         }
         self.entries = rinzu.list.append(self.entries, snapshot);
         self.bytes = self.bytes + size;
@@ -333,7 +321,7 @@ fn validateDocument(text: String, start: Int, end: Int) {
     if textApi.utf8ByteLength(text) > 1048576 {
         throw err.create(-7820, "document.textLimit");
     }
-    if start < 0 || end < start || end > textApi.length(text) {
+    if !rinzu.int.validRange(start, end, textApi.length(text)) {
         throw err.create(-7820, "document.invalidScalarSelection");
     }
 }

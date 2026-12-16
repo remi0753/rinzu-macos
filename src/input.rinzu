@@ -1,7 +1,10 @@
 import rinzu.bytes;
+import rinzu.float;
+import rinzu.int;
 import rinzu.json;
 import rinzu.list;
 import rinzu.map;
+import rinzu.option;
 import rinzu.string;
 
 /// UTF-16 intervals and logical points with top-left view origin. Spans are
@@ -94,16 +97,13 @@ fn decodeInputPacket(text: String) -> InputPacket {
         }
     );
     if value.version != 1
-        || value.kind < 1
-        || value.kind > 14
+        || !rinzu.int.between(value.kind, 1, 14)
         || value.epoch < 1
         || value.revision < 1
         || value.rangeBase < 0
-        || value.keyCode < -1
-        || value.keyCode > 65535
+        || !rinzu.int.between(value.keyCode, -1, 65535)
         || value.modifiers < 0
-        || value.flags < 0
-        || value.flags > 7
+        || !rinzu.int.between(value.flags, 0, 7)
         || value.selectionStart < -1
         || value.selectionLength < 0
         || value.replacementStart < -1
@@ -116,7 +116,7 @@ fn decodeInputPacket(text: String) -> InputPacket {
 }
 
 fn inputGeometry(value: Float) -> Float {
-    if !(value >= -1000000.0 && value <= 1000000.0) {
+    if !rinzu.float.between(value, -1000000.0, 1000000.0) {
         throw error(-7804, "macos.input.geometry");
     }
     return value;
@@ -151,16 +151,11 @@ fn inputMetadata(value: InputSnapshot) -> Map<String, rinzu.json.Value> {
         || value.markedStart < -1
         || value.markedLength < 0
         || (value.markedStart == -1 && value.markedLength != 0)
-        || value.rawModifiers < 0
-        || value.rawModifiers > 4294967295
+        || !rinzu.int.between(value.rawModifiers, 0, 4294967295)
         || rinzu.string.utf8ByteLength(value.text) > 1048576
         || rinzu.list.length(value.spans) > 32768
         || rinzu.list.length(value.rawCodes) > 256 {
         throw error(-7804, "macos.input.snapshot");
-    }
-    var codes: List<rinzu.json.Value> = [];
-    for code in value.rawCodes {
-        codes = rinzu.list.append(codes, rinzu.json.intValue(code));
     }
     return {
         "version": rinzu.json.intValue(1), "epoch": rinzu.json.intValue(value.epoch), "revision": rinzu.json.intValue(
@@ -181,57 +176,30 @@ fn inputMetadata(value: InputSnapshot) -> Map<String, rinzu.json.Value> {
                 ]
             ), "enabled": rinzu.json.boolean(value.enabled), "focused": rinzu.json.boolean(value.focused), "raw":
             rinzu.json.boolean(value.raw), "rawModifiers": rinzu.json.intValue(value.rawModifiers), "rawCodes":
-            rinzu.json.array(codes)
+            rinzu.json.intArray(value.rawCodes)
     };
 }
 
 fn encodeInputSnapshot(value: InputSnapshot) -> ByteArray {
     let metadata = rinzu.json.encode(rinzu.json.object(inputMetadata(value)));
-    var prefix = rinzu.bytes.from(b"");
-    switch rinzu.bytes.slice(metadata, 0, rinzu.bytes.length(metadata) - 1) {
-        case Option.Some(bytes): {
-            prefix = bytes;
+    let header = rinzu.bytes.from(b",\"spans\":[");
+    let footer = rinzu.bytes.from(b"]}");
+    let prefix = rinzu.option.requireWithCode(
+        rinzu.bytes.slice(metadata, 0, rinzu.bytes.length(metadata) - 1),
+        -7804,
+        "macos.input.snapshot"
+    );
+    let spans = rinzu.list.mapIndexed(
+        value.spans,
+        fn (index: Int, span: InputSpan) -> ByteArray {
+            return inputSpanBytes(span, index != 0);
         }
-        case Option.None: {
-            throw error(-7804, "macos.input.snapshot");
-        }
-    }
-    var parts: List<ByteArray> = [prefix, rinzu.bytes.from(b",\"spans\":[")];
-    var pending: List<ByteArray> = [];
-    var size = rinzu.bytes.length(prefix) + 12;
-    var first = true;
-    for span in value.spans {
-        let encoded = inputSpanBytes(span, !first);
-        first = false;
-        size = size + rinzu.bytes.length(encoded);
-        if size > 8388608 {
-            throw error(-7804, "macos.input.snapshotLimit");
-        }
-        pending = rinzu.list.append(pending, encoded);
-        if rinzu.list.length(pending) == 64 {
-            parts = rinzu.list.append(parts, rinzu.bytes.concatAll(pending));
-            pending = [];
-        }
-    }
-    if rinzu.list.length(pending) != 0 {
-        parts = rinzu.list.append(parts, rinzu.bytes.concatAll(pending));
-    }
-    parts = rinzu.list.append(parts, rinzu.bytes.from(b"]}"));
-    let result = rinzu.bytes.concatAll(parts);
-    if rinzu.bytes.length(result) > 8388608 {
-        throw error(-7804, "macos.input.snapshotLimit");
-    }
-    return result;
-}
-
-fn inputIntegers(values: List<Int>) -> rinzu.json.Value {
-    return rinzu.json.array(
-        rinzu.list.map(
-            values,
-            fn (value: Int) -> rinzu.json.Value {
-                return rinzu.json.intValue(value);
-            }
-        )
+    );
+    let parts = rinzu.list.concatAll([[prefix, header], spans, [footer]]);
+    return rinzu.option.requireWithCode(
+        rinzu.bytes.concatAllWithLimit(parts, 8388608),
+        -7804,
+        "macos.input.snapshotLimit"
     );
 }
 
@@ -239,30 +207,31 @@ fn encodeInputGrid(value: InputSnapshot, grid: InputGrid) -> ByteArray {
     let lines = rinzu.list.length(grid.lines);
     let columns = rinzu.list.length(grid.xEdges);
     if !(grid.scale > 0.0 && grid.scale <= 8.0)
-        || columns < 2
-        || columns > 32769
-        || lines < 1
-        || lines > 32768
+        || !rinzu.int.between(columns, 2, 32769)
+        || !rinzu.int.between(lines, 1, 32768)
         || rinzu.list.length(grid.yEdges) != lines + 1
-        || rinzu.list.length(value.spans) != 0 {
+        || !rinzu.list.isEmpty(value.spans) {
         throw error(-7804, "macos.input.grid");
     }
-    var sizes: List<Int> = [];
-    var bytes = 0;
-    for line in grid.lines {
-        let size = rinzu.bytes.length(line);
-        if size % 2 != 0 || size > 65536 - bytes {
-            throw error(-7804, "macos.input.grid");
+    let sizes = rinzu.list.map(
+        grid.lines,
+        fn (line: ByteArray) -> Int {
+            let size = rinzu.bytes.length(line);
+            if size % 2 != 0 || size > 65536 {
+                throw error(-7804, "macos.input.grid");
+            }
+            return size;
         }
-        bytes = bytes + size;
-        sizes = rinzu.list.append(sizes, size);
+    );
+    if rinzu.int.sum(sizes) > 65536 {
+        throw error(-7804, "macos.input.grid");
     }
     var fields = inputMetadata(value);
     fields = rinzu.map.insert(fields, "spans", rinzu.json.array([]));
-    fields = rinzu.map.insert(fields, "xEdges", inputIntegers(grid.xEdges));
-    fields = rinzu.map.insert(fields, "yEdges", inputIntegers(grid.yEdges));
+    fields = rinzu.map.insert(fields, "xEdges", rinzu.json.intArray(grid.xEdges));
+    fields = rinzu.map.insert(fields, "yEdges", rinzu.json.intArray(grid.yEdges));
     fields = rinzu.map.insert(fields, "scale", inputNumber(grid.scale));
-    fields = rinzu.map.insert(fields, "lineSizes", inputIntegers(sizes));
+    fields = rinzu.map.insert(fields, "lineSizes", rinzu.json.intArray(sizes));
     return rinzu.json.encode(rinzu.json.object(fields));
 }
 

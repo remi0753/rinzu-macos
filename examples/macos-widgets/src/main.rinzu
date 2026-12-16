@@ -1,21 +1,10 @@
-import rinzu.list;
+import rinzu.option;
 import rinzu.timer;
 import rinzu.macos;
 import rinzu.stdio;
 import rinzu.core;
 import rinzu.error as err;
 import rinzu.string as textApi;
-
-fn errorContextText(problem: Error) nothrow -> String {
-    switch err.context(problem) {
-        case Option.Some(value): {
-            return value;
-        }
-        case Option.None: {
-            return "";
-        }
-    }
-}
 
 class Screen {
     const toolbar: rinzu.macos.View,
@@ -41,7 +30,7 @@ class Screen {
                         if !owner.isStopping() {
                             self.analyses = self.analyses + 1;
                             let updated = self.status.setText(
-                                f"Analysis {self.analyses}: {textApi.length(snapshot)} characters, {rinzu.list.length(textApi.split(snapshot, "\n"))} lines"
+                                f"Analysis {self.analyses}: {textApi.length(snapshot)} characters, {textApi.count(snapshot, "\n") + 1} lines"
                             );
                         }
                     }
@@ -121,7 +110,9 @@ async fn runApplication(body: fn (rinzu.macos.UiApplication) -> Future<Unit>) {
     }
     catch [problem: Error, ...rest] {
         try {
-            rinzu.stdio.writeLine(f"Widgets failed: {err.message(problem)} {errorContextText(problem)}");
+            rinzu.stdio.writeLine(
+                f"Widgets failed: {err.message(problem)} {rinzu.option.getOr(err.context(problem), "")}"
+            );
         }
         catch outputErrors {}
         rinzu.core.panic("widgets application failed");

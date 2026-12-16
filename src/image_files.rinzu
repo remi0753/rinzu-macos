@@ -1,33 +1,8 @@
-import rinzu.list;
-import rinzu.stream;
-import rinzu.bytes as bytesApi;
-import rinzu.error as err;
+import "./document_files.rinzu" as files;
 
-/// Bounded encoded image input. The stream owner recovers an unreceived open.
+/// Bounded encoded image input.
 async fn readImageBytes(path: String) -> ByteArray {
-    let input = await rinzu.stream.openFile(path);
-    try {
-        var chunks: List<ByteArray> = [];
-        var length = 0;
-        while true {
-            switch await rinzu.stream.next(input) {
-                case Option.None: {
-                    return bytesApi.concatAll(chunks);
-                }
-                case Option.Some(bytes): {
-                    if bytesApi.length(bytes) > 67108864 - length {
-                        throw err.create(-7804, "macos.image.encodedLimit");
-                    }
-                    chunks = rinzu.list.append(chunks, bytes);
-                    length = length + bytesApi.length(bytes);
-                }
-            }
-        }
-        throw err.create(-7804, "macos.image.unreachable");
-    }
-    finally {
-        let closed = await rinzu.stream.close(input);
-    }
+    return await files.readBounded(path, 67108864, -7804, "macos.image.encodedLimit");
 }
 
 export readImageBytes;

@@ -1,4 +1,4 @@
-import rinzu.list;
+import rinzu.option;
 import rinzu.timer;
 import rinzu.macos;
 import rinzu.process;
@@ -19,17 +19,6 @@ fn displayErrorCode(problem: Error) nothrow -> String {
         }
         case Option.None: {
             return "unavailable";
-        }
-    }
-}
-
-fn errorContextText(problem: Error) nothrow -> String {
-    switch err.context(problem) {
-        case Option.Some(value): {
-            return value;
-        }
-        case Option.None: {
-            return "";
         }
     }
 }
@@ -55,8 +44,8 @@ fn analyze(snapshot: rinzu.macos.DocumentSnapshot) -> Analysis {
     return Analysis(
         version: snapshot.version,
         scalars: textApi.length(snapshot.text),
-        lines: rinzu.list.length(textApi.split(snapshot.text, "\n")),
-        keywords: rinzu.list.length(textApi.split(snapshot.text, "TODO")) - 1
+        lines: textApi.count(snapshot.text, "\n") + 1,
+        keywords: textApi.count(snapshot.text, "TODO")
     );
 }
 
@@ -280,7 +269,9 @@ class Editor {
             }
             catch [problem: Error, ...rest] {
                 self.message(f"Save failed. {problem.message} Retry Save.");
-                rinzu.stdio.writeLine(f"SAVE:FAILED:{displayErrorCode(problem)}:{errorContextText(problem)}");
+                rinzu.stdio.writeLine(
+                    f"SAVE:FAILED:{displayErrorCode(problem)}:{rinzu.option.getOr(err.context(problem), "")}"
+                );
             }
         }
         finally {
@@ -674,7 +665,9 @@ async fn launch() {
                     saved = false;
                 }
                 else {
-                    rinzu.stdio.writeLine(f"OPEN:FAILED:{displayErrorCode(problem)}:{errorContextText(problem)}");
+                    rinzu.stdio.writeLine(
+                        f"OPEN:FAILED:{displayErrorCode(problem)}:{rinzu.option.getOr(err.context(problem), "")}"
+                    );
                     return;
                 }
             }

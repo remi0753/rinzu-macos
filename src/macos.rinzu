@@ -1,4 +1,7 @@
+import rinzu.int;
+import rinzu.float;
 import rinzu.list;
+import rinzu.option;
 import "./input.rinzu" as inputValues;
 import "./text.rinzu" as textValues;
 import rinzu.timer;
@@ -267,14 +270,14 @@ class Device {
 
     /// Allocate packed float32 x,y,u,v,r,g,b,a vertices (32 bytes each).
     fn vertexBuffer2D(self: Device, capacity: Int) -> Buffer {
-        if capacity <= 0 || capacity > 8388608 {
+        if !rinzu.int.between(capacity, 1, 8388608) {
             throw err.create(-7804, "macos.vertexBuffer2D.capacity");
         }
         return self.allocateBuffer(capacity * 32);
     }
 
     fn batch2D(self: Device, capacity: Int) -> Batch2D {
-        if capacity <= 0 || capacity > 65536 {
+        if !rinzu.int.between(capacity, 1, 65536) {
             throw err.create(-7804, "macos.batch2D.capacity");
         }
         let shader = r#"
@@ -787,14 +790,8 @@ class Session {
     fn resourcePath(self: Session, relative: String) -> String {
         let bytes = textApi.encodeUtf8(relative);
         let valid = checked(Int(rawResourceRelative(bytes, bytesApi.byteLength(bytes))), "macos.resourcePath");
-        switch self.resourceRoot() {
-            case Option.Some(root): {
-                return f"{root}/{relative}";
-            }
-            case Option.None: {
-                throw err.create(-7804, "macos.resourcePath.notBundled");
-            }
-        }
+        let root = rinzu.option.requireWithCode(self.resourceRoot(), -7804, "macos.resourcePath.notBundled");
+        return f"{root}/{relative}";
     }
 
     fn isRunning(self: Session) -> Bool {
@@ -1020,7 +1017,7 @@ class View {
 
     /// 0 arrow, 1 text, 2 pointing hand, 3 crosshair; custom views only.
     fn setCursor(self: View, cursor: Int) -> Int {
-        if cursor < 0 || cursor > 3 {
+        if !rinzu.int.between(cursor, 0, 3) {
             throw error(-7804, "macos.view.cursor");
         }
         return checked(Int(rawViewCursor(self.handle, CInt(cursor))), "macos.view.cursor");
@@ -1129,7 +1126,7 @@ class View {
 
     /// AppKit view coordinates: 0 to backing, 1 from backing, 2 to screen, 3 from screen.
     fn convertRect(self: View, rect: Rect, space: Int) -> Rect {
-        if space < 0 || space > 3 {
+        if !rinzu.int.between(space, 0, 3) {
             throw error(-7804, "macos.view.coordinateSpace");
         }
         let output = Rect(x: 0.0, y: 0.0, width: 0.0, height: 0.0);
@@ -1569,7 +1566,7 @@ class Window {
         try {
             let heading = textApi.encodeUtf8(options.title);
             let message = textApi.encodeUtf8(options.message);
-            let buttons = encodeStrings(options.buttons);
+            let buttons = jsonApi.encode(jsonApi.stringArray(options.buttons));
             let admitted = checked(
                 Int(
                     rawConfiguredAlert(
@@ -4026,28 +4023,23 @@ fn layoutStack(parent: View, children: List<View>, padding: Float, gap: Float, v
     }
     let cell = available / Float(count);
     var index = 0;
-    while index < count {
-        switch rinzu.list.get(children, index) {
-            case Option.Some(child): {
-                var frame = Rect(
-                    x: padding + Float(index) * (cell + gap),
-                    y: padding,
-                    width: cell,
-                    height: bounds.height - padding * 2.0
-                );
-                if vertical {
-                    frame = Rect(
-                        x: padding,
-                        y: bounds.height - padding - cell - Float(index) * (cell + gap),
-                        width: bounds.width - padding * 2.0,
-                        height: cell
-                    );
-                }
-                let added = parent.addSubview(child);
-                let resized = child.setFrame(frame);
-            }
-            case Option.None: {}
+    for child in children {
+        var frame = Rect(
+            x: padding + Float(index) * (cell + gap),
+            y: padding,
+            width: cell,
+            height: bounds.height - padding * 2.0
+        );
+        if vertical {
+            frame = Rect(
+                x: padding,
+                y: bounds.height - padding - cell - Float(index) * (cell + gap),
+                width: bounds.width - padding * 2.0,
+                height: cell
+            );
         }
+        let added = parent.addSubview(child);
+        let resized = child.setFrame(frame);
         index = index + 1;
     }
     return 0;
@@ -4160,7 +4152,7 @@ class DocumentBinding {
     }
 
     fn replace(self: DocumentBinding, text: String, start: Int, end: Int) -> Bool {
-        if textApi.utf8ByteLength(text) > 1048576 || start < 0 || end < start || end > textApi.length(text) {
+        if textApi.utf8ByteLength(text) > 1048576 || !rinzu.int.validRange(start, end, textApi.length(text)) {
             throw err.create(-7820, "document.invalidReplacement");
         }
         if !self.document.accepting {
@@ -4306,19 +4298,6 @@ async fn settleSheet(window: Window, token: Int) {
     }
 }
 
-fn encodeStrings(values: List<String>) -> ByteArray {
-    return jsonApi.encode(
-        jsonApi.array(
-            rinzu.list.map(
-                values,
-                fn (value: String) -> jsonApi.Value {
-                    return jsonApi.text(value);
-                }
-            )
-        )
-    );
-}
-
 async fn readPanelResult(window: Window, token: Int) -> Option<String> {
     await bridge.completed(rawSheetCompletion(window.handle, token));
     let result = checked(Int(rawSheetResult(window.handle, token)), "macos.panel.result");
@@ -4377,7 +4356,7 @@ async fn configuredPanel(
         let heading = textApi.encodeUtf8(title);
         let folder = textApi.encodeUtf8(directory);
         let filename = textApi.encodeUtf8(name);
-        let types = encodeStrings(contentTypes);
+        let types = jsonApi.encode(jsonApi.stringArray(contentTypes));
         let admitted = checked(
             Int(
                 rawConfiguredPanel(
@@ -4559,7 +4538,7 @@ class Batch2D {
             if self.rendering {
                 throw err.create(-7803, "macos.batch2D.rendering");
             }
-            if self.closed || width <= 0 || height <= 0 || width > 32768 || height > 32768 {
+            if self.closed || !rinzu.int.between(width, 1, 32768) || !rinzu.int.between(height, 1, 32768) {
                 throw err.create(-7804, "macos.batch2D.size");
             }
             self.width = width;
@@ -4585,14 +4564,10 @@ class Batch2D {
         if self.rendering {
             throw err.create(-7803, "macos.batch2D.rendering");
         }
-        if clip.x < 0
-            || clip.y < 0
-            || clip.width <= 0
+        if clip.width <= 0
             || clip.height <= 0
-            || clip.x > self.width
-            || clip.y > self.height
-            || clip.width > self.width - clip.x
-            || clip.height > self.height - clip.y {
+            || !rinzu.int.validSpan(clip.x, clip.width, self.width)
+            || !rinzu.int.validSpan(clip.y, clip.height, self.height) {
             throw err.create(-7804, "macos.batch2D.clip");
         }
         self.clip = clip;
@@ -4657,7 +4632,7 @@ class Batch2D {
                 Quad2D(destination: destination, uv: uv, tint: tint, transform: compose2D(self.transform, projection))
             );
             var grouped = false;
-            switch rinzu.list.get(self.draws, rinzu.list.length(self.draws) - 1) {
+            switch rinzu.list.last(self.draws) {
                 case Option.None: {}
                 case Option.Some(last): {
                     if last.textureId == id
@@ -4730,36 +4705,27 @@ class Batch2D {
         }
         let installed = command.setRenderPipeline(pipeline);
         var usingStraight = false;
-        var index = 0;
-        while index < rinzu.list.length(self.draws) {
-            switch rinzu.list.get(self.draws, index) {
-                case Option.None: {
-                    throw err.create(-7804, "macos.batch2D.span");
-                }
-                case Option.Some(draw): {
-                    let alphaMode = draw.texture.alphaMode();
-                    var straightSource = alphaMode == textureAlphaStraight;
-                    if alphaMode == textureAlphaDefault && srgb {
-                        let source = draw.texture.info();
-                        straightSource = source.format == pixelRGBA8Srgb || source.format == pixelBGRA8Srgb;
-                    }
-                    if straightSource != usingStraight {
-                        var selected = pipeline;
-                        if straightSource {
-                            selected = straight;
-                        }
-                        let colorPipeline = command.setRenderPipeline(selected);
-                        usingStraight = straightSource;
-                    }
-                    let clipped = command.setScissor(draw.clip);
-                    let sampled = command.setFragmentTexture(0, draw.texture);
-                    let filtered = command.setFragmentSampler(0, draw.sampler);
-                    let issued = command.drawTriangles(draw.first, draw.count);
-                }
+        for draw in self.draws {
+            let alphaMode = draw.texture.alphaMode();
+            var straightSource = alphaMode == textureAlphaStraight;
+            if alphaMode == textureAlphaDefault && srgb {
+                let source = draw.texture.info();
+                straightSource = source.format == pixelRGBA8Srgb || source.format == pixelBGRA8Srgb;
             }
-            index = index + 1;
+            if straightSource != usingStraight {
+                var selected = pipeline;
+                if straightSource {
+                    selected = straight;
+                }
+                let colorPipeline = command.setRenderPipeline(selected);
+                usingStraight = straightSource;
+            }
+            let clipped = command.setScissor(draw.clip);
+            let sampled = command.setFragmentTexture(0, draw.texture);
+            let filtered = command.setFragmentSampler(0, draw.sampler);
+            let issued = command.drawTriangles(draw.first, draw.count);
         }
-        return index;
+        return rinzu.list.length(self.draws);
     }
 
     /// Own a complete frame, including abandon / physical drain on Error or cancel.
@@ -5022,18 +4988,11 @@ async fn canvasLoop(job: UiJob, canvas: Canvas2D, draw: fn (Frame2D) -> Future<U
                         }
                     }
                     catch errors {
-                        var index = 0;
-                        while index < rinzu.list.length(errors) {
-                            switch rinzu.list.get(errors, index) {
-                                case Option.None: {}
-                                case Option.Some(problem): {
-                                    if err.nativeStatus(problem) != Option<Int>.Some(value: -7810)
-                                        && err.code(problem) != Option<Int>.Some(value: -7810) {
-                                        throw problem;
-                                    }
-                                }
+                        for problem in errors {
+                            if err.nativeStatus(problem) != Option<Int>.Some(value: -7810)
+                                && err.code(problem) != Option<Int>.Some(value: -7810) {
+                                throw problem;
                             }
-                            index = index + 1;
                         }
                         if !job.isStopping() && !canvas.stopped {
                             let retry = canvas.clock.retry();
@@ -5150,7 +5109,9 @@ class LayoutItem {
 }
 
 fn weightedStack(parent: View, children: List<LayoutItem>, padding: Float, gap: Float, vertical: Bool) -> Int {
-    if !(padding >= 0.0 && padding <= 32768.0 && gap >= 0.0 && gap <= 32768.0) || rinzu.list.length(children) > 256 {
+    if !rinzu.float.between(padding, 0.0, 32768.0)
+        || !rinzu.float.between(gap, 0.0, 32768.0)
+        || rinzu.list.length(children) > 256 {
         throw err.create(-7804, "macos.layout.spacing");
     }
     let bounds = parent.frame();
@@ -5166,44 +5127,30 @@ fn weightedStack(parent: View, children: List<LayoutItem>, padding: Float, gap: 
     }
     var remaining = extent - Float(count - 1) * gap;
     var weights = 0.0;
-    var index = 0;
-    while index < count {
-        switch rinzu.list.get(children, index) {
-            case Option.None: {}
-            case Option.Some(item): {
-                if !(item.fixed >= 0.0 && item.fixed <= 32768.0 && item.grow >= 0.0 && item.grow <= 32768.0) {
-                    throw err.create(-7804, "macos.layout.item");
-                }
-                let valid = item.view.identity();
-                remaining = remaining - item.fixed;
-                weights = weights + item.grow;
-            }
+    for item in children {
+        if !rinzu.float.between(item.fixed, 0.0, 32768.0) || !rinzu.float.between(item.grow, 0.0, 32768.0) {
+            throw err.create(-7804, "macos.layout.item");
         }
-        index = index + 1;
+        let valid = item.view.identity();
+        remaining = remaining - item.fixed;
+        weights = weights + item.grow;
     }
     if remaining < 0.0 || cross < 0.0 {
         throw err.create(-7804, "macos.layout.insufficientSpace");
     }
     var offset = padding;
-    index = 0;
-    while index < count {
-        switch rinzu.list.get(children, index) {
-            case Option.None: {}
-            case Option.Some(item): {
-                var size = item.fixed;
-                if weights > 0.0 {
-                    size = size + remaining * item.grow / weights;
-                }
-                var frame = Rect(x: offset, y: padding, width: size, height: cross);
-                if vertical {
-                    frame = Rect(x: padding, y: bounds.height - offset - size, width: cross, height: size);
-                }
-                let attached = parent.addSubview(item.view);
-                let laid = item.view.setFrame(frame);
-                offset = offset + size + gap;
-            }
+    for item in children {
+        var size = item.fixed;
+        if weights > 0.0 {
+            size = size + remaining * item.grow / weights;
         }
-        index = index + 1;
+        var frame = Rect(x: offset, y: padding, width: size, height: cross);
+        if vertical {
+            frame = Rect(x: padding, y: bounds.height - offset - size, width: cross, height: size);
+        }
+        let attached = parent.addSubview(item.view);
+        let laid = item.view.setFrame(frame);
+        offset = offset + size + gap;
     }
     return count;
 }
@@ -5247,15 +5194,8 @@ fn uiDisposeCanvas(canvas: Canvas2D) {
 }
 
 fn uiCloseCanvases(scope: UiScope) {
-    var index = 0;
-    while index < rinzu.list.length(scope.canvases) {
-        switch rinzu.list.get(scope.canvases, index) {
-            case Option.None: {}
-            case Option.Some(canvas): {
-                uiDisposeCanvas(canvas);
-            }
-        }
-        index = index + 1;
+    for canvas in scope.canvases {
+        uiDisposeCanvas(canvas);
     }
     scope.canvases = [];
 }
@@ -5423,16 +5363,7 @@ class DataView {
         if rinzu.list.length(ids) > 100000 {
             throw err.create(-7804, "macos.data.selectionLimit");
         }
-        let bytes = jsonApi.encode(
-            jsonApi.array(
-                rinzu.list.map(
-                    ids,
-                    fn (id: Int) -> jsonApi.Value {
-                        return jsonApi.intValue(id);
-                    }
-                )
-            )
-        );
+        let bytes = jsonApi.encode(jsonApi.intArray(ids));
         return checked(
             Int(rawDataSelectIds(self.view.handle, bytes, bytesApi.byteLength(bytes), reveal)),
             "macos.data.selectIds"
@@ -5495,7 +5426,7 @@ class DataView {
 
     /// Build offscreen, yield every 256 rows, and publish one complete model.
     async fn generateRows(self: DataView, count: Int, make: fn (Int) -> DataRow) {
-        if self.control.closed || self.control.stopping || count < 0 || count > 100000 {
+        if self.control.closed || self.control.stopping || !rinzu.int.between(count, 0, 100000) {
             throw err.create(-7804, "macos.data.countOrStopping");
         }
         let token = checked(rawWaitToken(), "macos.data.updateToken");
@@ -5529,14 +5460,7 @@ class DataView {
         await self.generateRows(
             rinzu.list.length(rows),
             fn (index: Int) -> DataRow {
-                switch rinzu.list.get(rows, index) {
-                    case Option.Some(row): {
-                        return row;
-                    }
-                    case Option.None: {
-                        throw err.create(-7804, "macos.data.rowIndex");
-                    }
-                }
+                return rinzu.option.requireWithCode(rinzu.list.get(rows, index), -7804, "macos.data.rowIndex");
             }
         );
     }
@@ -5546,22 +5470,17 @@ fn dataCells(cells: List<String>, columns: Int) -> ByteArray {
     if rinzu.list.length(cells) != columns {
         throw err.create(-7804, "macos.data.columnCount");
     }
-    let result = rinzu.list.fold(
+    let fields = rinzu.list.map(
         cells,
-        "",
-        fn (encoded: String, cell: String) -> String {
-            let length = bytesApi.byteLength(textApi.encodeUtf8(cell));
+        fn (cell: String) -> ByteArray {
+            let length = textApi.utf8ByteLength(cell);
             if length > 65536 {
                 throw err.create(-7804, "macos.data.cellLimit");
             }
-            return f"{encoded}{length}:{cell}";
+            return textApi.encodeUtf8(f"{length}:{cell}");
         }
     );
-    let bytes = textApi.encodeUtf8(result);
-    if bytesApi.byteLength(bytes) > 1048576 {
-        throw err.create(-7804, "macos.data.rowLimit");
-    }
-    return bytes;
+    return rinzu.option.requireWithCode(bytesApi.concatAllWithLimit(fields, 1048576), -7804, "macos.data.rowLimit");
 }
 
 fn createDataView(
@@ -5572,18 +5491,13 @@ fn createDataView(
     action: Int,
     options: DataViewOptions
 ) -> DataView {
-    if scope.control.closed
-        || scope.control.stopping
-        || rinzu.list.length(columns) < 1
-        || rinzu.list.length(columns) > 32 {
+    if scope.control.closed || scope.control.stopping || !rinzu.int.between(rinzu.list.length(columns), 1, 32) {
         throw err.create(-7804, "macos.data.columnsOrStopping");
     }
     let validColumns = rinzu.list.all(
         columns,
         fn (column: DataColumn) -> Bool {
-            return column.width >= 16.0
-                && column.width <= 4096.0
-                && bytesApi.byteLength(textApi.encodeUtf8(column.title)) <= 4096;
+            return rinzu.float.between(column.width, 16.0, 4096.0) && textApi.utf8ByteLength(column.title) <= 4096;
         }
     );
     if !validColumns {
@@ -5610,26 +5524,14 @@ fn createDataView(
     var retained = false;
     try {
         var index = 0;
-        while index < rinzu.list.length(columns) {
-            switch rinzu.list.get(columns, index) {
-                case Option.Some(column): {
-                    let bytes = textApi.encodeUtf8(column.title);
-                    let configured = checked(
-                        Int(
-                            rawDataColumn(
-                                view.handle,
-                                index,
-                                bytes,
-                                bytesApi.byteLength(bytes),
-                                column.width,
-                                column.sortable
-                            )
-                        ),
-                        "macos.data.column"
-                    );
-                }
-                case Option.None: {}
-            }
+        for column in columns {
+            let bytes = textApi.encodeUtf8(column.title);
+            let configured = checked(
+                Int(
+                    rawDataColumn(view.handle, index, bytes, bytesApi.byteLength(bytes), column.width, column.sortable)
+                ),
+                "macos.data.column"
+            );
             index = index + 1;
         }
         let data = DataView(view: view, columns: rinzu.list.length(columns), control: scope.control);

@@ -3,14 +3,10 @@ import rinzu.macos;
 import rinzu.stdio;
 import rinzu.core;
 import rinzu.list;
-import rinzu.bytes as bytesApi;
 import rinzu.string as textApi;
 
 async fn exercise(state: example.Tasks, job: rinzu.macos.UiJob) {
-    var longTitle = "x";
-    while bytesApi.byteLength(textApi.encodeUtf8(longTitle)) < 8192 {
-        longTitle = f"{longTitle}{longTitle}";
-    }
+    let longTitle = textApi.repeat("x", 8192);
     let oversized = state.input.setText(longTitle);
     await state.add(job);
     if rinzu.list.length(state.items) != 3 {

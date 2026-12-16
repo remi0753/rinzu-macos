@@ -320,7 +320,7 @@ async fn actionsBody(app: rinzu.macos.UiApplication) {
         let joined = await scope.join();
     }
     catch errors {
-        switch rinzu.list.get(errors, 0) {
+        switch rinzu.list.first(errors) {
             case Option.Some(problem): {
                 if err.code(problem) == Option<Int>.Some(value: -7891) {
                     failed = true;
@@ -362,7 +362,7 @@ async fn run(mode: String) {
                 );
             }
             catch errors {
-                switch rinzu.list.get(errors, 0) {
+                switch rinzu.list.first(errors) {
                     case Option.Some(problem): {
                         if err.code(problem) == Option<Int>.Some(value: -7890) {
                             failed = true;

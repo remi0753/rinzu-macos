@@ -2,39 +2,24 @@ import rinzu.macos as input;
 import rinzu.json;
 import rinzu.list;
 import rinzu.number;
+import rinzu.option;
 import rinzu.stdio;
 import rinzu.testing;
 
 fn field(value: rinzu.json.Value, name: String) -> rinzu.json.Value {
-    switch rinzu.json.field(value, name) {
-        case Option.Some(found): {
-            return found;
-        }
-        case Option.None: {
-            throw error(1, f"missing input field {name}");
-        }
-    }
+    return rinzu.option.require(rinzu.json.field(value, name), f"missing input field {name}");
 }
 
 fn element(value: rinzu.json.Value, index: Int) -> rinzu.json.Value {
-    switch rinzu.json.at(value, index) {
-        case Option.Some(found): {
-            return found;
-        }
-        case Option.None: {
-            throw error(1, "missing input array element");
-        }
-    }
+    return rinzu.option.require(rinzu.json.at(value, index), "missing input array element");
 }
 
 fn run() {
     let coordinates = [0.0, -0.0, 0.12345678901234567, -999999.9999999999, 0.0000000000000001, 1000000.0];
-    var spans: List<input.InputSpan> = [];
-    var index = 0;
-    for coordinate in coordinates {
-        spans = rinzu.list.append(
-            spans,
-            {
+    let spans = rinzu.list.mapIndexed(
+        coordinates,
+        fn (index: Int, coordinate: Float) -> input.InputSpan {
+            return {
                 start = index,
                 length = 1,
                 x = coordinate,
@@ -42,10 +27,9 @@ fn run() {
                 width = 10.25,
                 height = 18.5,
                 line = 0
-            }
-        );
-        index = index + 1;
-    }
+            };
+        }
+    );
     let text = "0123456789\"\\\n日😀";
     let snapshot: input.InputSnapshot = {
         epoch = 1,

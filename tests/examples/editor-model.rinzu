@@ -14,6 +14,9 @@ fn unicodeAnalysisSnapshot() {
         result.version == snapshot.version && result.scalars == 13 && result.lines == 3 && result.keywords == 1,
         "Unicode snapshot"
     );
+    let adjacent = rinzu.macos.Document.create("TODOTODO\r\n\n🙂TODO", true);
+    let repeated = example.analyze(adjacent.snapshot());
+    rinzu.testing.assertTrue(repeated.lines == 3 && repeated.keywords == 3, "adjacent keywords and blank lines");
 }
 
 async fn staleAnalysisAndSettlement() {

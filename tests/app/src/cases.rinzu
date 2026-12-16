@@ -1,4 +1,5 @@
 import rinzu.macos;
+import rinzu.string as strings;
 import "shaping.rinzu" as shaped;
 import "input.rinzu" as inputChecked;
 import rinzu.stdio;
@@ -171,6 +172,24 @@ async fn core() {
         rejected = err.nativeStatus(problem) == Option<Int>.Some(value: -7804);
     }
     rinzu.testing.assertTrue(rejected, "grid clusters cannot split a UTF-16 surrogate pair");
+    let fullLine = strings.encodeUtf8(strings.repeat("x", 65536));
+    for lines in [[bytesApi.from(b"x"), bytesApi.from(b"")], [fullLine, bytesApi.from(b"ab")]] {
+        var invalid = false;
+        try {
+            let unexpectedGrid = view.publishGridInput(
+                { ...compact, revision = 3 },
+                {
+                    ...grid,
+                    lines = lines,
+                    yEdges = [0, 27, 54]
+                }
+            );
+        }
+        catch [gridError: Error, ...gridRest] {
+            invalid = err.code(gridError) == Option<Int>.Some(value: -7804);
+        }
+        rinzu.testing.assertTrue(invalid, "reject odd and oversized line storage before publishing");
+    }
     let inputState = view.inputState();
     rinzu.testing.assertTrue(
         inputState.epoch == 1 && inputState.selectedStart == 2 && inputState.selectedLength == 2,

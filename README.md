@@ -4,6 +4,13 @@ AppKit, CoreText, and Metal SDK for Rinzu on Apple Silicon. It provides native w
 
 ## Install
 
+The published versions below apply to released archives. To build this source
+checkout and its examples, use the matching Rinzu source build with
+`rinzu.string.count`, `rinzu.list.mapIndexed`, `rinzu.bytes.concatAllWithLimit`
+and the JSON array constructors. From the Rinzu repository, run
+`cargo build --locked -p rinzu-driver --bin rinzu` and put its `target/debug`
+directory first on `PATH` before running the commands in this checkout.
+
 Use the Rinzu v0.6.2 macOS arm64 toolchain and run GUI applications from a desktop session. [Rinzu v0.6.2](https://github.com/remi0753/rinzu/releases/tag/v0.6.2) · [macOS SDK v0.5.4](https://github.com/remi0753/rinzu-macos/releases/tag/v0.5.4)
 
 From your application directory, register the module and refresh the native build lock.
@@ -19,7 +26,7 @@ When upgrading, save a copy of `rinzu.toml`, move the existing `rinzu.modules.lo
 
 ### Build a precompiled SDK archive
 
-On macOS arm64, build the archive from this SDK checkout with Rinzu v0.6.2 and Xcode's command-line tools.
+On macOS arm64, use the matching local Rinzu build and Xcode's command-line tools.
 
 ```sh
 MACOSX_DEPLOYMENT_TARGET=11.0 rinzu build . --public --output ../rinzu-macos-aarch64-apple-darwin.tar.gz
@@ -171,7 +178,7 @@ release. [Validation](docs/input-validation.md#v030-release-validation)
 
 ## Verify the SDK
 
-Run the tests from an unlocked macOS session with Metal and Xcode command-line tools. Put Rinzu v0.6.2 on `PATH`. The published archive check also needs network access.
+Run the tests from an unlocked macOS session with Metal and Xcode command-line tools. Put the matching local Rinzu build first on `PATH`. The published archive check also needs network access.
 
 ```sh
 rinzu test ./tests

@@ -56,6 +56,17 @@ fn countAndByteBounds() {
     rinzu.testing.assertTrue(caught, "invalid selection rejected");
 }
 
+fn evictHistoryPrefix() {
+    let doc = rinzu.macos.Document.withHistory("a", true, 10, 7);
+    for value in ["b", "c", "d", "日🙂", "after"] {
+        let changed = doc.edit(value, 0, 0);
+    }
+    rinzu.testing.assertEqual<Int>(doc.undo.bytes, 7, "retain only the latest full-size entry");
+    rinzu.testing.assertEqual<Int>(doc.undo.length(), 1, "all smaller entries were evicted together");
+    let undone = doc.undoEdit();
+    rinzu.testing.assertTrue(undone && doc.text == "日🙂" && !doc.undoEdit(), "undo stops at the retained prefix");
+}
+
 fn resetIdentityAndHistory() {
     let doc = rinzu.macos.Document.create("old", true);
     let edit = doc.edit("unsaved", 0, 2);
@@ -157,6 +168,7 @@ async fn boundUndoRedoAndClosing() {
 
 async fn main() {
     rinzu.testing.runCase("undo and redo preserve Unicode scalar selections", historyAndSelection);
+    rinzu.testing.runCase("evict multiple snapshots for one large edit", evictHistoryPrefix);
     rinzu.testing.runCase("document history obeys byte and count limits", countAndByteBounds);
     rinzu.testing.runCase("reset changes document generation and clears history", resetIdentityAndHistory);
     rinzu.testing.runCase("save receipts track document identity and content", saveIdentityAndContent);

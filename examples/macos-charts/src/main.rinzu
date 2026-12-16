@@ -1,7 +1,7 @@
 import rinzu.macos;
 import rinzu.stdio;
 import rinzu.core;
-import rinzu.error as err;
+import rinzu.option;
 
 class Chart {
     canvas: Option<rinzu.macos.Canvas2D>,
@@ -13,14 +13,7 @@ class Chart {
     alternate: Bool
 
     fn current(self: Chart) -> rinzu.macos.Canvas2D {
-        switch self.canvas {
-            case Option.Some(canvas): {
-                return canvas;
-            }
-            case Option.None: {
-                throw err.create(-7803, "chart is not ready");
-            }
-        }
+        return rinzu.option.requireWithCode(self.canvas, -7803, "chart is not ready");
     }
 
     async fn paint(self: Chart, frame: rinzu.macos.Frame2D) {
