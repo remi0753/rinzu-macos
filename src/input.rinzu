@@ -58,6 +58,7 @@ type InputGrid = {
 /// pointer down/up/move 8/9/10, scroll 11, focus 12, AX selection request 13,
 /// modifier change 14. Key flags: repeat=1, interpreted=2, replaced-mark=4.
 /// Scroll flags: precise=1. keyType preserves the original NSEvent type.
+/// File drops (kind 15) carry a JSON array of local paths in text.
 type InputPacket = {
     version: Int,
     kind: Int,
@@ -97,7 +98,7 @@ fn decodeInputPacket(text: String) -> InputPacket {
         }
     );
     if value.version != 1
-        || !rinzu.int.between(value.kind, 1, 14)
+        || !rinzu.int.between(value.kind, 1, 15)
         || value.epoch < 1
         || value.revision < 1
         || value.rangeBase < 0
@@ -226,7 +227,7 @@ fn encodeInputGrid(value: InputSnapshot, grid: InputGrid) -> ByteArray {
             return size;
         }
     );
-    if rinzu.int.sum(sizes) > 65536 {
+    if rinzu.int.sum(sizes) > 524288 {
         throw error(-7804, "macos.input.grid");
     }
     var fields = inputMetadata(value);

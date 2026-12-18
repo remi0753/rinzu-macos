@@ -15,6 +15,8 @@ import rinzu.json as jsonApi;
 import rinzu.native as bridge;
 import rinzu.string as textApi;
 
+type ClipboardData = { typeName: String, data: ByteArray };
+
 class Buffer {
     const handle: BufferHandle
 
@@ -900,6 +902,64 @@ class Session {
         return checked(Int(rawClipboardWrite(self.handle, bytes, bytesApi.byteLength(bytes))), "macos.clipboard.write");
     }
 
+    fn setClipboardData(self: Session, items: List<ClipboardData>) -> Int {
+        if !rinzu.int.between(rinzu.list.length(items), 1, 16) {
+            throw error(-7804, "macos.clipboard.items");
+        }
+        var blocks: List<ByteArray> = [];
+        var total = 0;
+        for item in items {
+            let name = textApi.encodeUtf8(item.typeName);
+            let count = bytesApi.length(item.data);
+            total = total + count;
+            if !rinzu.int.between(bytesApi.length(name), 1, 256) || total > 8388608 {
+                throw error(-7804, "macos.clipboard.size");
+            }
+            let header = rinzu.option.require(
+                bytesApi.packUInt32BE([bytesApi.length(name), count]),
+                "invalid clipboard lengths"
+            );
+            blocks = rinzu.list.concatAll([blocks, [header, name, item.data]]);
+        }
+        let bytes = bytesApi.concatAll(blocks);
+        return checked(Int(rawClipboardItems(self.handle, bytes, bytesApi.byteLength(bytes))), "macos.clipboard.items");
+    }
+
+    private fn readPasteboard(self: Session, typeName: String) -> ByteArray {
+        let token = checked(rawWaitToken(), "macos.clipboard.token");
+        let name = textApi.encodeUtf8(typeName);
+        try {
+            let acquired = checked(
+                Int(rawClipboardData(self.handle, token, name, bytesApi.byteLength(name))),
+                "macos.clipboard.data"
+            );
+            return rawClipboardBytes(self.handle, token);
+        }
+        finally {
+            if rawClipboardOwned(self.handle, token) {
+                let released = checked(Int(rawClipboardFinish(self.handle, token)), "macos.clipboard.finish");
+            }
+        }
+    }
+
+    fn clipboardData(self: Session, typeName: String) -> ByteArray {
+        if typeName == "" {
+            throw error(-7804, "macos.clipboard.type");
+        }
+        return self.readPasteboard(typeName);
+    }
+
+    fn clipboardTypes(self: Session) -> List<String> {
+        return jsonApi.parseStringWithTyAndLimits<List<String>>(
+            textApi.decodeUtf8(self.readPasteboard("")),
+            {
+                maxInputBytes = 1048576,
+                maxDepth = 2,
+                maxNodes = 257
+            }
+        );
+    }
+
     fn clipboardText(self: Session) -> String {
         let token = checked(rawWaitToken(), "macos.clipboard.token");
         try {
@@ -1084,6 +1144,10 @@ class View {
         );
         let status = checked(Int(rawInputState(self.handle, output)), "macos.input.state");
         return output;
+    }
+
+    fn setAcceptsFileDrops(self: View, enabled: Bool) -> Int {
+        return checked(Int(rawFileDrops(self.handle, CInt(rinzu.int.fromBool(enabled)))), "macos.view.fileDrops");
     }
 
     fn inputPacket(self: View, event: UiEvent) -> inputValues.InputPacket {
@@ -1927,6 +1991,14 @@ native {
     fn rawClipboardWrite(session: SessionHandle, text: ByteArray, length: CSize)
         -> CInt symbol "rinzu_macos_clipboard_write";
 
+    fn rawClipboardData(session: SessionHandle, token: Int, name: ByteArray, length: CSize)
+        -> CInt symbol "rinzu_macos_clipboard_data";
+
+    fn rawClipboardItems(session: SessionHandle, bytes: ByteArray, length: CSize)
+        -> CInt symbol "rinzu_macos_clipboard_items";
+
+    fn rawFileDrops(view: ViewHandle, enabled: CInt) -> CInt symbol "rinzu_macos_view_file_drops";
+
     fn rawClipboardSnapshot(session: SessionHandle, token: Int) -> CInt symbol "rinzu_macos_clipboard_snapshot";
 
     fn rawClipboardOwned(session: SessionHandle, token: Int) -> CBool symbol "rinzu_macos_clipboard_owned";
@@ -2728,6 +2800,7 @@ async fn closeOwnerSessions() -> Int {
 }
 
 export Session;
+export ClipboardData;
 export Window;
 export OpenPanelOptions;
 export SavePanelOptions;

@@ -98,6 +98,48 @@ static NSDictionary *last_packet(RZMacSession *session) {
   assert(packet && [packet[@"version"] intValue] == 1);
   return packet;
 }
+@interface FileDrag : NSObject
+@property(nonatomic, strong) NSPasteboard *draggingPasteboard;
+@end
+@implementation FileDrag
+- (NSDragOperation)draggingSourceOperationMask {
+  return NSDragOperationCopy;
+}
+@end
+
+static void test_pasteboard(void *raw, RZMacSession *session, void *view_raw,
+                            RZMacNativeView *view) {
+  NSPasteboard *board = NSPasteboard.pasteboardWithUniqueName;
+  session.pasteboard = board;
+  const uint8_t packet[] = "\0\0\0\026\0\0\0\002public.utf8-plain-textok"
+                           "\0\0\0\013\0\0\0\003public.dataa\0b";
+  assert(rinzu_macos_clipboard_items(raw, packet, sizeof(packet) - 1) == 0);
+  assert([[board stringForType:NSPasteboardTypeString] isEqual:@"ok"]);
+  assert(rinzu_macos_clipboard_items(raw, packet, sizeof(packet) - 2) == RZ_ARGUMENT);
+  int64_t token = rinzu_macos_wait_token();
+  assert(rinzu_macos_clipboard_data(raw, token, (const uint8_t *)"public.data", 11) == 0);
+  const rinzu_native_byte_array_t *bytes = rinzu_macos_clipboard_bytes(raw, token);
+  assert(bytes && bytes->length == 3 && !memcmp(bytes->data, "a\0b", 3));
+  assert(rinzu_macos_clipboard_snapshot(raw, token) == RZ_BUSY);
+  assert(rinzu_macos_clipboard_finish(raw, token) == 0);
+  [board clearContents];
+  assert(([board writeObjects:@[
+    [NSURL fileURLWithPath:@"/tmp/one file"], [NSURL fileURLWithPath:@"/tmp/日本"]
+  ]]));
+  FileDrag *drag = [FileDrag new];
+  drag.draggingPasteboard = board;
+  assert(![view performDragOperation:(id)drag]);
+  assert(rinzu_macos_view_file_drops(view_raw, 1) == 0);
+  assert([view performDragOperation:(id)drag]);
+  NSDictionary *event = last_packet(session);
+  NSData *json = [event[@"text"] dataUsingEncoding:NSUTF8StringEncoding];
+  NSArray *paths = [NSJSONSerialization JSONObjectWithData:json options:0 error:NULL];
+  assert([event[@"kind"] intValue] == 15 && paths.count == 2 && [paths[1] isEqual:@"/tmp/日本"]);
+  assert(rinzu_macos_view_file_drops(view_raw, 0) == 0);
+  assert(![view performDragOperation:(id)drag]);
+  session.pasteboard = nil;
+  [board releaseGlobally];
+}
 int main(void) {
   @autoreleasepool {
     test_grid_spans();
@@ -128,6 +170,7 @@ int main(void) {
                                    assert([view.window makeFirstResponder:view]);
                                    assert(publish_projection(view_raw, projection(1, 1, 0)) == 0);
                                    assert(view.inputActive && view.ownedInputContext);
+                                   test_pasteboard(session_raw, session, view_raw, view);
                                    assert(rinzu_macos_view_cursor(view_raw, 2) == 0 &&
                                           view.explicitCursor == NSCursor.pointingHandCursor);
                                    assert(rinzu_macos_view_cursor(view_raw, 4) == RZ_ARGUMENT);

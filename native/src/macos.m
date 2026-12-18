@@ -290,6 +290,7 @@ struct RZInputSpan {
 @property(nonatomic, strong) NSString *inputTransientText, *inputCommand;
 @property(nonatomic, strong) NSEvent *inputKey;
 @property(nonatomic) NSRange inputMarkedRange, inputSelection;
+@property(nonatomic) BOOL acceptsFileDrops;
 @property(nonatomic) BOOL inputProduced, suppressInput, inputPending, inputActive, inputFocused;
 @property(nonatomic) int64_t inputEpoch, inputMutationSequence, inputAcknowledged, inputRangeBase;
 @property(nonatomic, strong) NSTrackingArea *inputTracking;
@@ -972,6 +973,45 @@ static NSRect input_character_rect(RZMacNativeView *view, NSRange range, BOOL tr
   self.inputTransientText = nil;
   self.inputMarkedRange = NSMakeRange(NSNotFound, 0);
   self.inputSelection = NSMakeRange(0, 0);
+}
+- (NSDragOperation)draggingEntered:(id<NSDraggingInfo>)sender {
+  if (!self.acceptsFileDrops || !self.inputSnapshot || !self.inputEnabled || self.hasMarkedText ||
+      !(sender.draggingSourceOperationMask & NSDragOperationCopy))
+    return NSDragOperationNone;
+  return [sender.draggingPasteboard
+             canReadObjectForClasses:@[ NSURL.class ]
+                             options:@{NSPasteboardURLReadingFileURLsOnlyKey : @YES}]
+             ? NSDragOperationCopy
+             : NSDragOperationNone;
+}
+- (BOOL)performDragOperation:(id<NSDraggingInfo>)sender {
+  if ([self draggingEntered:sender] == NSDragOperationNone)
+    return NO;
+  NSArray<NSURL *> *urls = [sender.draggingPasteboard
+      readObjectsForClasses:@[ NSURL.class ]
+                    options:@{NSPasteboardURLReadingFileURLsOnlyKey : @YES}];
+  if (!urls.count || urls.count > 128)
+    return NO;
+  NSMutableArray *paths = [NSMutableArray arrayWithCapacity:urls.count];
+  NSUInteger size = 0;
+  for (NSURL *url in urls) {
+    NSString *path = url.path;
+    if (!url.isFileURL || !path.isAbsolutePath ||
+        (size += [path lengthOfBytesUsingEncoding:NSUTF8StringEncoding]) > 65536)
+      return NO;
+    [paths addObject:path];
+  }
+  NSData *data = [NSJSONSerialization dataWithJSONObject:paths options:0 error:NULL];
+  if (!data.length || data.length > 65536 || ![self.window makeFirstResponder:self])
+    return NO;
+  NSString *value = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+  [self emitInput:15
+             text:value
+        selection:NSMakeRange(NSNotFound, 0)
+      replacement:NSMakeRange(NSNotFound, 0)
+              key:nil
+            flags:0];
+  return YES;
 }
 - (void)syncInputContext {
   if (!self.inputSnapshot)
@@ -5322,6 +5362,67 @@ int32_t rinzu_macos_window_command(void *raw, int32_t command) {
     }
   }
 }
+int32_t rinzu_macos_view_file_drops(void *raw, int32_t enabled) {
+  @autoreleasepool {
+    @try {
+      RZMacView *control = (RZMacView *)lookup(raw, RZ_VIEW);
+      if (!control)
+        return missing();
+      if (![control.view isKindOfClass:RZMacNativeView.class] || !accepting(control))
+        return fail(RZ_ARGUMENT, @"file drops require a live custom view");
+      RZMacNativeView *view = (RZMacNativeView *)control.view;
+      if (enabled)
+        [view registerForDraggedTypes:@[ NSPasteboardTypeFileURL ]];
+      else
+        [view unregisterDraggedTypes];
+      view.acceptsFileDrops = enabled != 0;
+      return 0;
+    } @catch (NSException *exception) {
+      return caught(exception);
+    }
+  }
+}
+
+// Each representation has a pair of big-endian byte counts, its UTF-8
+// pasteboard type and its data. Validate all representations before clearing.
+int32_t rinzu_macos_clipboard_items(void *raw, const uint8_t *bytes, size_t length) {
+  @autoreleasepool {
+    @try {
+      RZMacSession *session = (RZMacSession *)lookup(raw, RZ_SESSION);
+      if (!session)
+        return missing();
+      if (!accepting(session) || !bytes || !length || length > RZ_CLIPBOARD_LIMIT + 16 * 264)
+        return fail(RZ_ARGUMENT, @"invalid pasteboard data");
+      NSPasteboardItem *item = [NSPasteboardItem new];
+      size_t i = 0, total = 0;
+      while (i < length) {
+        if (length - i < 8 || item.types.count >= 16)
+          return fail(RZ_ARGUMENT, @"invalid pasteboard header");
+        uint32_t sizes[2];
+        memcpy(sizes, bytes + i, sizeof(sizes));
+        i += sizeof(sizes);
+        size_t n = CFSwapInt32BigToHost(sizes[0]), size = CFSwapInt32BigToHost(sizes[1]);
+        if (!n || n > 256 || n > length - i || size > length - i - n ||
+            size > RZ_CLIPBOARD_LIMIT - total)
+          return fail(RZ_ARGUMENT, @"pasteboard bounds");
+        NSString *type = text(bytes + i, n);
+        i += n;
+        if (!type.length || [item.types containsObject:type] ||
+            ![item setData:[NSData dataWithBytes:bytes + i length:size] forType:type])
+          return fail(RZ_ARGUMENT, @"invalid or duplicate pasteboard type");
+        i += size;
+        total += size;
+      }
+      NSPasteboard *pasteboard = session.pasteboard ?: [NSPasteboard generalPasteboard];
+      [pasteboard clearContents];
+      return [pasteboard writeObjects:@[ item ]] ? 0
+                                                 : fail(RZ_EXCEPTION, @"pasteboard write failed");
+    } @catch (NSException *exception) {
+      return caught(exception);
+    }
+  }
+}
+
 int32_t rinzu_macos_clipboard_write(void *raw, const uint8_t *bytes, size_t length) {
   @autoreleasepool {
     @try {
@@ -5343,7 +5444,8 @@ int32_t rinzu_macos_clipboard_write(void *raw, const uint8_t *bytes, size_t leng
     }
   }
 }
-int32_t rinzu_macos_clipboard_snapshot(void *raw, int64_t token) {
+static int32_t pasteboard_snapshot(void *raw, int64_t token, const uint8_t *type, size_t length,
+                                   BOOL plain) {
   @autoreleasepool {
     @try {
       RZMacSession *session = (RZMacSession *)lookup(raw, RZ_SESSION);
@@ -5354,14 +5456,27 @@ int32_t rinzu_macos_clipboard_snapshot(void *raw, int64_t token) {
       if (session.clipboardToken || !accepting(session))
         return fail(RZ_BUSY, @"clipboard reader active or Session closing");
       NSPasteboard *pasteboard = session.pasteboard ?: [NSPasteboard generalPasteboard];
-      NSString *value = [pasteboard stringForType:NSPasteboardTypeString] ?: @"";
-      if (value.length > RZ_CLIPBOARD_LIMIT ||
-          [value lengthOfBytesUsingEncoding:NSUTF8StringEncoding] > RZ_CLIPBOARD_LIMIT)
-        return fail(RZ_ARGUMENT, @"clipboard text exceeds 8 MiB");
+      NSData *data = nil;
+      if (plain) {
+        NSString *value = [pasteboard stringForType:NSPasteboardTypeString] ?: @"";
+        if (value.length > RZ_CLIPBOARD_LIMIT)
+          return fail(RZ_ARGUMENT, @"clipboard text exceeds 8 MiB");
+        data = [value dataUsingEncoding:NSUTF8StringEncoding];
+      } else if (!length) {
+        NSArray *types = pasteboard.types ?: @[];
+        if (types.count > 256)
+          return fail(RZ_ARGUMENT, @"too many pasteboard types");
+        data = [NSJSONSerialization dataWithJSONObject:types options:0 error:NULL];
+      } else {
+        NSString *name = length <= 256 && type ? text(type, length) : nil;
+        if (!name.length)
+          return fail(RZ_ARGUMENT, @"invalid pasteboard type");
+        data = [pasteboard dataForType:name] ?: [NSData data];
+      }
+      if (!data || data.length > RZ_CLIPBOARD_LIMIT)
+        return fail(RZ_ARGUMENT, @"clipboard data exceeds 8 MiB");
       session.clipboardToken = token;
-      session.clipboardData = [value dataUsingEncoding:NSUTF8StringEncoding];
-      if (!session.clipboardData)
-        _Exit(70);
+      session.clipboardData = data;
       session->clipboardSnapshot = (rinzu_native_byte_array_t){
           .data = (uint8_t *)session.clipboardData.bytes, .length = session.clipboardData.length};
       return 0;
@@ -5369,6 +5484,12 @@ int32_t rinzu_macos_clipboard_snapshot(void *raw, int64_t token) {
       return caught(exception);
     }
   }
+}
+int32_t rinzu_macos_clipboard_snapshot(void *raw, int64_t token) {
+  return pasteboard_snapshot(raw, token, NULL, 0, YES);
+}
+int32_t rinzu_macos_clipboard_data(void *raw, int64_t token, const uint8_t *type, size_t length) {
+  return pasteboard_snapshot(raw, token, type, length, NO);
 }
 _Bool rinzu_macos_clipboard_owned(void *raw, int64_t token) {
   @autoreleasepool {
@@ -9127,7 +9248,7 @@ static int32_t input_publish(void *raw, const uint8_t *bytes, size_t length,
       if (!bytes || !length || length > RZ_EVENT_BYTES_LIMIT)
         return fail(RZ_ARGUMENT, @"invalid input snapshot size");
       if (grid &&
-          (cluster_length > 65536 || cluster_length % 2 != 0 || (cluster_length && !clusters)))
+          (cluster_length > 524288 || cluster_length % 2 != 0 || (cluster_length && !clusters)))
         return fail(RZ_ARGUMENT, @"invalid input grid size");
       NSData *data = [NSData dataWithBytes:bytes length:length];
       NSData *gridData = grid ? [NSData dataWithBytes:clusters length:cluster_length] : nil;

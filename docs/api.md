@@ -4544,6 +4544,20 @@ method · [source](../src/macos.rinzu#L869).
 fn checkbox(self: Session, title: String, frame: Rect, action: Int) -> Checkbox
 ```
 
+## Pasteboard representations and file drops
+
+`Session.clipboardTypes()` lists advertised AppKit pasteboard type identifiers.
+`Session.clipboardData(typeName)` returns up to 8 MiB of bytes for a type,
+or empty data if absent. `Session.setClipboardData(items)` accepts one to
+sixteen `ClipboardData` records with distinct UTF-8 `typeName` fields and up
+to 8 MiB of `data` in total. The representations describe a single item.
+The session validates their sizes and names before clearing the pasteboard.
+
+Use `View.setAcceptsFileDrops(true)` on a custom input view to receive input
+packet kind 15. Its text contains a JSON array of up to 128 absolute local paths
+in drop order, limited to 64 KiB of encoded JSON. The view ignores drops while
+marked text is active. Pass `false` to unregister. Drops are disabled by default.
+
 ## rinzu.macos.Session.clipboardText
 
 Reads a UTF-8 text snapshot of up to 8 MiB. Larger values raise an error.

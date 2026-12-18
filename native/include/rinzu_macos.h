@@ -285,6 +285,10 @@ int32_t rinzu_macos_window_menu(void *window, void *menu);
 int32_t rinzu_macos_window_command(void *window, int32_t command);
 int32_t rinzu_macos_clipboard_write(void *session, const uint8_t *text, size_t length);
 int32_t rinzu_macos_clipboard_snapshot(void *session, int64_t token);
+int32_t rinzu_macos_clipboard_data(void *session, int64_t token, const uint8_t *type,
+                                   size_t length);
+int32_t rinzu_macos_clipboard_items(void *session, const uint8_t *bytes, size_t length);
+int32_t rinzu_macos_view_file_drops(void *view, int32_t enabled);
 _Bool rinzu_macos_clipboard_owned(void *session, int64_t token);
 const rinzu_native_byte_array_t *rinzu_macos_clipboard_bytes(void *session, int64_t token);
 int32_t rinzu_macos_clipboard_finish(void *session, int64_t token);
