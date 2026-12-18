@@ -75,6 +75,7 @@ enum {
   RZ_EVENT_LIMIT = 256,
   RZ_BUFFER_LIMIT = 268435456,
   RZ_TEXT_LIMIT = 1048576,
+  RZ_CLIPBOARD_LIMIT = 8 * 1024 * 1024,
   RZ_EVENT_BYTES_LIMIT = 8388608
 };
 enum { RZ_ALPHA_DEFAULT, RZ_ALPHA_PREMULTIPLIED, RZ_ALPHA_STRAIGHT };
@@ -5303,9 +5304,11 @@ int32_t rinzu_macos_clipboard_write(void *raw, const uint8_t *bytes, size_t leng
       RZMacSession *session = (RZMacSession *)lookup(raw, RZ_SESSION);
       if (!session)
         return missing();
+      if (length > RZ_CLIPBOARD_LIMIT || !accepting(session))
+        return fail(RZ_ARGUMENT, @"clipboard text exceeds 8 MiB or Session closing");
       NSString *value = text(bytes, length);
-      if (!value || length > RZ_TEXT_LIMIT || !accepting(session))
-        return fail(RZ_ARGUMENT, @"invalid clipboard text or closing Session");
+      if (!value)
+        return fail(RZ_ARGUMENT, @"invalid clipboard text");
       NSPasteboard *pasteboard = session.pasteboard ?: [NSPasteboard generalPasteboard];
       [pasteboard clearContents];
       return [pasteboard setString:value forType:NSPasteboardTypeString]
@@ -5328,8 +5331,9 @@ int32_t rinzu_macos_clipboard_snapshot(void *raw, int64_t token) {
         return fail(RZ_BUSY, @"clipboard reader active or Session closing");
       NSPasteboard *pasteboard = session.pasteboard ?: [NSPasteboard generalPasteboard];
       NSString *value = [pasteboard stringForType:NSPasteboardTypeString] ?: @"";
-      if ([value lengthOfBytesUsingEncoding:NSUTF8StringEncoding] > RZ_TEXT_LIMIT)
-        return fail(RZ_ARGUMENT, @"clipboard text exceeds 1 MiB");
+      if (value.length > RZ_CLIPBOARD_LIMIT ||
+          [value lengthOfBytesUsingEncoding:NSUTF8StringEncoding] > RZ_CLIPBOARD_LIMIT)
+        return fail(RZ_ARGUMENT, @"clipboard text exceeds 8 MiB");
       session.clipboardToken = token;
       session.clipboardData = [value dataUsingEncoding:NSUTF8StringEncoding];
       if (!session.clipboardData)

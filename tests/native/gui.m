@@ -395,6 +395,26 @@ static void menus(void) {
          !memcmp(bytes->data, expected, sizeof(expected)));
   assert(rinzu_macos_clipboard_finish(scope, snapshot) == 0);
   assert(!rinzu_macos_clipboard_bytes(scope, snapshot));
+
+  // Use the isolated pasteboard for both sides of the UTF-8 byte limit.
+  const size_t limit = 8 * 1024 * 1024;
+  NSMutableData *large = [NSMutableData dataWithLength:limit + 1];
+  memset(large.mutableBytes, 'a', large.length);
+  memcpy((uint8_t *)large.mutableBytes + limit - 3, "\xe6\x97\xa5", 3);
+  assert(rinzu_macos_clipboard_write(scope, large.bytes, limit) == 0);
+  assert(rinzu_macos_clipboard_write(scope, large.bytes, limit + 1) == RZ_ARGUMENT);
+  snapshot = rinzu_macos_wait_token();
+  assert(rinzu_macos_clipboard_snapshot(scope, snapshot) == 0);
+  bytes = rinzu_macos_clipboard_bytes(scope, snapshot);
+  assert(bytes && bytes->length == limit && !memcmp(bytes->data, large.bytes, limit));
+  assert(rinzu_macos_clipboard_finish(scope, snapshot) == 0);
+  NSString *oversize = [[NSString alloc] initWithData:large encoding:NSUTF8StringEncoding];
+  [owner.pasteboard clearContents];
+  assert([owner.pasteboard setString:oversize forType:NSPasteboardTypeString]);
+  snapshot = rinzu_macos_wait_token();
+  assert(rinzu_macos_clipboard_snapshot(scope, snapshot) == RZ_ARGUMENT);
+  assert(!rinzu_macos_clipboard_owned(scope, snapshot));
+  [owner.pasteboard clearContents];
   void *window =
       rinzu_macos_window(rinzu_macos_window_create(scope, (const uint8_t *)"Menus", 5, 320, 200));
   void *other =

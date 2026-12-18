@@ -4535,6 +4535,8 @@ fn checkbox(self: Session, title: String, frame: Rect, action: Int) -> Checkbox
 
 ## rinzu.macos.Session.clipboardText
 
+Reads a UTF-8 text snapshot of up to 8 MiB. Larger values raise an error.
+
 Checked type: `fn(Session)->String`.
 
 Error contract: `throws(Error)` (inferred).
@@ -4790,6 +4792,8 @@ fn setActivationPolicy(self: Session, policy: Int) -> Int
 Set the process activation policy used for this session's windows.
 
 ## rinzu.macos.Session.setClipboardText
+
+Writes up to 8 MiB of UTF-8 text. Larger values leave the clipboard unchanged.
 
 Checked type: `fn(Session,String)->Int`.
 
