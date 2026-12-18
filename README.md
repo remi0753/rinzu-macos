@@ -4,12 +4,12 @@ AppKit, CoreText, and Metal SDK for Rinzu on Apple Silicon. It provides native w
 
 ## Install
 
-Use the [Rinzu v0.7.0 macOS arm64 toolchain](https://github.com/remi0753/rinzu/releases/tag/v0.7.0) for [macOS SDK v0.5.5](https://github.com/remi0753/rinzu-macos/releases/tag/v0.5.5) and the examples in this checkout. Run GUI applications from a desktop session.
+Use the [Rinzu v0.7.0 macOS arm64 toolchain](https://github.com/remi0753/rinzu/releases/tag/v0.7.0) for [macOS SDK v0.5.6](https://github.com/remi0753/rinzu-macos/releases/tag/v0.5.6) and the examples in this checkout. Run GUI applications from a desktop session.
 
 From your application directory, register the module and refresh the native build lock.
 
 ```sh
-rinzu modules add rinzu.macos https://github.com/remi0753/rinzu-macos/releases/download/v0.5.5/rinzu-macos-0.5.5-aarch64-apple-darwin.tar.gz
+rinzu modules add rinzu.macos https://github.com/remi0753/rinzu-macos/releases/download/v0.5.6/rinzu-macos-0.5.6-aarch64-apple-darwin.tar.gz
 rinzu lock .
 ```
 
@@ -67,11 +67,17 @@ Native views and Metal surfaces report raw key-down and key-up events. `UiEvent.
 
 Custom drawn views can opt into `NSTextInputClient` with `View.publishInput`. An owned UTF-16 text and geometry projection supplies synchronous IME and accessibility queries. The SDK delivers marked text, replacement ranges, commits, commands, pointer and focus proposals as owned `eventInput` packets. The application owns editing, layout, authorization and routing. See the [custom input contract](docs/input.md).
 
+Use `view.setAcceptsFileDrops(true)` on a custom input view to receive dropped file paths in input packets of kind 15. File drops are disabled by default.
+
+`Session.clipboardText` and `Session.setClipboardText` support up to 8 MiB of UTF-8 text. Use `Session.clipboardTypes` to list available formats and `Session.clipboardData` to read one. `Session.setClipboardData` writes up to 16 representations of one item, with an 8 MiB total data limit.
+
 List/table/tree DataView models use stable row IDs, columns, selection, expansion, sorting, and owned cell values. Dataset limits are 100000 rows, 32 columns, 16 MiB UTF-8 content, and tree depth 64. Generation yields every 256 rows and commits a completed model; failed or stopped updates discard uncommitted state. Serialize competing async operations on a view. These are bounded copied models, not remote paging or unbounded lists.
 
 ## Drawing and GPU resources
 
 Metal APIs cover devices, buffers, textures, samplers, pipelines, compute/render commands, offscreen targets, uploads/readback, and asynchronous GPU completion. Resources must remain live through submitted work. Await physical completion before reuse or destroy.
+
+`Buffer.inflateZlib` expands one zlib stream directly into a Metal buffer at offset zero and returns the number of bytes written. The buffer capacity limits the output. Discard the contents after an error because the buffer may contain partial output.
 
 `Command.drawTrianglesInstanced` accepts a vertex range, instance count and base instance.
 Metal's instance ID includes that base; applications bound shader buffer indexing.
@@ -144,6 +150,7 @@ The distribution test can verify a local candidate before publishing. It checks 
 
 | SDK tag  | Dependency                          | Rinzu                                     | Target      |
 | -------- | ----------------------------------- | ----------------------------------------- | ----------- |
+| `v0.5.6` | Precompiled module and SDK checkout | Verified with Rinzu `0.7.0`               | macOS arm64 |
 | `v0.5.5` | Precompiled module and SDK checkout | Verified with Rinzu `0.7.0`               | macOS arm64 |
 | `v0.5.4` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.2`               | macOS arm64 |
 | `v0.5.3` | Precompiled module and SDK checkout | Verified with Rinzu `0.6.2`               | macOS arm64 |

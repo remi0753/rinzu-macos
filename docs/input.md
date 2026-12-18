@@ -13,6 +13,7 @@ ordered horizontal and vertical edges, the backing scale, and one cluster
 sequence per visual line. Each pair in a line contains a positive UTF-16
 length and a cell width. Zero cell width represents a cluster with no
 horizontal extent, such as a line break. The pairs cover the text in order.
+Cluster sequences can use up to 64 KiB per line and 512 KiB across all lines.
 The SDK validates the geometry and exposes the same AppKit queries and
 acknowledgement rules as an explicit span snapshot.
 
@@ -22,6 +23,13 @@ source, original event type, command selector, replacement/selection ranges and
 pointer coordinates, buttons, precision and momentum. Kinds are documented on
 `InputPacket`. A key interpreted by the text system must not also be inserted
 as raw text. An explicit command can accompany a dead-key flush in one event.
+
+To receive file drops, publish an enabled input snapshot and call
+`view.setAcceptsFileDrops(true)`. A drop produces a packet with `kind == 15`.
+Decode `packet.text` as a JSON array of absolute local paths in drop order.
+The view accepts up to 128 paths and 64 KiB of encoded JSON. It ignores drops
+while marked text is active. Call `view.setAcceptsFileDrops(false)` to disable
+drops again.
 
 The application serializes proposals, applies its editing policy, and publishes
 a new snapshot. The native marked shadow exists only to answer synchronous OS
@@ -47,7 +55,7 @@ validate. The SDK does not implement an editor, terminal protocol, clipboard
 permission or URL policy. `Session.openURL` dispatches an absolute URL only;
 applications validate the scheme and user gesture before calling it.
 
-Limits are 1 MiB of UTF-8 snapshot text, 32,768 nonoverlapping cluster spans,
+Limits are 1 MiB of UTF-8 snapshot text, 32,768 explicit nonoverlapping cluster spans,
 8 MiB of encoded snapshot data, 256 raw key codes, and 64 KiB for each input
 text field. Invalid UTF-16 boundaries, conflicting revisions, oversized
 snapshots and nonfinite geometry fail explicitly. An oversized native input

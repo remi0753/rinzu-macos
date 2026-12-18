@@ -15,6 +15,7 @@ import rinzu.json as jsonApi;
 import rinzu.native as bridge;
 import rinzu.string as textApi;
 
+/// One representation of a pasteboard item. Its type name uses 1 to 256 UTF-8 bytes.
 type ClipboardData = { typeName: String, data: ByteArray };
 
 class Buffer {
@@ -28,7 +29,8 @@ class Buffer {
     }
 
     /// Expand one complete zlib stream at offset zero. Returns the byte count.
-    /// The buffer bounds the output and may contain a partial prefix on failure.
+    /// Invalid, truncated or trailing data, insufficient capacity and an active
+    /// GPU lease raise an error. Discard partial output after a failure.
     fn inflateZlib(self: Buffer, encoded: ByteArray) -> Int {
         return checked(
             rawBufferInflateZlib(self.handle, encoded, bytesApi.byteLength(encoded)),
@@ -897,11 +899,14 @@ class Session {
         return ScrollView(view: newWidget(self, 6, "", frame, 0));
     }
 
+    /// Write up to 8 MiB of UTF-8 text. Larger values leave the clipboard unchanged.
     fn setClipboardText(self: Session, value: String) -> Int {
         let bytes = textApi.encodeUtf8(value);
         return checked(Int(rawClipboardWrite(self.handle, bytes, bytesApi.byteLength(bytes))), "macos.clipboard.write");
     }
 
+    /// Write 1 to 16 representations of a single pasteboard item, up to 8 MiB of data
+    /// in total. The session checks sizes and distinct type names before clearing the pasteboard.
     fn setClipboardData(self: Session, items: List<ClipboardData>) -> Int {
         if !rinzu.int.between(rinzu.list.length(items), 1, 16) {
             throw error(-7804, "macos.clipboard.items");
@@ -942,6 +947,7 @@ class Session {
         }
     }
 
+    /// Read up to 8 MiB for the requested type. An absent type returns empty data.
     fn clipboardData(self: Session, typeName: String) -> ByteArray {
         if typeName == "" {
             throw error(-7804, "macos.clipboard.type");
@@ -949,6 +955,7 @@ class Session {
         return self.readPasteboard(typeName);
     }
 
+    /// List the type identifiers advertised by the AppKit pasteboard.
     fn clipboardTypes(self: Session) -> List<String> {
         return jsonApi.parseStringWithTyAndLimits<List<String>>(
             textApi.decodeUtf8(self.readPasteboard("")),
@@ -960,6 +967,7 @@ class Session {
         );
     }
 
+    /// Read a UTF-8 text snapshot of up to 8 MiB. Larger values raise an error.
     fn clipboardText(self: Session) -> String {
         let token = checked(rawWaitToken(), "macos.clipboard.token");
         try {
@@ -1146,6 +1154,10 @@ class View {
         return output;
     }
 
+    /// Enable or disable file drops on a custom input view. Drops are disabled by
+    /// default and ignored during marked text. With an enabled input snapshot,
+    /// packet kind 15 carries up to 128 absolute local paths in drop order as a
+    /// JSON array in the text field, limited to 64 KiB of encoded JSON.
     fn setAcceptsFileDrops(self: View, enabled: Bool) -> Int {
         return checked(Int(rawFileDrops(self.handle, CInt(rinzu.int.fromBool(enabled)))), "macos.view.fileDrops");
     }
