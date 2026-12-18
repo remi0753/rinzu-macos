@@ -8,6 +8,7 @@ entry = "src/macos.rinzu"
 toolchain = "0.7.0"
 
 [native]
+libraries = ["z"]
 sources = ["native/src/macos.m"]
 headers = ["native/include/rinzu_macos.h"]
 include-dirs = ["native/include"]

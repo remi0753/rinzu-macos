@@ -584,6 +584,17 @@ method · [source](../src/macos.rinzu#L33).
 fn destroy(self: Buffer) -> Int
 ```
 
+## rinzu.macos.Buffer.inflateZlib
+
+```rinzu
+fn inflateZlib(self: Buffer, encoded: ByteArray) -> Int
+```
+
+Expands one zlib stream starting at buffer offset zero and returns the number
+of bytes written. The output cannot exceed the buffer capacity. Truncated or
+trailing data, invalid input, insufficient capacity and a GPU lease raise an
+error. Discard the output after a failure as it may contain a partial prefix.
+
 ## rinzu.macos.Buffer.read
 
 Checked type: `fn(Buffer,Int,Int)->ByteArray`.

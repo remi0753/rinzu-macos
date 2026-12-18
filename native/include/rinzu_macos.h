@@ -302,6 +302,7 @@ int32_t rinzu_macos_device_destroy(void *device);
 int64_t rinzu_macos_buffer_create(void *device, const uint8_t *bytes, size_t length);
 int64_t rinzu_macos_buffer_allocate(void *device, int64_t length);
 void *rinzu_macos_buffer(int64_t id);
+int64_t rinzu_macos_buffer_inflate_zlib(void *buffer, const uint8_t *bytes, size_t length);
 int32_t rinzu_macos_buffer_write(void *buffer, int64_t offset, const uint8_t *bytes, size_t length);
 int32_t rinzu_macos_buffer_read(void *buffer, int64_t offset, int64_t length);
 const rinzu_native_byte_array_t *rinzu_macos_buffer_bytes(void *buffer);

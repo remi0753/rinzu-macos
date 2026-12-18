@@ -25,6 +25,15 @@ class Buffer {
         );
     }
 
+    /// Expand one complete zlib stream at offset zero. Returns the byte count.
+    /// The buffer bounds the output and may contain a partial prefix on failure.
+    fn inflateZlib(self: Buffer, encoded: ByteArray) -> Int {
+        return checked(
+            rawBufferInflateZlib(self.handle, encoded, bytesApi.byteLength(encoded)),
+            "macos.buffer.inflateZlib"
+        );
+    }
+
     fn read(self: Buffer, offset: Int, length: Int) -> ByteArray {
         let status = checked(Int(rawBufferRead(self.handle, offset, length)), "macos.buffer.read");
         return rawBufferBytes(self.handle);
@@ -2163,6 +2172,9 @@ native {
     fn rawBufferAllocate(device: DeviceHandle, length: Int) -> Int symbol "rinzu_macos_buffer_allocate";
 
     fn rawBuffer(id: Int) -> BufferHandle symbol "rinzu_macos_buffer";
+
+    fn rawBufferInflateZlib(buffer: BufferHandle, bytes: ByteArray, length: CSize)
+        -> Int symbol "rinzu_macos_buffer_inflate_zlib";
 
     fn rawBufferWrite(buffer: BufferHandle, offset: Int, bytes: ByteArray, length: CSize)
         -> CInt symbol "rinzu_macos_buffer_write";

@@ -76,7 +76,7 @@ build_probe() {
         -I "$resources/include" -I "$root/native/include" "$native_dir/$name.m" \
         -framework AppKit -framework Foundation -framework Metal -framework QuartzCore \
         -framework ImageIO -framework CoreGraphics -framework CoreText \
-        -framework UniformTypeIdentifiers -o "$binary"
+        -framework UniformTypeIdentifiers -lz -o "$binary"
 }
 
 # Apply the deadline to the probe executable, which runs the AppKit event loop.

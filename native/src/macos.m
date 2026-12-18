@@ -11,6 +11,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <zlib.h>
 
 enum {
   RZ_OWNER = -7801,
@@ -3470,6 +3471,29 @@ void *rinzu_macos_buffer(int64_t identity) {
 }
 static BOOL range_valid(NSUInteger capacity, int64_t offset, uint64_t length) {
   return offset >= 0 && (uint64_t)offset <= capacity && length <= capacity - (uint64_t)offset;
+}
+// Decode a single zlib stream. The destination buffer is the hard output
+// bound, including for compressed inputs without an advertised decoded size.
+int64_t rinzu_macos_buffer_inflate_zlib(void *raw, const uint8_t *bytes, size_t length) {
+  @autoreleasepool {
+    @try {
+      RZMacBuffer *buffer = (RZMacBuffer *)lookup(raw, RZ_BUFFER);
+      if (!buffer)
+        return missing();
+      if (buffer.leases)
+        return fail(RZ_BUSY, @"buffer is leased by a command");
+      if (!bytes || !length || length > RZ_BUFFER_LIMIT)
+        return fail(RZ_ARGUMENT, @"invalid compressed input size");
+      uLongf produced = buffer.length;
+      uLong consumed = length;
+      int status = uncompress2(buffer.buffer.contents, &produced, bytes, &consumed);
+      if (status != Z_OK || consumed != length)
+        return fail(RZ_ARGUMENT, @"invalid zlib stream or insufficient output capacity");
+      return (int64_t)produced;
+    } @catch (NSException *exception) {
+      return caught(exception);
+    }
+  }
 }
 int32_t rinzu_macos_buffer_write(void *raw, int64_t offset, const uint8_t *bytes, size_t length) {
   @autoreleasepool {

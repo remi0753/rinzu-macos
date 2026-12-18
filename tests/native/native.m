@@ -209,6 +209,20 @@ static void gpu(void) {
   assert(rinzu_macos_buffer_allocate(device, -1) == RZ_ARGUMENT);
   assert(rinzu_macos_buffer_read(buffer, 4, 1) == RZ_ARGUMENT);
   assert(rinzu_macos_buffer_read(buffer, -1, 0) == RZ_ARGUMENT);
+  uint8_t compressed[64];
+  uLongf length = sizeof(compressed);
+  assert(compress(compressed, &length, initial, sizeof(initial)) == Z_OK);
+  void *short_buffer = rinzu_macos_buffer(rinzu_macos_buffer_allocate(device, 3));
+  assert(short_buffer);
+  assert(rinzu_macos_buffer_inflate_zlib(short_buffer, compressed, length) == RZ_ARGUMENT);
+  assert(rinzu_macos_buffer_destroy(short_buffer) == 0);
+  assert(rinzu_macos_buffer_inflate_zlib(buffer, NULL, 0) == RZ_ARGUMENT);
+  assert(rinzu_macos_buffer_inflate_zlib(buffer, compressed, length - 1) == RZ_ARGUMENT);
+  compressed[length] = 0;
+  assert(rinzu_macos_buffer_inflate_zlib(buffer, compressed, length + 1) == RZ_ARGUMENT);
+  assert(rinzu_macos_buffer_inflate_zlib(buffer, compressed, length) == sizeof(initial));
+  assert(rinzu_macos_buffer_read(buffer, 0, sizeof(initial)) == 0);
+  assert(memcmp(rinzu_macos_buffer_bytes(buffer)->data, initial, sizeof(initial)) == 0);
   assert(rinzu_macos_library_create(device, (const uint8_t *)"invalid shader", 14, 0) == RZ_SHADER);
   void *library = library_for(device);
   void *pipeline =
@@ -230,6 +244,7 @@ static void gpu(void) {
     assert(rinzu_macos_command_destroy(command) == RZ_BUSY);
     assert(rinzu_macos_device_destroy(device) == RZ_BUSY);
     assert(rinzu_macos_buffer_write(buffer, 0, initial, 4) == RZ_BUSY);
+    assert(rinzu_macos_buffer_inflate_zlib(buffer, compressed, length) == RZ_BUSY);
     assert(rinzu_macos_buffer_read(buffer, 0, 4) == RZ_BUSY);
     assert(rinzu_macos_command_dispatch(command, 4, 1, 1, 0, 1, 1) == RZ_ARGUMENT);
     assert(rinzu_macos_command_dispatch(command, 4, 1, 1, 4, 1, 1) == 0);
